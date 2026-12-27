@@ -1,0 +1,386 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{array}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks,hypertexnames=false,hyperfootnotes=false,pdftitle={Complete EFX for Four Additive Agents and Eleven Goods with One Bounded-Ratio Valuation},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+% The AI systems named in the last section: change them only here (and at the one place each in README.md and .zenodo.json).
+\newcommand{\AIsystems}{three AI systems, \mbox{Astra~6.3} (OpenAI), and \mbox{Claude Fable~5.2} and \mbox{Claude Opus~5.6} (Anthropic)}
+% One counter for all statements: Theorem 1, Theorem 2, Lemma 3, Lemma 4, Proposition 5, Corollary 6.
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}  % program paths
+\newcommand{\efx}{\mathrm{EFX}_0}
+\renewcommand{\labelitemi}{$\bullet$}
+\makeatletter   % title footnote marks: *, dagger, double dagger
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\title{Complete EFX for Four Additive Agents and Eleven Goods\\ with One Bounded-Ratio Valuation}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
+author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 27 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio}.}}
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent Every instance with four additive agents and at most eleven indivisible goods admits a complete allocation that is envy-free up to any good, including zero-valued goods, provided at least one agent values all goods within a factor of two of one another (or values all goods at zero). No restriction is imposed on the other three valuations. A separate result establishes that every partial EFX allocation of at most nine goods among three additive agents, with all three bundles nonempty, has a complete EFX allocation preserving the utilities of any prescribed two agents. This is different from ordinary EFX existence and does not assert Pareto preservation of all three. Combining it with Li's favorite-offer framework eliminates every favorite-offer cardinality in the stated four-agent class. We also derive rank restrictions for hypothetical counterexamples without the ratio assumption. The new eleven-good step and the prescribed-two completion theorem have analytical proofs; supplementary exact computations corroborate two local branches but are not premises of those proofs. The four-agent theorem uses structural results of Li (2026), which are at present in a preprint that has not been refereed. Unrestricted four-agent EFX remains open.
+\end{abstract}
+
+\noindent\textbf{JEL:} C62, D63. \quad \textbf{Keywords:} fair division, indivisible goods, envy-freeness up to any good, EFX, additive valuations, four agents, partial allocations, complete allocations.
+
+\section{Introduction}\label{sec:intro}
+An allocation of indivisible goods is envy-free up to any good (EFX) if no agent envies another agent's bundle once any single good is removed from it. A complete EFX allocation is known to exist for two agents and for three additive agents \citep{cgm}. Four additive agents always admit a partial EFX allocation with at most one unassigned item \citep{berger}. For four additive agents, recent results establish complete EFX allocations for up to nine goods \citep{afm} and then for up to ten goods \citep[Theorem~2]{li}, with a partly computer-assisted proof, in a preprint; a computer-assisted result for ten goods was announced ten days earlier by \citet{bratby}. We treat the next size, eleven goods, for a class in which only one agent is restricted (Theorem~\ref{thm:main}). The other three may have arbitrarily dispersed item values, different cardinal and ordinal preferences, and no shared ranking. The hypothesis bounds neither the number of types of goods nor the rank of the matrix of values.
+
+A second question is of interest on its own: when a partial EFX allocation of three agents is completed, for how many agents can the old utility be kept as a floor? \citet{cgm} give, with their existence proof for three agents, an example in which no complete EFX allocation preserves the utilities of all three. Our theorem for at most nine goods (Theorem~\ref{thm:two}) protects two agents chosen in advance. This additional control is what allows a three-agent completion to serve as a witness for a fourth agent's favorite offer (both terms are defined in Section~\ref{sec:offers}).
+
+\section{Definitions and results}\label{sec:defs}
+Let \(M\) be a finite set of goods. Each agent \(i\) has nonnegative additive utility \(i(B)=\sum_{g\in B}v_i(g)\). We abbreviate singleton \(\{g\}\) to \(g\), and use \(+\) or juxtaposition for disjoint union. Put
+\[
+ \rho_i(B)=\max_{g\in B}i(B\setminus\{g\}),\quad \rho_i(\varnothing)=0.
+\]
+A partial allocation is a tuple of disjoint bundles, complete when their union is \(M\). It is \(\efx\) if \(i(X_i)\ge\rho_i(X_j)\) for all ordered pairs. This literal deletion convention includes goods worth zero to the observer. Nonempty partial means each own bundle is nonempty. An ordinary envy edge \(i\to j\) means \(i(X_i)<i(X_j)\).
+
+\begin{theorem}[Four agents, one bounded ratio]\label{thm:main}
+Let \(|M|\le11\) and let there be four nonnegative additive agents. If one agent \(b\) has \(p_b\le b(g)\le2p_b\) for all \(g\in M\) for some \(p_b>0\), or \(b(g)=0\) for all \(g\), then a complete \(\efx\) allocation exists.
+\end{theorem}
+\begin{theorem}[Prescribed-two completion]\label{thm:two}
+For three nonnegative additive agents and \(|M|\le9\), let \(X\) be a partial \(\efx\) allocation with all three own bundles nonempty. For any prescribed distinct pair \(I\) of agents, there exists a complete \(\efx\) allocation \(Y\) such that \(i(Y_i)\ge i(X_i)\) for all \(i\in I\).
+\end{theorem}
+Theorem~\ref{thm:two} protects the two utility floors, not the physical contents of the two bundles. Appendix~\ref{app:completion} gives the explicit local constructions and a perturbation that keeps the original partial allocation EFX.
+
+\section{Favorite offers and proof of the main theorem}\label{sec:offers}
+We use the structural part of the framework of \citet[Sections~2--5, 7.1 and 7.2, Appendices~A and~B]{li}. These parts hold for any number of goods and do not use his finite ten-good computation. First take strictly positive valuations with distinct subset sums in each row. Fix a chooser \(c\). An offer \(S\) for \(c\) is a subset of goods with a partial EFX allocation outside it among the other three agents, each receiving utility at least \(\rho_i(S)\). This allocation is called a witness. Choose \(S\) maximizing \(c(S)\) over offers; positivity implies inclusion-maximality. By Li's Theorem 4 (the complete-witness theorem), a complete witness for \(S\) can be replaced by one in which every one-good deletion of each of the three bundles is again an offer. Since \(S\) is a favorite offer of \(c\), giving \(S\) to \(c\) completes an EFX allocation for all four. We do not assume the chooser accepts the cuts of an arbitrary complete witness.
+
+In a counterexample no favorite offer has a complete witness, by the complete-witness theorem. This is the only
+hypothesis of Li's Sections 7.1 and 7.2 that we use; his standing assumption of ten goods in that section enters only
+later, in the bound on \(|S|\) and in the finite enumeration.
+In a hypothetical counterexample, choose a witness with Pareto-maximal capped utility vector \((\min(i(X_i),i(S)))_{i\ne c}\), then with Pareto-maximal actual utilities subject to those caps. A witness weakly improving all actual utilities and strictly improving one is impossible. Li's Lemmas 4--5 and Section 7.1 give roles \(e,n,t\), old holdings \(E,N,T\), one unused good \(p\), and disjoint decompositions
+\[
+ E=U+L,\quad N=V+H,\quad K=U+p,\quad F=V+p,\quad R=E+N+p.
+\]
+All five blocks \(U,L,V,H,T\) are nonempty. There is an inclusion-minimal \(W\subsetneq U+H\) desired by \(e\) over \(T\), meeting both blocks. Thus \(|U+H|\ge3\). Old holdings are mutually EFX and observe \(S\); \(p\) is unenvied. We use the ordinary bounds \(e(T)>e(E)>e(N+p),e(K),e(F)\); \(n(K)>n(N)>n(E),n(T),n(W),n(F)\); and \(t(T)>t(K),t(E),t(N),t(W)\). The other relevant ranks are
+\begin{align}
+ e(H)&>e(L)>e(p),& n(H)&>n(p)>n(L),& t(p)&>\max(t(H),t(L)),\notag\\
+ e(U)&>e(V),& n(U)&>n(V),& t(V)&>t(U),\notag\\
+ e(U)&>\rho_e(T),& t(V)&>\rho_t(T),& t(T)&>t(V+L).\label{eq:rank}
+\end{align}
+Each atom of \(T\) is worth more than \(p\) to \(t\); \(t(F)>t(T)\). The actual champion cuts of \(K,F\) and minimal \(W\) and the old EFX cuts satisfy the bounds in Li's Lemmas 4--5. His equation (12) gives
+\begin{equation}\label{eq:budget}
+ \rho_j(S)>\max\{j(K),j(N),j(R)/2,\rho_j(T)\}\quad(j=e,t).
+\end{equation}
+For \(y\in L\), \(J=T+y\), the native reassignment table of Li's Section 7.2 gives
+\[
+\begin{array}{c|cc}
+\text{left for }n&e&t\\ \hline
+W&J&F\\F&W&J\\J&W&F
+\end{array}
+\]
+Each assigned endpoint is strictly above its old value of \(T\) and observes \(S\) and the cuts of all three displayed bundles. When \(T=\{x\}\), \(x\) is the global favorite good for both endpoints (shown below), and the same table permits any \(y\) outside \(S,W,F,x\). A singleton \(S\) contradicts \eqref{eq:budget}; at least seven physical goods lie outside \(S\), so for eleven goods
+\[
+ 2\le |S|\le4.
+\]
+If \(T=\{x\}\), both endpoints rank \(x\) first among all goods. Indeed \(j(x)\) exceeds the value of \(p\) and of
+\(E,N\) to \(j=e,t\) (for \(e\) and \(E\) by envy), and since \(|S|\ge2\), each good of \(S\) is contained in a cut of
+\(S\) and is worth at most the old utility of \(j\), which is at most \(j(x)\); equality is excluded by genericity.
+These structural arguments do not use the later finite check for ten goods.
+
+\begin{lemma}[Favorite-offer cardinality]\label{lem:cap}
+In a hypothetical counterexample with eleven goods and \(b(g)\in[1,2]\), every favorite offer of a chooser \(c\ne b\) has size two.
+\end{lemma}
+\begin{proof}
+It suffices to exclude sizes four and three. Appendices~\ref{app:capfour} and \ref{app:capthree} supply the respective constructions, including both possible cardinalities of \(T\) for size three. Each construction is a residual witness observing \(S\), strictly improving both endpoint owners while weakly improving the bounded row. This contradicts the extremal Pareto refinement. No common favorite offer across choosers and no comparison from \(c\) toward the new holdings is used.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose the bounded row \(b\) is strictly positive, all rows are positive and generic, \(|M|\le 11\), and no complete
+\(\efx\) allocation exists. Scale \(b\) to \([1,2]\), pick a chooser \(c\ne b\), and let \(S\) be its favorite offer. By
+the complete-witness theorem \(S\) has no complete witness, so the structure above applies: \(|S|\ge2\), and at least
+seven goods lie outside \(S\). If exactly seven goods lie outside \(S\), Appendix~\ref{app:capfour} gives a
+contradiction; the argument there uses only that number and not \(|S|\). Hence at least eight goods lie outside \(S\),
+and \(|M|\ge10\). If \(|M|=10\), then \(|S|=2\). If \(|M|=11\), then \(|S|\le3\), and \(|S|=3\) is excluded by
+Appendix~\ref{app:capthree}. In both cases \(|S|=2\), and eight or nine goods lie outside \(S\).
+
+Apply Theorem~\ref{thm:two} to them, protecting the two rows other than \(b\) and \(c\), who still observe \(S\). If \(b\) received at most one
+good, the other two agents would hold at least seven goods, one of them at least four, and the cut of three goods would be worth at
+least \(3\) to \(b\), more than its own utility of at most \(2\). Hence \(b\) has at least two goods and utility at
+least \(2\), and it accepts both singleton cuts of \(S\). The allocation is a complete witness; Li's Theorem 4 gives the contradiction.
+
+For nonnegative valuations, let \(p\le b(g)\le2p\), \(p>0\). For \(0<\varepsilon<1\) put \(b_\varepsilon=(1-\varepsilon)b+\tfrac32\varepsilon p\).
+Its values lie in \([p(1+\varepsilon/2),\,2p(1-\varepsilon/4)]\), so every sufficiently small change of
+\(b_\varepsilon\) keeps the ratio below two. Rows with distinct subset sums are dense, so there are positive generic
+profiles in the class that converge to the given one. Each has a complete \(\efx\) allocation. There are finitely many
+allocations, so one of them, \(Y\), occurs for infinitely many profiles. For fixed \(i,j\) and \(g\in Y_j\) the
+inequality \(i(Y_i)\ge i(Y_j\setminus\{g\})\) is closed and holds along the sequence, hence in the limit, also when
+\(i(g)=0\). If \(b\) is identically zero, use three-agent EFX for the others and assign \(b\) nothing. If there are no goods there is nothing to prove.
+\end{proof}
+
+\section{Necessary rank restrictions without a bounded row}\label{sec:ranks}
+These additional results are statements about hypothetical counterexamples, not about arbitrary profiles that admit a complete EFX allocation.
+\begin{lemma}[One exposed good]\label{lem:one}
+In a positive generic four-agent instance, suppose a favorite offer \(S\) leaves at most nine goods outside it, with a witness whose bundles are nonempty. If an outside good \(x\) satisfies \(i(x)\ge\rho_i(S)\) for one residual agent \(i\), and the other two witness owners both have utility strictly larger than their own value of \(x\), complete four-agent EFX exists.
+\end{lemma}
+\begin{proof}
+Protect those two by Theorem~\ref{thm:two}. Neither can hold just \(x\) after completion. Hence \(i\) owns \(x\) or sees it exposed in a rival bundle, so its EFX utility reaches \(i(x)\). The completed residual allocation is a complete witness; apply Li's Theorem 4.
+\end{proof}
+\begin{proposition}[Favorite-offer ranks]\label{prop:rank}
+In a positive generic four-agent eleven-good counterexample, let \(S\) be any favorite offer and \(E,N,T,p\) an extremal witness. If \(|T|\ge2\), every residual agent has \(\rho_i(S)>i(y)\) for every outside good \(y\). If \(T=\{x\}\), the same conclusion holds for \(y\ne x\), and additionally \(\rho_n(S)>n(x)\).
+Consequently a two-good favorite offer intersects every other row's top two goods. In the singleton case it contains the bystander's global favorite, distinct from the endpoint favorite \(x\) outside \(S\).
+\end{proposition}
+\begin{proof}
+For compound \(T\), all old bundles are compound. Each outside atom is exposed in a compound bundle or is the unenvied spare, so each of the other two old own utilities strictly exceeds its value of the atom by positivity and distinct subset sums. Lemma~\ref{lem:one} precludes any atom reaching the remaining observer's threshold. For singleton \(T=x\), apply the same argument to every \(y\ne x\), since \(x\) is global top for the endpoints.
+
+Suppose \(n(x)\ge\rho_n(S)\). If \(n:x\) sees all literal cuts of \(W,F\), the witness \(e:W,t:F,n:x\) contradicts Lemma~\ref{lem:one}. Otherwise take \(D\) of largest \(n\)-value among literal deletions of \(W,F\); then \(n(D)>n(x)\). If \(D\subset W\), assign \(n:D,e:x,t:F\). The other endpoint sees \(D\)'s cuts by the native bounds, \(n\) sees \(F\)'s cuts by maximality, and \(e\) sees \(D\) by minimality of \(W\) and sees \(F\) since \(e(F)<e(E)<e(x)\). If \(D\subset F\), assign \(n:D,t:x,e:W\): the actual champion cuts of \(F\) are safe at the old \(t\)-utility \(x\), and \(t(W)<t(x)\). In either assignment all observe \(S\), and two agents lie strictly above their respective values of \(x\). Lemma~\ref{lem:one} for the remaining endpoint yields the contradiction. For pairs the threshold is the larger singleton, giving the rank conclusions.
+\end{proof}
+\begin{corollary}[Favorite pairs across agents]\label{cor:pairs}
+Three pairwise-disjoint two-good favorite offers cannot occur in a positive generic eleven-good counterexample. If all four favorite offers are pairs and the agents share their top good \(h\), every such offer contains \(h\), and \(|T|\ge2\) for every extremal witness.
+\end{corollary}
+The first claim follows because the fourth agent's top two goods cannot meet three disjoint pairs. In the second, a singleton \(T\) would be \(h\) outside \(S\), while the bystander must rank an atom inside \(S\) first. For compound \(T\), Proposition~\ref{prop:rank} gives the result. For larger offers the threshold is a sum rather than a singleton maximum, so this same top-rank inference is not valid.
+
+\section{Relation to prior work and reproducibility}\label{sec:related}
+\citet{cgm} prove existence for three agents and document the obstruction to full Pareto improvement. On the seven-good instance of their Theorem 21, exact enumeration of the labeled complete allocations gives 21 EFX allocations, with 2, 13, and 4 preserving respectively the pairs \(1,2\), \(1,3\), and \(2,3\) relative to the indicated partial allocation. None preserves all three. The program \prog{code/verify_examples.py} reproduces these counts and repeats the enumeration for a strictly positive generic perturbation of the instance; the obstruction itself is due to Chaudhury, Garg and Mehlhorn.
+
+The interval-valued result of \citet[Theorem~4.4]{interval} requires the ratio bound in \emph{every} row and permits any number of goods and agents. The theorem for three types of agents \citep{agenttypes} instead limits the number of distinct valuation functions, and the results for three types of goods \citep{atashbar,davis,song} restrict the columns of the matrix of values, one column for each good. These hypotheses are different from the single-row requirement. For example, for \(j=1,\dots,11\), choose rows
+\[
+  11+j,\qquad j^2+1,\qquad (12-j)^3+1,\qquad 2^j+1.
+\]
+Only the first has maximum/minimum at most two. The four rows are distinct even after row scaling, and all eleven columns differ. Thus this example is within our hypothesis without being an all-interval, three-agent-type, or three-item-type instance. It illustrates the scopes of the results; it is not evidence for the theorem.
+
+Results on allocations that leave few goods unassigned \citep{berger}, on completion under a no-crossing condition, and on existence for rank-two or middle-preference profiles \citep{davis} give complementary conclusions.
+
+Two public notes restrict only some of the agents. \citet{nara} treats four additive agents and ten goods, where one agent's three least valuable goods are together worth at least her two most valuable ones and the other three agents are arbitrary. Theorem~\ref{thm:main} has one good more and a different condition on the one agent: a ratio of at most \(3/2\) between her largest and smallest value suffices for the condition of the note, a ratio of two does not. \citet{dugongue} treats, for four agents and eleven goods, three additive agents for whom any two goods are worth at least any one good, which holds when the ratio is at most two, and one arbitrary additive agent. Theorem~\ref{thm:main} has the same number of goods and puts the ratio condition on one agent instead of three. A record deposited on the same day \citep{deniz} announces existence results for four agents and eleven goods; its files are not public, so we cannot say how its results relate to Theorem~\ref{thm:main}.
+
+For three agents, the argument of \citet{cgm} never lowers the utility of one agent chosen in advance, and their Theorem~21 shows that all three utilities cannot always be kept. Theorem~\ref{thm:two} keeps two, for at most nine goods. With four additive agents and nine goods even one agent chosen in advance cannot always be protected, for a version of EFX with a small multiplicative error \citep[Theorem~25]{rainbow}.
+
+The main recent result for comparison, with no restriction on the valuations and a bound on the number of goods, is that of \citet{li}. Two supplementary programs, \prog{code/replay_source2_quad.py} and \prog{code/replay_sink_323.py}, treat in exact linear arithmetic two named sub-branches of Appendix~\ref{app:completion}, both for the protected pair \(\{2,3\}\): a sub-branch of the case in which source 2 is a quadruple, and the branch of the shape \(3,2,3\) in which row 1 rejects \(a_0+e\). In each of them the conditions under which all the listed reallocations fail are inconsistent. The programs corroborate the analytical local constructions; they do not certify the whole space of valuations of eleven goods. The new analytical proofs do not rely on the correctness of a solver. Theorem~\ref{thm:main} depends on Li's structural theorems, which are at present in a preprint and not refereed. We do not prove the eleven-good case without the condition on one agent. No proof is formalized in a proof assistant, and the paper has not yet been peer reviewed.
+
+\newcounter{mainsections}\setcounter{mainsections}{\value{section}}
+\appendix
+\section{Proof of prescribed-two completion}\label{app:completion}
+Write \(Z_i=i(Z)\) for evaluations; inequalities without an indicated row are only used for cardinalities. We work first with positive, distinct subset sums. We use the local champion analysis of \citet[Corollary~7, Lemma~15, Observation~16 and Section~4; CGM in this appendix]{cgm}. A champion is an owner of an inclusion-minimal desired bundle having minimum cardinality over all owners for the bundle plus a spare good. In the cases below a literal deletion from an actual champion bundle is acceptable to every old owner. We use the following consequences of CGM: ordinary envy cycles, a single source, three sources, and all two-source cases except the hard graph below permit an EFX update weakly improving every utility and strictly improving at least one. The hard graph has sole ordinary envy edge \(1\to3\), unique champion 2 of source 1, unique champion 3 of source 2, and champions of sink 3 among 1 and 2. There are no self champions. CGM Section 4.1 gives an update weakly preserving 1 and 3 and strictly improving at least one of them. Hence only the protected pairs \(\{1,2\}\) and \(\{2,3\}\) require further work.
+
+Let \(p\) be a spare, and denote the old holdings by \(X_1=A+D,\ Q=B+E,\ C\), their actual champion bundles by \(P=A+p,\ J=B+p\). Both retained and discarded blocks \(A,D,B,E\) are nonempty. If \(p\) is individually envied, give it as a singleton to a desiring agent (other old bundles unchanged); this is an EFX strict improvement, since that agent improves its own utility, other owners see a singleton, and its old bundle is freed. Thus suppose \(p\) unenvied. In the hard graph, Observation 16 gives \(C_i>\max(P_i,Q_i)\) for \(i=1,3\); indeed \(P_1\le (X_1)_1\) and \(P_3\le C_3\). The sources are ordinarily unenvied. Minimum-cardinality champion and no-self comparisons give the elementary inequalities below whenever an indicated retained block or sink has the stated size. We write \([Z_1,Z_2,Z_3]\) for an allocation in row order. Unused goods are always charity. A proper subset of a safe champion cut has safe cuts. In the hard case both sources are compound: with a singleton source and an unenvied spare the owner is itself a minimum-cardinality champion. When a sink is a singleton, give \(C\) to whichever of 1 or 3 is protected, let the other choose its favorite of \(P,Q\), and give 2 the remainder. The two latter bundles have old-safe cuts and 2 weakly gains. The protected owner 1 strictly gains if it gets \(C\); if protected 3 gets \(C\) and 2 receives \(P\), 2 strictly gains. The only remaining arrangement is \([P,Q,C]\) with the ordinary path \(2\to1\to3\). The freed nonempty \(D\) supplies a spare for CGM's unique-source improvement, improving 2 and preserving 3. Thus suppose all three old holdings have at least two items.
+
+\subsection{At most eight goods}
+There are at most seven assigned goods. If both sources are pairs, denote \(X_1=a+d,\ Q=b+e\), \(P=a+p,\ J=b+p\). Absence of a self-champion in row 2 implies \(e_2\ge p_2\), since otherwise 2 desires \(b+p\), of minimum cardinality. Then \([C,a+e,b+p]\) is a strict Pareto EFX improvement, including when \(C\) is a triple: old \(C\)-cuts and exposed atoms are safe, and the new source2 pair exceeds \(P_2>Q_2\). The remaining shapes have exactly one source a triple and a pair sink.
+
+\paragraph{Source 1 a triple.}
+If \(P\) retains just one atom \(a\), the preceding construction works with the other discarded source1 atoms unused. Otherwise put \(A=\{a,a'\}\), \(D=d\), \(Q=b+e\), and \(R=Q+d\). No ordinary envy of \(X_1\) from 2 together with \(P_2>Q_2\) gives \(d_2<p_2\); no self-champion for source2 at cardinality two gives \(p_2\le\min(b_2,e_2)\). Hence \(\rho_2(R)\le Q_2\). Because \(C\) is a pair, no self-champion of the sink at cardinality two gives \(p_3\le\min_{z\in C}z_3\), and \(b_3+p_3>C_3\) implies \(b_3>\rho_3(C)\).
+
+Protect \(1,2\). Try \([C,P,R]\). Row 2 observes \(R,C\) and row3 observes \(C\). If 3 rejects any cut \(L\) of \(P\), so \(L_3>R_3\), use \([C,Q,L]\); \(L\) has globally safe cuts and row3 sees \(C,Q\). Row1 prefers \(C\) to \(P,Q\), so also sees \(L\). If there is no such rejection, the sole possible failure in the first allocation is a cut \(S\) of \(R\) rejected by 1. Then \([S,P,C]\) works, since \(S_1>C_1>P_1\), \(S\) is a pair, and \(P\) has old-safe cuts. Both protected rows weakly improve and at least one strictly.
+
+Protect \(2,3\). Let \(f=\max(\rho_1(P),\rho_1(C))\). If \(R_1\ge f\), try \([R,P,C]\): if 3 sees \(R\)'s cuts, it works; otherwise \(R_3>C_3\) and \([C,P,R]\) works except that row1 may reject a cut of \(R\), repaired by \([S,P,C]\) as above. If \(R_1<f\) but \(R_3\ge C_3\), \([C,P,R]\) works by \(C_1>R_1\). Otherwise \(R_3<C_3\), and if \(P_1\ge\max(\rho_1(R),\rho_1(C))\), \([P,R,C]\) works, with \(R_2>Q_2\). In the remaining case let \(c\) be the most valuable \(C\)-atom to 1; necessarily \(c_1>\max(P_1,R_1)\): if \(P_1\ge c_1\), \(P_1<\rho_1(R)\le R_1<f\le\max(P_1,c_1)\) is impossible. Now \([c,P,(C-c)+b]\) works. Row1 accepts every atom of the new pair and every \(P\)-cut; row2 accepts all atoms; row3 improves since \(b_3>c_3\), and accepts \(P\)'s cuts.
+
+\paragraph{Source 2 a triple.}
+Let \(X_1=a+d,P=a+p\), \(C\) a pair. If \(B\) is a retained pair and \(E=e\) is a singleton, absence of self-champion gives \(e_2\ge p_2\); \([C,a+e,B+p]\) is a Pareto improvement and EFX (the last bundle is actual champion). Otherwise \(B=b\) is singleton, \(E\) a pair. As above \(b_3>\max_{z\in C}z_3\) and \(b_3>p_3\); \(P_3\le C_3<p_3+b_3\) gives \(b_3>a_3\). Protect \(1,2\) with \([C,P,b]\). For \(2,3\), let \(f=\max(\rho_1(P),\rho_1(C))\). If \(f=c_1\) for \(c\in C\), use \([b,P,C]\) when \(b_1\ge f\), and \([c,P,(C-c)+b]\) otherwise. If \(f\) is attained in \(P\), try \([P,Q,C]\). If row1 rejects a \(Q\)-cut \(S\), use \([S,P,C]\); it is EFX with 2 improving. Otherwise \([P,Q,C]\) is EFX and has edges \(2\to1\to3\), with possibly \(1\to2\). Rotate the ordinary cycle if present, or make the unique-source improvement using \(d\), to improve 2 and preserve 3.
+
+\subsection{Nine goods: shapes and reductions}
+With nine goods and a spare, at most eight goods are assigned. If there are at most seven assigned, apply the preceding local result to those goods and \(p\). Thus the only new size triples, as permutations, are \((4,2,2)\) and \((3,3,2)\). Both sources pairs and sink size four are covered by \([C,a+e,b+p]\). If source1 has size four and the other two are pairs, the proof for source1 triple extends using \(R=Q+d\) for any \(d\in D\), leaving the rest of \(D\) unassigned. All inequalities hold in the same form; a rejected \(P\)-cut may be larger than a pair, but its own cuts are still safe.
+
+For a pair sink and arbitrary retained sets, protection of \(1,2\) is immediate from \([C,P,Q]\), or, if 3 rejects a \(P\)-cut \(L\), from \([C,Q,L]\). Indeed \(B_3+p_3>C_3\) and \(p_3\le\min_{z\in C}z_3\) imply \(Q_3\ge B_3>\rho_3(C)\); all other cuts are old-safe or dominated by \(C_1>P_1,Q_1\). For \(2,3\), if \(Q_1\ge\max(\rho_1(P),\rho_1(C))\), use \([Q,P,C]\). If \(P_1\ge\max(\rho_1(Q),\rho_1(C))\), \([P,Q,C]\) is EFX and admits the path/cycle improvement just used. Otherwise \(c_1>\max(P_1,Q_1)\), for \(c\) the row1-maximal \(C\) atom. If \(B=b\) is singleton, use \([c,P,(C-c)+b]\). What remains with a pair sink is the source2 quadruple retaining two atoms or the \(3,3,2\) shape with both retained subsets pairs.
+
+\paragraph{Source 2 a quadruple.}
+If \(E\) is singleton, \([C,a+E,p+B]\) works since \(E_2\ge p_2\) (no self-champion at the actual minimum cardinality). If \(B\) singleton we are done by the preceding reduction. Thus \(X_1=a+d\), \(P=a+p\), \(B,E\) are pairs, \(C=c+f\), and \(c_1>\max(P_1,Q_1)\). The CGM allocation \([C,a+E,p+B]\) is strict Pareto if 1 accepts its cuts: \(E_2\ge p_2,\ B_3>a_3\) and \(E_3<p_3\), because \(Q_3\le C_3<p_3+B_3\); hence row~3 accepts every \(a+e\) with \(e\in E\). The other cuts are old-safe. Otherwise \(a+E'\) is a cut rejected by 1, \(E'\subsetneq E\), giving \(S=c+E'\) with \(S_1>C_1\). Try \([c,P,f+B]\) with both protected agents improving, since \(B_3>c_3\). If 1 rejects a mixed cut \(f+B'\), \(f_1+B'_1>c_1>Q_1=B_1+E_1\) implies \(f_1>E_1\), and then the original \(C_1=c_1+f_1>a_1+E_1\), contradicting rejection of the CGM allocation. Only 2 can reject a cut, via \(f_2+B'_2>P_2>Q_2\) for \(B'\subsetneq B\). This gives \(f_2>(B-B')_2+E_2\ge p_2\), \(c_2<B'_2\le B_2\) by old \(C_2\le Q_2\), and \(a_2>B_2\) by \(P_2>Q_2\), \(E_2\ge p_2\). Now use \([S,f+a,p+B]\). Row1's own value exceeds \(C_1\) and sees the safe champion's cuts and the pair atoms (\(f_1\le C_1\), \(a_1\le P_1\)). Row2's own is \(>P_2>Q_2\) and exceeds \(c_2+E_2\), while the champion cuts are safe. Row3 sees \(S\) in full because \(B_3>c_3\), \(Q_3\le C_3\), and sees the new pair atoms. This is a strict Pareto improvement.
+
+\paragraph{Shape \(3,3,2\), both retained pairs.}
+Write \(X_1=A+d,\ Q=B+e,\ P=A+p,\ C=c+f\). When \(P\) retains a singleton, the CGM construction with \(a+e\) works, and singleton \(B\) was settled above. Otherwise \(A,B\) pairs and \(c_1>\max(P_1,Q_1)\). In \([C,A+e,p+B]\) row~3 accepts every \(a+e\) with \(a\in A\), since \(e_3<p_3\), because \(Q_3\le C_3<p_3+B_3\). This original allocation either works or 1 rejects \(a+e\) for \(a\in A\), so \(e_1>f_1\) as \(a_1<c_1\). Try \([c,P,f+B]\). If \(f+b>c\) in row1, \(c_1>Q_1\) implies \(f_1>e_1\), restoring the original allocation. Thus only 2 rejects a cut, namely \(L=f+b\) with \(L_2>P_2>Q_2\). Relabel \(B=b+b'\); then \(f_2>b'_2+e_2\), \(c_2<b_2\), \(p_2\le\min(b_2,b'_2,e_2)\), \(d_2<p_2\).
+
+Try \([c+d+e,f+A,p+B]\). Row2 strictly improves and observes all row1 pairs: \(c+d,c+e,d+e\) are bounded by \(Q_2\). Row1 improves since \(c_1>A_1\), sees \(A\) and all \(f+a\) cuts by \(e_1>f_1\), and sees the actual champion's cuts. Row3 strictly improves. If it rejects \(f+a\), give \([c,Q,f+a]\) instead, giving strict protection of 3 and no loss of 2. Otherwise 3 can reject only a cut of \(c+d+e\). The cut \(c+e\) is safe since \(e_3<p_3\le f_3\) (as \(Q_3\le C_3<p_3+B_3\)). If the cut \(d+e\) is rejected, use \([C,P,d+e]\). If the cut \(c+d\) is rejected, use \([a+e,f+b,c+d]\), all pairs with all utilities increased. All displayed replacement cuts are atoms or old-safe. This covers the pair sink.
+
+\paragraph{Sink a triple; protected rows 1 and 2.}
+The source sizes are 3 and 2 in either order. If \(Q_3\ge\rho_3(C)\), use \([C,P,Q]\) or, if 3 rejects a \(P\)-cut \(L\), \([C,Q,L]\). Otherwise \(p_3>C_3-Q_3>\min_{z\in C}z_3\), since \(B\subseteq Q\) and \(p_3+B_3>C_3\). If a literal \(X_1\)-cut \(H\) exceeds \(\rho_3(C)\), the allocation \([C,Q,H]\) works. Otherwise remove the row3-minimal atom \(c_0\) of \(C\) from the domain and replace \(C\) by \(C'=C-c_0\); it accepts all old \(X_1,Q\) cuts. Apply the eight-good theorem protecting 1 and 2 on the reduced domain. If either strictly gains we have a local update. If both unchanged, distinct subset sums force the bundles of 1 and 2 to be \(X_1\) and \(Q\), forcing the third bundle to be \(C'+p\); this improves 3 strictly relative to \(C\). This is an allowed lexicographic update.
+
+\paragraph{Sink a triple; protected rows 2 and 3, minimum sink champion cardinality at least three.}
+This cardinality is exactly three: at four, 3 would champion itself. This gives the bound on \(p_3\) used next.
+If \(B\) is singleton \(b\), no self-champion gives \(p_3\le\min_{q\in C}q_3\), hence \(b_3>C_3-p_3\ge\rho_3(C)\). The preceding pair-sink reductions with \(c\) now a maximum row1 literal \(C\)-cut and \(f=C-c\) transfer verbatim: when the initial \(Q/P\) alternatives fail, \(c_1>\max(P_1,Q_1)\) and \([c,P,f+b]\) preserves both protected floors. All cuts of \(c\) are old-safe, \(f+b\) is a pair, and \(b_3>c_3\). For the source1-retained-pair/source2-pair case the \(R=Q+d\) argument also transfers: \(\rho_2(R)\le Q_2\) and \(R_3>\rho_3(C)\), with the same \(R,P,C\), \(C,P,R\), and \(P,R,C\) alternatives. If row1 rejects a cut \(S\) of \(R\), \([S,P,C]\) works; the new pair \(S\) has old-safe atoms. If either retention produces an atomic new row2 bundle \(a+e\), the CGM allocation \([C,a+e,p+B]\) is EFX and Pareto improving. Thus only minimum sink champion cardinality two needs extra work.
+
+\paragraph{Shape \(2,3,3\), sink minimum cardinality two.}
+Write \(X_1=a+d,\ P=a+p,\ Q=b+E,\ J=b+p\), \(C\) triple. For retained pair \(B\) and singleton discarded \(E\), the previous strict Pareto construction applies. For singleton \(b\), no self-champion at size two implies \(p_3+c_3\le C_3\) for all \(c\in C\), hence \(b_3\) exceeds every \(C\)-atom. Also \(p_1\le a_1,d_1\) and \(b_3>a_3\) by \(P_3\le C_3<p_3+b_3\).
+If sink champ2 uses \(p+c\), then \(c+E\) exceeds \(Q\) in row2, since \(E_2\ge p_2\). Try \([X_1,c+E,p+b]\). Row3 sees its mixed cuts by \(c_3<b_3\), \(Q_3\le C_3\) and \(e_3\le E_3<p_3\); row2 sees old/actual champion cuts. If row1 rejects the cut \(c+e>X_1\) with \(e\in E\), then \(e_1>j_1\) for each other \(j\in C\), by old literal \(C\) cuts. Use \([c+e,P,C-c+b]\): row1 accepts the old \(C-c\) pair and mixed \(b+j\) since \(b_1+j_1<b_1+e_1\le (X_1)_1\); row3 improves. If row2 rejects the cut \(b+j>P\), then \(j_2>E_2\ge p_2\), and \([c+e,a+j,p+b]\) consists of three improving pairs.
+If no champ2, champ1 uses \(p+c\). Original CGM \([C,a+E,p+b]\) either works or \(a+e>C_1>(X_1)_1\), which gives \(e_1>d_1\ge p_1\). Then \(c+e>X_1\) and the preceding repair is identical.
+
+\paragraph{Shape \(3,2,3\), sink minimum cardinality two.}
+Write \(X_1=A+d,\ A=\{a,a'\},\ P=A+p,\ Q=b+e,\ J=p+b,\ C\) triple. Singleton retention is already covered by the atomic construction. If sink champ2 uses \(p+c>Q\), \(e+c>Q\) since \(e_2\ge p_2\); \([X_1,e+c,p+b]\) is EFX, protects 2 and 3 strictly, with old and atomic cuts. Otherwise sink champ1 uses \(p+c\), where \(c\) is the largest row1 atom of \(C\). By no self-champion, \(d_1\ge p_1\); thus \(c_1>A_1\). The CGM allocation \([C,A+e,p+b]\) works unless 1 rejects the cut \(a_0+e>C_1\) for some \(a_0\in A\) (row3 sees all mixed \(A+e\) cuts because \(P_3\le C_3<p_3+b_3\) implies \(b_3>A_3\), and \(e_3<p_3\), because \(Q_3\le C_3<p_3+b_3\)). Write \(A=\{a_0,a'\}\). Then \(e_1>a'_1+d_1\ge p_1\). Put \(S=c+e\); then \(S_1>(X_1)_1\), \(e_1>j_1\) for all \(j\in C-c\), and \(c_1>b_1\) by \(Q_1=b_1+e_1\le (X_1)_1<S_1\).
+As before, no self-champion of the sink at size two gives \(p_3+q_3\le C_3\) for every \(q\in C\), hence \(b_3>q_3\).
+Try \([S,P,C-c+b]\). Row3 strictly gains since \(b_3>c_3\), and sees \(P\)'s cuts. Row1 sees row3's old \(C-c\) pair and mixed \(b+j\) because \(b_1+j_1<b_1+e_1\le (X_1)_1\); row2 sees \(S\)'s atoms. If 2 rejects no cut, done. Otherwise \(b_2+j_2>P_2>Q_2\) for \(j\in C-c\), giving \(j_2>e_2\ge p_2\). Try \([S,A+j,p+b]\). Row~1 accepts the cuts of \(A+j\), because \(A_1\le (X_1)_1\) and, for \(z\in A\),
+\(z_1+j_1<c_1+e_1\) by \(A_1<c_1\) and \(j_1<e_1\). Row~2 improves, since \(j_2>p_2\) gives \(A_2+j_2>P_2>Q_2\), and row~3
+improves, since \(p+b\) is its actual champion bundle. All other cuts are atoms or old-safe. Hence the allocation works
+unless row~3 rejects a cut \(z+j\) with \(z\in A\), that is, \(z_3+j_3>p_3+b_3>C_3\). In that case
+\[
+ P_3+b_3+j_3=(A_3+j_3)+(p_3+b_3)>2C_3 ,
+\]
+and \(P_3\le C_3\) gives \(b_3+j_3>C_3\). Now \([S,P,b+j]\) works. Its three bundles are disjoint. Row~1 has
+\(S_1>(X_1)_1\ge P_1\), row~2 has \(P_2>Q_2\), and row~3 has \(b_3+j_3>C_3\ge P_3\); the cuts of the pairs \(S\) and
+\(b+j\) are atoms, which every row accepts at its old utility, and the cuts of \(P\) are old-safe. Rows 2 and 3 improve strictly.
+This is the required strict protected update.
+
+\subsection{Termination and nonnegative inputs}
+The preceding cases cover both protected pairs not already handled by CGM, all physical shapes, and every retained cardinality. The local updates are EFX and never reduce either designated utility. With protected pair \(I\), use the lexicographic potential
+\[
+ (\textstyle\sum_{i\in I}i(X_i),\,j(X_j)),\quad j\notin I .
+\]
+CGM's Pareto improvements and the explicitly described repairs strictly increase it; intermediate allocations used before a path/cycle update are not counted as endpoints of the iteration. There are finitely many partial allocations, so termination gives a complete allocation. In the special deletion-to-eight-goods step when both protected floors are unchanged, the third utility strictly increases, also giving strict potential growth.
+
+For a nonnegative starting partial allocation, boost each coordinate in row \(i\)'s old own bundle by \(\epsilon>0\), then add smaller strictly positive perturbations with total in that row \(<\epsilon/2\) chosen off the finitely many subset-sum hyperplanes. Foreign cuts contain none of the boosted coordinates, whereas own has at least one. Thus every original weak foreign EFX comparison remains valid; own cuts are automatically valid by positivity. The old allocation stays EFX in the positive generic instance. Run the proved construction with the designated pair fixed, then let \(\epsilon\downarrow0\) and take a constant complete allocation subsequence. EFX and both inequalities relative to the original bundles pass to the limit. The nonempty hypothesis and the literal zero-inclusive EFX convention on the starting allocation are essential to this argument. This completes Theorem~\ref{thm:two}.
+
+\section{Exactly seven goods outside the offer}\label{app:capfour}
+Here exactly seven goods lie outside \(S\) (for eleven goods, \(|S|=4\)), so \(L=\ell,V=v,T=x\) are singletons and \(|U+H|=3\). The bounded row cannot be an endpoint: if \(b=e\) and \((|U|,|H|)=(1,2)\), then \(E\) has two goods and \(N+p\) four, contrary to \(e(E)>e(N+p)\); if \((2,1)\), an \(e\)-high mixed pair \(W\) over \(E\) would require one \(H\)-atom to exceed two \(E\)-atoms. If \(b=t\), \(t(V)>t(U)\) or \(t(p)>t(H)\) requires one good to be worth strictly more than two goods together, which is impossible in \([1,2]\). Thus \(b=n\). Both endpoints rank \(x\) highest and have \(\rho_j(S)<j(x)\). Write scalar bounds using row subscripts as in Appendix~\ref{app:completion}; throughout \(b(g)\in[1,2]\). Old holdings \(E=U+\ell,N=v+H,T=x\) are the reference utilities.
+
+\paragraph{\(U=a+z,H=h,W=a+h\).}
+In row \(e\), \(a_e>v_e+p_e\) by \(W_e>(N+p)_e\), and \(h_e>z_e+\ell_e\) by \(W_e>E_e\). Let \(r\) be the \(t\)-preferred of \(p,z\), \(s\) the other. Allocate
+\[
+ (e,t,b)=(W,\ x+r,\ v+\ell+s).
+\]
+The bounded row has at least its old \(N=v+h\) value since \(\ell_b+s_b\ge2\ge h_b\), and so observes \(S\) and the atomic rival cuts. Row \(t\) observes all bounded pair cuts as \(x_t>v_t\), \(r_t\ge s_t,\ell_t\) (using \(p_t>\ell_t\)). Row \(e\) observes them because \(v+p<a\), \(v+z<a+z<a+h\), \(v+\ell<v+h<W\), \(\ell+z<h\), \(\ell+p<a+h\) in that row. The other pair/singleton cuts and offer cuts are safe. Both endpoints strictly gain.
+
+\paragraph{\(U=a,H=h+z\).}
+Take \(h\) the larger \(H\)-atom in \(e\); \(W=a+h\) remains desired and remains minimal, since \(e(U),e(H)<e(T)\). Since \(W_e>(N+p)_e\), cancellation gives \(a_e>v_e+z_e+p_e\). In row \(b\), \(K=a+p>N=v+h+z\) implies \(a_b+\ell_b>v_b+h_b\) since \(z_b+\ell_b\ge p_b\), and hence \((a+z+\ell)_b>N_b\). The strict comparison \(K_b>N_b\) also implies each of \(a_b,p_b\) exceeds each of \(v_b,h_b,z_b\): otherwise the other \(K\)-atom, at most two, could not exceed the two other \(N\)-atoms.
+Start with \((x+h,\ F,\ a+z+\ell)\). Row \(e\) sees all pair cuts of the last bundle (\(a+z\le a+h<x+h\), \(a+\ell=E<x\), \(z+\ell\le h+\ell<x+h\)). Row \(t\) sees \(a+z,a+\ell\) by \(V_t>a_t,p_t>H_t,L_t\). If it does not veto \(z+\ell\), this is the desired improvement. If it does, set \((x+h,\ z+\ell,\ a+v+p)\). In row \(t\), the veto \(z+\ell>v+p\) and \(z,\ell<p\) imply both \(z,\ell>v>a\). Thus it sees \(a+v,a+p,v+p\). Row \(e\) sees \(a+p=K<x\) and \(v+p=F<x\); only \(a+v\) can be vetoed. If so \(v_e>h_e\) since \(x_e>a_e\). Assign \(e:x+v\), \(t\) its preferred of \(z+\ell,h+p\), and \(b\) the combination of \(a\) with the other pair. Its own value is at least \(N_b\) in both alternatives. If \(t\) takes \(z+\ell\), it sees \(a+h,a+p\) by the native ranks and \(h+p\) by its choice; \(e\) sees these cuts since \(a+h<x+h<x+v\), \(a+p<x\), \(h+p\le h+a\). If \(t\) takes \(h+p\), it sees \(z+\ell\) by choice and \(a+z,a+\ell\) since \(z,\ell>v>a\); \(e\) sees those as in the initial layout. All other literal cuts are atomic, and each owner preserves its offer threshold. Again both endpoints strictly gain. This proves the size-four exclusion.
+
+\section{Excluding three-good favorite offers}\label{app:capthree}
+There are now eight residual goods. Since \(|U+H|\ge3\), \(|T|\le2\). Whenever \(|T|=1\), \(b\) cannot be an endpoint: its threshold for \(S\) is at least \(2\), while any singleton \(T=x\) is worth at most \(2\), contrary to the strict endpoint rank \(j(x)>\rho_j(S)\). Thus \(b=n\). For \(|T|=2\), the other blocks have sizes \(|U+H|=3,\ |L|=|V|=1\). In row \(b=t\), two goods are worth at least \(2\), one good at most \(2\); for \(|U|=2,\ |H|=1\) (type I below) \(V>U\), and for \(|U|=1,\ |H|=2\) (type II below) \(p>H\), would contradict this. In row \(b=e\), in type II \(E>N+p\) compares two goods with four; in type I, \(W>T>E\) would give \(h>z+\ell\) in the notation below. Both are impossible. Thus again \(b=n\). In all calculations below a replacement triple is a witness for the original \(S\), and the ordering of displayed allocations is \((e,t,b)\). The utility of \(b\) is always at least the old \(N_b\). This suffices to preserve its \(S\)-threshold. Endpoint gains preserve their respective thresholds; all literal checks are therefore between the new bundles, with old-safe atomic cuts available whenever used. We record the exact repairs so the exclusion does not depend on a finite valuation grid.
+
+\subsection{Singleton \texorpdfstring{\(T=x\)}{T=x}}
+In this subsection \(R\) is the set of the seven goods other than \(x\) outside \(S\), \(r\) is a single good, and the letters \(a,h,z\) are fixed anew in each construction.
+The endpoint budget bound gives \(R_j<2\rho_j(S)<2x_j\) for \(j=e,t\), where \(R=E+N+p\) has seven goods. Both old compound bundles have size at least two. Because \(N_b>E_b\), the split \((|E|,|N|)=(4,2)\) is impossible. Since \(K_b>N_b\), \((2,4)\) is also impossible. Hence both have three goods, with the following types:
+\[
+\begin{array}{c|cccc|cc}
+&|U|&|H|&|V|&|L|&|W|&|F|\\ \hline
+A&1&2&1&2&2&2\\
+B&2&2&1&1&2\ \text{or}\ 3&2\\
+C&2&1&2&1&2&3
+\end{array}
+\]
+For \(W\) choose a mixed pair if any such pair is \(e\)-high; otherwise choose a minimal mixed triple. All relevant ordinary inequalities are \eqref{eq:rank} and \(e(W)>e(x)>e(E)>e(N+p)\), \(b(K)>b(N)>b(E)\), \(t(F)>t(x)\), and \(t(V+L)<t(x)\). In this singleton part we do not assume that the singleton \(V\), when it is a singleton, exceeds \(p\) or every \(H\)-atom in row \(t\).
+
+\paragraph{Direct pair construction.}
+Take a native high pair \(P\) for endpoint \(j\), \(j(P)>j(x)\). Give the other endpoint \(k\) the pair \(x+a\) where \(a\) is its favorite singleton of the remaining five goods of \(R\setminus P\). Give the remaining four goods to \(b\). The first endpoint sees all remaining \(R\setminus P\) in full by \(j(R)<2j(x)\). For the other endpoint, if \(a_k\le x_k/2\), the bounded bundle's triple cuts are at most \(3a_k\le x_k+a_k\); otherwise its full value is less than \(2x_k-a_k\le x_k+a_k\). Row \(b\)'s four goods accept all \(S\)-cuts (at most four) and every pair's atomic cuts. Both endpoints strictly gain. The remaining comparison is \(b\)'s old utility.
+
+In type A, \(N_b<K_b\le4\), so the four new goods suffice. In type C take \(j=e\), \(P=W=u+h\) and remaining goods \(z,V_1,V_2,p,\ell\). If \(a\notin V\), \(b\) retains both \(V\)-atoms with two others whose sum is at least \(h_b\). If \(a=V_1\), then \(b\) gets \(z+V_2+p+\ell\) and \(K_b>N_b\) implies \(z+p>V_1+h+V_2-u\) in row \(b\); \(V_2+\ell\ge u\) gives the required nonloss. In type B with native \(W=u+h\) a pair, the \(t\)-favorite \(a\) of the remaining five is either \(v\) or \(p\) by \(V_t>U_t,p_t>H_t,L_t\). When \(a=p\), the new \(b\)-bundle contains \(v\) and the other \(H\)-atom and two items totaling at least \(h_b\). When \(a=v\), write the remaining \(U\)-atom as \(z\) and the remaining \(H\)-atom as \(r\). Then \(z+p>v+h+r-u\) from \(K_b>N_b\), and \(r+\ell\ge u\), so \(z+p+\ell>v+h\); the new bundle \(r+z+p+\ell\) exceeds \(N_b\).
+
+\paragraph{Hard type B, no mixed pair above \(x\) for \(e\).}
+Give \(e:x+a\) where \(a\) is its largest atom of \(E=U+\ell\), \(t:F=v+p\), and \(b\) the four-set \(B_4=H+(E-a)\). The latter has value \(\ge N_b\), since two \(E\)-atoms sum to at least \(v_b\). Row \(e\) sees all triples of \(B_4\): two \(H\)-atoms plus an \(E\)-atom are bounded by \(H_e+a_e<E_e+a_e<x_e+a_e\), and one \(H\)-atom plus two \(E\)-atoms contains a mixed pair (one member of \(U\)) whose value is at most \(x_e\). Row \(t\) sees its triples except possibly the two forms \(H+\ell\) or \(u+\ell+h\) when \(a\in U\) and \(u\) is the other \(U\)-atom. If \(a=\ell\), the bounds \(V_t>U_t,p_t>H_t\) cover all triples.
+
+If \(H+\ell\) is vetoed, assign
+\[
+ (x+v,\ H+\ell,\ U+p).
+\]
+Row \(e\) sees \(H\) and mixed \(H\)-atom-plus-\(\ell\) cuts because \(H_e<E_e<x_e\), \(\ell_e\le a_e\) and no mixed pair is \(e\)-high; it also sees \(U+p\) by \(K_e<E_e<x_e\). Row \(t\) sees \(U+p\) cuts by \(U_t<v_t,p_t>H_t\). Row \(b\) strictly gains \(K_b>N_b\), sees \(H\) and mixed \(H+\ell\) cuts (two \(U\)-atoms compensate the \(H\)-atom and \(p_b>\ell_b\)), as well as atomic cuts. Endpoints gain.
+
+Otherwise only a form \(J=u+\ell+h\) can be vetoed by \(t\); take a maximum rejected triple, with \(r\) the omitted \(H\)-atom. Then \(J_t>F_t>x_t\) and \(r_t\) is at most each item of \(J\): an atom of \(J\) smaller than \(r\) could be exchanged for \(r\), which gives a larger rejected triple, impossible because the other forms are accepted. Also \(p_t>H_t,\ V_t>U_t\).
+If \(p_b<h_b\), assign \((x+a,\ u+\ell+p,\ v+h+r)\). The bounded row has old \(N\), observes \(u+\ell<E_b<N_b\), and observes \(u+p,\ell+p\) by \(p_b<h_b\) and \(v_b+r_b\ge2\). The \(t\)-bundle gains since \(p_t>h_t\), and accepts all cuts of \(N\) by \(p_t>H_t\). Row \(e\) sees \(N\)'s cuts below \(E_e<x_e\) and the other triple's cuts below \(E_e\), using \(p_e<\ell_e\) and the choice of \(a\).
+If \(p_b\ge h_b\), assign \((x+a,\ J,\ v+p+r)\). Row \(b\) weakly gains, sees the \(J\)-cuts via \(u+\ell<E_b<N_b\) and \(h_b+2\le N_b\); \(e\) sees the last cuts below \((N+p)_e<E_e\). Row \(t\) sees \(F\) and \(v+r\le F\), with only \(p+r\) a possible veto. If vetoed, \(p_t+r_t>J_t>v_t+p_t\) gives \(r_t>v_t\), and hence \(v_t\) is smaller than every atom in \(J\). Give \((x+a,\ p+r,\ J+v)\). Row \(t\) observes the bounded three-item cuts, all worth at most \(J_t\). Row \(b\) gains because \(u_b+\ell_b\ge r_b\), and sees all pair cuts. Row \(e\) sees the original triple \(J\); \(u+\ell+v\) is bounded by \(x+a\) from \(U_e>V_e\), \(E_e<x_e\), \(a_e\ge u_e,\ell_e\). The other triples \(u+h+v,\ell+h+v\) are bounded by \(x+a\) since
+\(h_e+v_e<a_e+u_e+\ell_e-r_e-p_e\) by \(E_e>(N+p)_e\).
+This exhausts the singleton case.
+
+\subsection{Compound \texorpdfstring{\(T\)}{T} (exactly two atoms)}
+In this subsection \(a,h,z\) have the one meaning given next, and \(r\), \(x\) and \(X\) are single goods named where they occur.
+Here \(V=v,L=\ell,\ |U+H|=3\), and let \(W=a+h\) be the mixed pair with maximal \(e\)-value. It is native high. Write \(z\) for the unused atom of \(U+H\). There are two types:
+\[
+ {\rm I}:\ U=a+z,\ H=h;\qquad
+ {\rm II}:\ U=a,\ H=h+z .
+\]
+Thus \(a_e\ge z_e\) in I, \(h_e\ge z_e\) in II. We use \(W_e>T_e>E_e>(N+p)_e,K_e,F_e\); \(h_e>z_e+\ell_e\) in I and \(h_e>\ell_e,\ a_e>v_e+z_e+p_e\) in II. In I, \(N_b>E_b\) (two items versus three) forces both \(v_b,h_b\) strictly above every atom of \(E\) (because row values are in \([1,2]\)); \(h_b>p_b\). In II, \(K_b>N_b\) (two versus three) forces \(a_b,p_b\) above every atom of \(N\); \(p_b>\ell_b\). In row \(t\), \(v\) is the largest outside singleton by \(v_t>\rho_t(T),U_t\), and \(p_t>H_t,L_t\); both \(T\)-atoms exceed \(p_t\). Also \(F_t>T_t>K_t,E_t,N_t,W_t,v_t+\ell_t,(U+H)_t\). The native table applies to \(J_\ell=T+\ell\).
+
+Begin with
+\[
+ (W,\ F,\ B_4),\qquad B_4=T+\ell+z .
+\]
+Here \(B_{4,b}\ge N_b\) (in I \(N_b\le4\); in II \(K_b>N_b,K_b\le4\)). Row \(b\) sees all offer and atomic cuts. The possible failures are endpoint literal vetoes of \(B_4\).
+
+\paragraph{1. No row \(e\) veto.}
+If \(t\) accepts, done. Otherwise let \(D=B_4-r\) maximize \(t\)'s rejected triple, where \(r\) is its least-valued atom, \(r_t\le\ell_t<p_t\). Give \((W,D,F+r)\). Row \(t\) sees \(F+r\) cuts by maximal \(v_t\) and \(r_t<p_t\); \(e\) sees \(D\) cuts because it accepted all \(B_4\)-cuts. The bounded \(F+r\ge N\) and sees the \(D\)-pair cuts: in I \(p_b+r_b\ge2\ge h_b\), \(v_b>\ell_b,z_b\); in II \(v_b+r_b\ge2\ge a_b\), \(F_b+r_b\ge K_b>N_b\) and \(p_b>\ell_b,z_b\). The \(T\)-pair is old-safe for \(b\). Row \(e\) sees \(F+r\) except possibly \(v+r\) when \(r\in T\): \(r=\ell,z\) is safe by \(h_e>\ell_e,z_e\) in I, or by the old \(N\)-cut in II; \(p+r\) is bounded using \(p_e<\ell_e\) and acceptance of \(B_4\). If \(e(v+r)>e(W)\), use \((v+r,D,W+p)\). Row \(e\) accepts the new bounded triple's cuts by \(a_e,h_e>p_e\). Row \(t\) sees \(W,a+p,h+p\) by \(V_t>U_t,p_t>H_t,v_t\) largest. Row \(b\) weakly gains (\(h_b>z_b\) in I, \(W+p>K\) in II) and sees \(D\)-cuts by the same two-atom payment inequalities: I \(h_b>\ell_b,z_b,\ a_b+p_b\ge2\), II \(p_b>\ell_b,z_b,\ a_b+h_b\ge2\). All owners observe \(S\).
+
+\paragraph{2. Row \(e\) vetoes \(J_\ell=T+\ell\).}
+Use \((J_\ell,F,W+z)\). Row \(e\) sees bounded pair cuts by maximal mixed \(W\) and \(h_e>z_e+\ell_e\) in I, by \(h_e\ge z_e\) and the old \(N\)-cut \(H\) in II. Row \(t\) sees these cuts by \(V_t>U_t,p_t>H_t\) and sees \(J_\ell\)'s cuts by the native table. In I the bounded \(W+z=U+h>K>N\), \(h_b>\ell_b\), and \(U_b\ge2\) cover \(J_\ell\). In II \(W+z=a+H>N\) since \(a_b>v_b\). All cuts except possibly \(T\)-atom-plus-\(\ell\) are safe. If \(b\) rejects such a pair \(Q\subset J_\ell\), assign \((W+z,F,Q)\), leaving the other \(T\)-atom unassigned. Row \(b\) now exceeds \(W+z>N\) and observes its trims; row \(e\) gains above \(W\) and sees the atomic cuts of \(Q,F\); row \(t\) sees \(W+z\) by the native inequalities and \(Q\)-atoms by its acceptance of \(J_\ell\).
+
+\paragraph{3. Row \(e\) vetoes \(J_z=T+z\), but not \(J_\ell\).}
+Then \(z_e>\ell_e>p_e\). Use \((J_z,F,W+\ell)\). Row \(e\) observes the bounded triple cuts: \(a_e\ge z_e>\ell_e\) in I, \(a_e>v_e+z_e+p_e>\ell_e\) in II; \(t\) sees by \(V_t>U_t,p_t>H_t,L_t\). Row \(b\)'s value is \(\ge N\) in I by \(a_b+\ell_b\ge2\ge v_b\); \(h_b>z_b\) and \(a_b+\ell_b\ge2\) cover mixed \(T+z\)-cuts. In II \(W+\ell\ge K>N\) by \(h_b+\ell_b\ge2\ge p_b\), and \(a_b>z_b,h_b+\ell_b\ge2\) cover these cuts. The \(T\)-pair is accepted. In II \(t\) observes \(J_z\) by \(p_t>H_t\) since \(z\in H\). In I only a veto \(\tau+z>F\) in row \(t\), for a \(T\)-atom \(\tau\), remains; this is treated in paragraph 5.
+
+\paragraph{4. A genuine mixed triple veto \(M=x+\ell+z\), \(T=x+s\), neither \(J_\ell\) nor \(J_z\) vetoed.}
+In row \(e\), \(s<\min(\ell,z)\) (otherwise an accepted \(J_\ell\) or \(J_z\) would dominate \(M\)). Try \((M,F,B')\) with \(B'=W+s\). Its cuts are bounded by \(W_e\), from the minimal \(s_e\) and the orders above. In II \(B'_b\ge K_b>N_b\) by \(h_b+s_b\ge2\ge p_b\). It sees \(M\) except possibly \(x+\ell\) (use \(a_b>z_b\), \(h_b+s_b\ge2\)). Row \(t\) sees \(M\) by \(p_t>H_t,L_t\), maximal \(v_t\); it sees \(B'\) except possibly \(a+s\). If the latter \(Q=a+s\) is vetoed, assign \((M,Q,F+h)\); the bounded row gains because \(p_b>z_b\), sees \(M\) by \(p_b>\ell_b,z_b,\ v_b+h_b\ge2\); \(e\) observes the last bundle's cuts below \((N+p)_e<W_e\); \(t\) sees \(M\) and \(F+h\) cuts below its new \(Q_t>F_t\). If \(t\) does not veto but \(b\) vetoes \(Q=x+\ell\), give \((B',F,Q)\), leaving \(z\) charity. Row \(b\) increases and observes \(B'\) by the veto, row \(e\) increases above \(W\) and observes atoms, row \(t\) accepts both by the absence of its veto and its native cut bounds. If neither vetoes, the initial triple arrangement works.
+
+In I \(B'_b\ge N_b\) by \(a_b+s_b\ge2\ge v_b\), \(h_b>\ell_b,z_b\), and \(a_b+s_b\ge2\) gives all \(M\)-cuts. Row \(t\) has only two possible vetoes \(Q_1=x+z\) from \(M\), \(Q_2=a+s\) from \(B'\). If neither, done. If \(Q_2\) attains the maximum above \(F\), give \((M,Q_2,F+h)\). Row \(b\) gains and sees \(M\) by \(v_b>\ell_b,z_b,\ p_b+h_b\ge2\); \(e\) sees last cuts below \(W_e\); \(t\) sees \(M\)'s largest cut and the other cuts \(\le F_t\).
+If \(Q_1\) is the maximum above \(F\), then \(z_t>p_t\) (since \(x_t<v_t\)); \(M_e>W_e\) and \(h_e>z_e+\ell_e\) imply \(x_e>a_e\ge z_e\). Give \((a+x+\ell,\ v+z,\ h+s+p)\). If row \(t\) vetoes \(a+x\), then \(a_t>z_t\); upgrade to \((z+x+\ell,\ v+a,\ h+s+p)\). In either case its pair with the chosen partner sees all other cuts: the partner exceeds \(p_t>\ell_t,h_t\) and \(v_t\) is largest. Row \(e\) has at least \(M_e>W_e\) and sees \(h+s,h+p,s+p\le W_e\). Row \(b\)'s bundle exceeds \(N_b\) by \(s_b+p_b\ge2\), and observes \(e\)'s pairs by \(h_b>a_b,z_b,\ell_b\) and \(s_b+p_b\ge2\).
+
+\paragraph{5. Residual type I from paragraph 3.}
+Now \(J_\ell\) is accepted by \(e\), \(T+z>W\) in row \(e\), and \(t\) vetoes a cut \(\tau+z>v+p\) with \(\tau\in T\). Thus \(z_t>p_t\), and \(\tau_t>a_t+p_t\) since \(v_t>a_t+z_t\).
+Start with \((T+h,\ v+z,\ a+\ell+p)\). Both endpoints strictly gain and observe the other cuts: row \(e\) sees bounded pair cuts by \(E_e<W_e\), row \(t\) sees \(T+h\) cuts by \(h_t<p_t<z_t\) and sees \(a+\ell,a+p,\ell+p\le v_t+z_t\). If the bounded row does not meet its old floor, its \(S\)-threshold, or an \(e\)-cut, make the following exchange. Let \(X\) be the \(b\)-largest atom of \(T+h\). If a cut is rejected, both atoms of that pair exceed all old atoms \(a,\ell,p\) in row \(b\) (a pair larger than a triple in \([1,2]\)). If the floor fails, \(a+\ell+p<N=v+h\) implies \(h_b>a_b\) as \(\ell_b+p_b\ge2\ge v_b\), and \(h_b>\ell_b,p_b\). A failed offer floor implies the same since \(\rho_b(S)\le N_b\). Hence \(X_b\) dominates all old bounded atoms, and moving \(X\) to \(b\), \(a\) to \(e\), gives \(X+\ell+p\ge N\) in row \(b\), which observes all foreign cuts by \(X_b\) being maximal among \(T+h\) and \(\ell_b+p_b\ge2\).
+
+If \(X=h\), assign \((T+a,v+z,h+\ell+p)\). Row \(e\) sees \(h+\ell,h+p,\ell+p\le W_e\), since \(a_e\ge z_e>\ell_e\). Row \(t\)'s sole possible veto is a \(T\)-atom plus \(a\); if so \(a_t>z_t\), upgrade to \((T+z,v+a,h+\ell+p)\), with all cuts now safe (in \(b\), \(h_b>z_b\) and \(\ell_b+p_b\ge2\)).
+If \(X\) is a \(T\)-atom call it \(x\), with other atom \(q\). Give \((W+q,v+z,x+\ell+p)\). Row \(e\) sees last pair cuts because \(W_e\ge(T+\ell)_e\) and \(p_e<\ell_e\). Row \(t\) has only possible veto \(a+q\). If no veto, done. Otherwise \(a_t>z_t\); upgrade \(t:v+a\) and \(e:h+q+z\). Row \(t\) sees all cuts. If \(e\) accepts the bounded cuts and its utility exceeds \(E_e\), done. If \(h+q+z>E\) in row \(e\), then \(e\) accepts \(v+a\) (as \(a_e,v_e<E_e\)) and \(\ell+p\), and \(x+p<x+\ell\); so a veto by \(e\) implies \(h+q+z<x+\ell\). If \(h+q+z<x+\ell\) in row \(e\), \(W_e\ge x_e+q_e+\ell_e\) implies \(a_e>2q_e+z_e\); also \(x_e>q_e+2z_e>\max(q_e,p_e)\) by \(h_e>z_e+\ell_e\) and \(z_e>p_e\). If instead \(h+q+z\le E\) in row \(e\), then \(a_e\ge h_e+q_e-\ell_e>q_e+z_e\), and \(T+z>W\) gives \(x_e>h_e>p_e\).
+
+In either failure case try \((W,v+z,T+\ell+p)\). Row \(e\) sees every bounded triple except possibly \(x+\ell+p\): in the first case \(x_e>q_e\), in the second \(x_e>p_e\) ensures \(q+\ell+p\le T+\ell\le W\). If \(x+\ell+p>W\) is vetoed, assign \((x+\ell+p,v+z,a+h+q)\). In row \(e\), \(a>q\) and \(p>q\) by \(x+\ell+p>W\ge x+q+\ell\); \(h>q\). Thus it sees all last cuts below \(W\). Row \(b\) gains and observes \(x+\ell,x+p,\ell+p\) since \(a_b+q_b\ge2\ge\max(x_b,v_b)\) and \(h_b>p_b,\ell_b\). If \(t\) vetoes \(a+q\), upgrade \(t:v+a\) and replace \(a\) by \(z\) in the bounded bundle. The \(b\)-comparisons remain valid using \(z_b+q_b\ge2\), and \(e\) sees the new cuts since \(z_e,q_e\le a_e\), \(q_e<h_e\).
+
+It remains that \(e\) accepts every cut of \(T+\ell+p\) in the restored layout. If \(t\) accepts too, done. Otherwise its largest literal cut is \(T+p\), because each \(T\)-atom is strictly above \(p_t>\ell_t\). Assign \((W,T+p,v+z+\ell)\). Row \(b\) has \(\ge N\), since \(z_b+\ell_b\ge2\ge h_b\). Row \(e\) sees \(T+p\) cuts from acceptance of \(J_\ell\); row \(t\) sees \(v+z,v+\ell,z+\ell\) below its new utility \(>(v+z)_t\). If \(b\) accepts, done. Otherwise, with \(x\) and \(q\) as before, we argue as follows. Since \(v+z+\ell\ge N\), only a literal cut of the new \(t\)-triple can fail. Both of its atoms then exceed all three old bounded atoms by ratio two. Thus \(x_b>v_b\) and \(x_b+p_b+\ell_b\ge v_b+h_b=N_b\).
+
+Recall that \((W+q,v+z,x+\ell+p)\) and \((h+q+z,v+a,x+\ell+p)\) have failed, so \(a_t>z_t\) and \(h+q+z<x+\ell\) or \(h+q+z\le E\) in row \(e\). Try \((x+\ell+p,v+a,h+q+z)\). If the new \(e\)-value exceeds \(E_e\), it also exceeds \(h+q+z\) in both failure cases, so \(e\) sees the last bundle in full. The bounded row has \(\ge N\) and sees the new \(e\)-cuts by \(q_b+z_b\ge2\ge x_b,\ h_b>p_b,\ell_b\), and \(t\) sees \(x+\ell,x+p,\ell+p\) because \(x_t<v_t,\ell_t,p_t<a_t\). If the new \(e\)-value is at most \(E_e\), then \(T_e>E_e\ge(x+\ell+p)_e\) implies \(q_e>\ell_e+p_e\). In the veto failure case, \(x+q>h+2q+z-\ell>h+z+\ell+p\) in row \(e\); in the floor failure case \(T>E\ge h+q+z>h+z+\ell+p\). The final assignment \((T,v+a,h+z+\ell+p)\) works: \(e\) sees the bounded bundle in full, \(t\) sees each of its triples by \(a_t>z_t>p_t>h_t,\ell_t\) and \(v_t>a_t+z_t\), and the bounded four-set observes all cut thresholds. Both endpoints strictly gain.
+
+The bundle \(B_4=T+\ell+z\) of the initial compound-sink layout has four triples: \(T+\ell\), \(T+z\), and \(x+\ell+z\) for the two \(x\in T\). Hence row \(e\) vetoes none of them, or \(J_\ell=T+\ell\), or \(J_z=T+z\) but not \(J_\ell\), or only a mixed triple \(x+\ell+z\). The preceding five paragraphs cover these cases; paragraph 5 treats the type I exception that paragraph 3 leaves. Every allocation preserves the bounded row's old \(N\)-utility, not merely its \(S\)-threshold. All are valid residual witnesses, with both endpoint owners strictly improved. This contradicts the extremal choice for every favorite offer of size three, completing Lemma~\ref{lem:cap}.
+
+\setcounter{section}{\value{mainsections}}\renewcommand{\thesection}{\arabic{section}}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of \AIsystems, along with his own AI modeling tool,
+Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under
+the author's direction and step-by-step guidance. The author chose the problem, directed the work at each
+stage, decided which results to pursue and set the standards of verification. Under that direction the
+statements, their proofs, the programs and the text were obtained with these systems.
+The proofs were then checked separately, part by part, and each part was also tested by exact computation: every case of
+Appendices~\ref{app:capfour} and~\ref{app:capthree} by a solver for linear arithmetic over the rationals, those of
+Appendix~\ref{app:capthree} also on random exact instances, and Theorem~\ref{thm:two} by exhaustive enumeration for up to eight goods with small
+integer values and by sampling at nine goods. This led to one correction in the proof of Theorem~\ref{thm:two} (the last step of
+the case with bundle sizes three, two and three), to an argument for at most ten goods that uses
+Appendix~\ref{app:capfour} in place of an earlier computer-based result, and to short steps written out in the three
+appendices; no statement changed, except that Lemma~\ref{lem:one} and Corollary~\ref{cor:pairs} now name their assumption of positive generic values.
+There is no formal proof verification. The author is responsible for the content
+and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the results:} Theorems~\ref{thm:main} and~\ref{thm:two}, Lemmas~\ref{lem:cap} and~\ref{lem:one}, Proposition~\ref{prop:rank} and Corollary~\ref{cor:pairs} have analytical proofs in the text. The proofs use results of earlier work that are quoted and not proved here: the structural results of \citet{li} named in Section~\ref{sec:offers}, among them his Theorem~4, and the local analysis and the existence theorem for three agents of \citet{cgm}. For at most ten goods Theorem~\ref{thm:main} is also contained in Theorem~2 of \citet{li}, which needs no condition on the ratios and has a partly computer-assisted proof; our proof does not use that theorem. No step of the proofs of Theorems~\ref{thm:main} and~\ref{thm:two} uses a computation. Our programs corroborate two sub-branches of the proof in Appendix~\ref{app:completion}.
+
+\textbf{What remains open:} Whether four additive agents always have a complete EFX allocation, for any number of goods, when no valuation is restricted. We do not prove the eleven-good case without the condition on one agent.
+
+\textbf{Limits:} Theorem~\ref{thm:main} depends on structural results of \citet{li}, which are at present in a preprint and have not been refereed; Lemmas~\ref{lem:cap} and~\ref{lem:one}, Proposition~\ref{prop:rank} and Corollary~\ref{cor:pairs} use them too. Theorem~\ref{thm:main} needs one agent whose values lie within a factor of two of one another, or are all zero; we do not claim that the factor two is the best possible. Theorem~\ref{thm:two} is for at most nine goods and three nonempty bundles, and it keeps the utilities of two agents, not of all three and not their bundles. The results of Section~\ref{sec:ranks} are necessary conditions on a hypothetical counterexample.
+
+\textbf{Programs and saved outputs:} The folder \prog{code} of the repository named on the first page holds three programs in Python~3, their input data and their saved outputs. \prog{code/verify_examples.py} uses the standard library only and recomputes the counts of Section~\ref{sec:related} by exact enumeration. \prog{code/replay_source2_quad.py} and \prog{code/replay_sink_323.py} call the Z3 solver in exact linear arithmetic for the two sub-branches named there. Each of the three runs took from a few seconds to a few minutes on a desktop computer.
+
+\textbf{Earlier work:} The existence of complete EFX allocations for three agents and the obstruction to preserving all three utilities are due to \citet{cgm}, and the framework of favorite offers is due to \citet{li}. \citet{interval} require the ratio bound for every agent, and the results for three types of agents \citep{agenttypes} and three types of goods \citep{atashbar,davis,song} restrict other features of the valuations. Results in which only some of the agents are restricted are described in Section~\ref{sec:related}.
+
+{\sloppy\begin{thebibliography}{99}\small
+\setlength{\itemsep}{3pt}
+
+\bibitem[Alkassar, Fouz and Mehlhorn(2026)]{afm} Alkassar, E., Fouz, M. and Mehlhorn, K. (2026). Complete {EFX} allocations exist for four additive agents and up to nine goods. Preprint. \href{https://arxiv.org/abs/2608.08590v1}{\mbox{arXiv:2608.08590v1}}.
+
+\bibitem[Amanatidis et~al.(2021)]{interval} Amanatidis, G., Birmpas, G., Filos-Ratsikas, A., Hollender, A. and Voudouris, A. A. (2021). Maximum {Nash} welfare and other stories about {EFX}. \emph{Theoretical Computer Science} 863, 69--85. \href{https://doi.org/10.1016/j.tcs.2021.02.020}{doi:10.1016/j.tcs.2021.02.020}. Theorem~4.4 is the number in \href{https://arxiv.org/abs/2001.09838v2}{\mbox{arXiv:2001.09838v2}}.
+
+\bibitem[Atashbar(2026)]{atashbar} Atashbar, T. (2026). {EFX} allocations for three types of goods: Exact certificates for four agents up to 15 goods, five agents up to 12 goods and six agents up to 10 goods. Version 1.1, 30 November 2026. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/efx-three-types-of-goods}. \href{https://doi.org/10.5281/zenodo.24639718}{doi:10.5281/zenodo.24639718}.
+
+\bibitem[Berger et~al.(2022)]{berger} Berger, B., Cohen, A., Feldman, M. and Fiat, A. (2022). Almost full {EFX} exists for four agents. \emph{Proceedings of the AAAI Conference on Artificial Intelligence} 36(5), 4826--4833. \href{https://doi.org/10.1609/aaai.v36i5.20410}{doi:10.1609/aaai.v36i5.20410}. \href{https://arxiv.org/abs/2102.10654v2}{\mbox{arXiv:2102.10654v2}}, under the title ``(Almost full) {EFX} exists for four agents (and beyond)''.
+
+\bibitem[Bratby(2026)]{bratby} Bratby, J. (2026). Complete {EFX} allocations for four agents and ten goods with additive valuations. 12 December 2026. \href{https://doi.org/10.13140/RG.2.2.18285.42727}{doi:10.13140/RG.2.2.18285.42727}. \url{https://github.com/jb11206/EFX_4x10}.
+
+\bibitem[Chaudhury, Garg and Mehlhorn(2024)]{cgm} Chaudhury, B. R., Garg, J. and Mehlhorn, K. (2024). {EFX} exists for three agents. \emph{Journal of the ACM} 71(1), 1--27. \href{https://doi.org/10.1145/3616009}{doi:10.1145/3616009}. Preliminary version in \emph{Proceedings of the 21st ACM Conference on Economics and Computation}, 2020, 1--19, \href{https://doi.org/10.1145/3391403.3399511}{doi:10.1145/3391403.3399511}. The numbers of statements and sections are those of \href{https://arxiv.org/abs/2002.05119v3}{\mbox{arXiv:2002.05119v3}}.
+
+\bibitem[Chaudhury et~al.(2021)]{rainbow} Chaudhury, B. R., Garg, J., Mehlhorn, K., Mehta, R. and Misra, P. (2021). Improving {EFX} guarantees through rainbow cycle number. Preprint. \href{https://arxiv.org/abs/2103.01628v1}{\mbox{arXiv:2103.01628v1}}.
+
+\bibitem[Davis(2026)]{davis} Davis, C. (with OpenAI Codex) (2026). Four agents and three types of goods; Four-agent {EFX} when three agents have a middle preference. Supporting notes to {Pareto}-preserving {EFX} completion for additive goods, Solved conjectures, 27 December 2026. \href{https://github.com/1337isnot1337/solved-conjectures/tree/689ccefa97d01c786b311e03c09cdbfd6462e62c/results/efx-additive-goods}{GitHub repository \texttt{1337isnot1337/solved-conjectures}, commit \texttt{689ccefa}, folder \texttt{results/efx-additive-goods}}.
+
+\bibitem[Deniz(2026)]{deniz} Deniz, Z. D. (2026). Complete {EFX} allocations with one free agent, and for four agents and 11 goods. Preprint, version 1.0, 27 December 2026; files not public. \href{https://doi.org/10.5281/zenodo.25694777}{doi:10.5281/zenodo.25694777}.
+
+\bibitem[Dugongue(2026)]{dugongue} Dugongue (GitHub account) (2026). Complete {EFX} by reserving favorites and exchanging pairs. 16 December 2026. \url{https://github.com/Dugongue/MathProofs}, file \prog{EFXExchangeProofs/Triples.md}.
+
+\bibitem[HV et~al.(2025)]{agenttypes} HV, V. P., Ghosal, P., Nimbhorkar, P. and Varma, N. (2025). {EFX} exists for three types of agents. In \emph{Proceedings of the 26th ACM Conference on Economics and Computation}, ACM, 101--128. \href{https://doi.org/10.1145/3736252.3742509}{doi:10.1145/3736252.3742509}. \href{https://arxiv.org/abs/2410.13580v3}{\mbox{arXiv:2410.13580v3}}.
+
+\bibitem[Li(2026)]{li} Li, Y. (2026). {EFX} exists for four agents along a cycle or at most ten goods. Preprint, 22 December 2026. \href{https://arxiv.org/abs/2612.36871v1}{\mbox{arXiv:2612.36871v1}}.
+
+\bibitem[Nara3544(2026)]{nara} Nara3544 (GitHub account) (2026). Complete {EFX0} from one regular row: four agents and ten goods. 15 December 2026. \url{https://github.com/Nara3544/efx-four-agents-ten-goods}, file \prog{one-regular/ONE_REGULAR.md}.
+
+\bibitem[Song(2026)]{song} Song, L. (2026). {EFX} allocations exist for three types of goods. 27 December 2026. \href{https://doi.org/10.5281/zenodo.25682467}{doi:10.5281/zenodo.25682467}.
+\end{thebibliography}}
+\end{document}

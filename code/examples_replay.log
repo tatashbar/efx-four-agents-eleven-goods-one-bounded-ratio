@@ -1,0 +1,6 @@
+CGM example: (16, 15, 10) 21 [2, 13, 4] 0
+positive generic CGM perturbation: (16782, 15633, 10400) 18 [2, 11, 4] 0
+source2_quad exact positive control: (110, 56, 19) complete 330 protected 205 certificate hits 75
+sink_323 exact positive control: (46, 16, 18) complete 459 protected 296 certificate hits 137
+one-bounded hypothesis-separation example: complete EFX witness (193, 530, 44, 1280)
+All exact regression checks passed.

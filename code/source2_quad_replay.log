@@ -1,0 +1,3 @@
+case source2_quad: 293 valid unique masks, 261 complete
+necessary-condition base: sat
+base + simultaneous reallocation failures: unsat

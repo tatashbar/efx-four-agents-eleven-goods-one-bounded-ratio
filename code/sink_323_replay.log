@@ -1,0 +1,3 @@
+case sink_323: 627 valid unique masks, 531 complete
+necessary-condition base: sat
+base + simultaneous reallocation failures: unsat

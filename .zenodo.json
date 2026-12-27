@@ -1,0 +1,49 @@
+{
+ "title": "Complete EFX for Four Additive Agents and Eleven Goods with One Bounded-Ratio Valuation",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "publication_date": "2026-12-27",
+ "version": "1.0",
+ "language": "eng",
+ "creators": [
+  {
+   "name": "Atashbar, Tohid",
+   "orcid": "0009-0006-9907-2777"
+  }
+ ],
+ "description": "<p>Every instance with four additive agents and at most eleven indivisible goods admits a complete allocation that is envy-free up to any good, including zero-valued goods, provided at least one agent values all goods within a factor of two of one another (or values all goods at zero). No restriction is imposed on the other three valuations. A separate result establishes that every partial EFX allocation of at most nine goods among three additive agents, with all three bundles nonempty, has a complete EFX allocation preserving the utilities of any prescribed two agents. This is different from ordinary EFX existence and does not assert Pareto preservation of all three. Combining it with Li's favorite-offer framework eliminates every favorite-offer cardinality in the stated four-agent class. We also derive rank restrictions for hypothetical counterexamples without the ratio assumption. The new eleven-good step and the prescribed-two completion theorem have analytical proofs; supplementary exact computations corroborate two local branches but are not premises of those proofs. The four-agent theorem uses structural results of Li (2026), which are at present in a preprint that has not been refereed. Unrestricted four-agent EFX remains open.</p><p>The modeling work in this paper was carried out by the author with the use of three AI systems, Astra 6.3 (OpenAI), and Claude Fable 5.2 and Claude Opus 5.6 (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (&quot;The Studio&quot;), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the statements, their proofs, the programs and the text were obtained with these systems. The proofs were then checked separately, part by part, and each part was also tested by exact computation: every case of Appendices B and C by a solver for linear arithmetic over the rationals, those of Appendix C also on random exact instances, and Theorem 2 by exhaustive enumeration for up to eight goods with small integer values and by sampling at nine goods. This led to one correction in the proof of Theorem 2 (the last step of the case with bundle sizes three, two and three), to an argument for at most ten goods that uses Appendix B in place of an earlier computer-based result, and to short steps written out in the three appendices; no statement changed, except that Lemma 4 and Corollary 6 now name their assumption of positive generic values. There is no formal proof verification. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The programs, their input data and their saved outputs are in the repository https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio.</p><p>The views expressed in this paper are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: text, certificates and saved outputs CC BY 4.0; programs MIT.</p>",
+ "access_right": "open",
+ "license": "cc-by-4.0",
+ "keywords": [
+  "fair division",
+  "indivisible goods",
+  "envy-freeness up to any good",
+  "EFX",
+  "additive valuations",
+  "four agents",
+  "partial allocations",
+  "complete allocations"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio",
+   "relation": "isSupplementedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "arXiv:2612.36871",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2002.05119",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2608.08590",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}

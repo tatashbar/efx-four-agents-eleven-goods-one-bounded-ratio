@@ -1,0 +1,54 @@
+{
+  "oldEF": true,
+  "oldown": [
+    110,
+    56,
+    19
+  ],
+  "full": 330,
+  "good": 205,
+  "cert_hits": 75,
+  "witness": [
+    9,
+    150,
+    352
+  ],
+  "V": [
+    [
+      100,
+      10,
+      20,
+      20,
+      15,
+      1,
+      108,
+      3,
+      5
+    ],
+    [
+      45,
+      5,
+      30,
+      10,
+      8,
+      8,
+      10,
+      30,
+      12
+    ],
+    [
+      4,
+      4,
+      6,
+      6,
+      3,
+      3,
+      10,
+      9,
+      9
+    ]
+  ],
+  "base_failures": [],
+  "scope": "exact source2 quad narrow native UNSAT base positive control",
+  "normalization": "divide each row by oldown"
+}
