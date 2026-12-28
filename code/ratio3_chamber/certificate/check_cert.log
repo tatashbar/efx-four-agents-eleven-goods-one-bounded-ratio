@@ -1,0 +1,10 @@
+formula sha256 eee0abd78ff286d551773c424fec9cceb842e8183b29a74edc3bfeb594718016
+shapeA True atoms in file 5767 with lemmas 5767 clauses 25982 lemmas checked exactly 136
+cadical153 without lemmas SAT | with lemmas UNSAT
+glucose4 without lemmas SAT | with lemmas UNSAT
+minisat22 without lemmas SAT | with lemmas UNSAT
+formula sha256 eee0abd78ff286d551773c424fec9cceb842e8183b29a74edc3bfeb594718016
+shapeA False atoms in file 5767 with lemmas 5767 clauses 25982 lemmas checked exactly 120
+cadical153 without lemmas SAT | with lemmas UNSAT
+glucose4 without lemmas SAT | with lemmas UNSAT
+minisat22 without lemmas SAT | with lemmas UNSAT

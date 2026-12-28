@@ -1,16 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Complete EFX for Four Additive Agents and Eleven Goods with One Bounded-Ratio Valuation"
+title: "Complete EFX for Four Additive Agents and Eleven Goods under Partial Restrictions on Valuations"
 authors:
   - family-names: "Atashbar"
     given-names: "Tohid"
     orcid: "https://orcid.org/0009-0006-9907-2777"
-version: "1.0"
+version: "1.1"
 date-released: "2026-12-27"
 license: CC-BY-4.0
 doi: "10.5281/zenodo.25699327"
 repository-code: "https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio"
-abstract: "Every instance with four additive agents and at most eleven indivisible goods admits a complete allocation that is envy-free up to any good, including zero-valued goods, provided at least one agent values all goods within a factor of two of one another (or values all goods at zero). No restriction is imposed on the other three valuations. A separate result establishes that every partial EFX allocation of at most nine goods among three additive agents, with all three bundles nonempty, has a complete EFX allocation preserving the utilities of any prescribed two agents. This is different from ordinary EFX existence and does not assert Pareto preservation of all three. Combining it with Li's favorite-offer framework eliminates every favorite-offer cardinality in the stated four-agent class. We also derive rank restrictions for hypothetical counterexamples without the ratio assumption. The new eleven-good step and the prescribed-two completion theorem have analytical proofs; supplementary exact computations corroborate two local branches but are not premises of those proofs. The four-agent theorem uses structural results of Li (2026), which are at present in a preprint that has not been refereed. Unrestricted four-agent EFX remains open."
+abstract: "Every instance with four additive agents and at most eleven indivisible goods admits a complete allocation that is envy-free up to any good (EFX), including zero-valued goods, provided at least one agent values all goods within a factor of two of one another (or values all goods at zero). No restriction is imposed on the other three valuations. We also establish a second sufficient condition: at least two agents have a largest single-good value of at most twice their smallest plus their second smallest, and the other two are unrestricted. The condition holds whenever the ratio of the largest to the smallest value is at most three, and it also allows one good to be worth much less than all the others. For two restricted agents and eleven goods, Kumar and Roy (2025) give existence under a stronger condition. A separate result establishes that every partial EFX allocation of at most nine goods among three additive agents, with all three bundles nonempty, has a complete EFX allocation preserving the utilities of any prescribed two agents. We also derive further results for four agents and eleven goods; they are necessary conditions on counterexamples, not existence results. One of them, for the case of one agent with ratio at most three, is a computer-assisted exclusion (exact linear arithmetic, decided by the solver Z3) of one selected chamber of configurations. The two existence theorems and the prescribed-two completion have analytical proofs. The two existence theorems use structural results of Li (2026), which are at present in a preprint that has not been refereed. Unrestricted four-agent EFX remains open. The paper has not yet been peer reviewed."
 keywords:
   - "fair division"
   - "indivisible goods"
@@ -20,3 +20,5 @@ keywords:
   - "four agents"
   - "partial allocations"
   - "complete allocations"
+  - "favorite offers"
+  - "computer-assisted proof"

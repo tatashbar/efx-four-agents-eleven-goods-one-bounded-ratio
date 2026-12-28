@@ -1,0 +1,184 @@
+{
+  "source_sha": "887773dbfd14986926c5548e282270bc5e13e1f61c3aab97882f68a86677ad79",
+  "base_sha": "8d98de236df95328b8a71753a4b61a1aabd7c51b8e037cfe0e7457cc84efb134",
+  "exit": 0,
+  "result": "UNSAT",
+  "solver_rounds": 3,
+  "solver_seconds": 52.80173537999508,
+  "base_asserts": 521,
+  "base_bytes": 461945,
+  "final_sha": "eee0abd78ff286d551773c424fec9cceb842e8183b29a74edc3bfeb594718016",
+  "final_bytes": 817237,
+  "final_assertions": 1021,
+  "extra": 500,
+  "checked": {
+    "witness": 100,
+    "full": 39,
+    "max": 180,
+    "pi": 181
+  },
+  "unique_learn": 908,
+  "models": [
+    {
+      "round": 1,
+      "shape": 0,
+      "V": [
+        [
+          22186,
+          10965,
+          3175,
+          3335,
+          7118,
+          6862,
+          14396,
+          21898,
+          7502,
+          13788,
+          3911
+        ],
+        [
+          43391,
+          21586,
+          2965,
+          3038,
+          3403,
+          47378,
+          43245,
+          21878,
+          61647,
+          7098,
+          7025
+        ],
+        [
+          3396,
+          1574,
+          4492,
+          3369,
+          1777,
+          1619,
+          2467,
+          2688,
+          4722,
+          3121,
+          3157
+        ],
+        [
+          6640,
+          28,
+          7564,
+          3831,
+          14,
+          10513,
+          7424,
+          6906,
+          3789,
+          252,
+          3411
+        ]
+      ],
+      "caps": [
+        36326,
+        67942,
+        9462,
+        14232
+      ],
+      "efx_phys": 4069,
+      "efx_labels": 5447,
+      "witness_phys": [
+        45
+      ],
+      "witness_labels": [
+        49
+      ],
+      "seconds": 14.27460503099428
+    },
+    {
+      "round": 2,
+      "shape": 1,
+      "V": [
+        [
+          427,
+          4,
+          8,
+          10,
+          4,
+          419,
+          4,
+          427,
+          411,
+          4,
+          2
+        ],
+        [
+          387,
+          8,
+          471,
+          4,
+          12,
+          347,
+          391,
+          475,
+          427,
+          423,
+          495
+        ],
+        [
+          2637,
+          902,
+          2499,
+          1689,
+          902,
+          2637,
+          879,
+          902,
+          2591,
+          1620,
+          2522
+        ],
+        [
+          124,
+          91,
+          1,
+          103,
+          2,
+          114,
+          107,
+          109,
+          2,
+          109,
+          98
+        ]
+      ],
+      "caps": [
+        439,
+        866,
+        6038,
+        216
+      ],
+      "efx_phys": 3524,
+      "efx_labels": 5262,
+      "witness_phys": [
+        50
+      ],
+      "witness_labels": [
+        51
+      ],
+      "seconds": 19.827628720988287
+    }
+  ],
+  "batch_hashes": [
+    {
+      "round": 1,
+      "n": 241,
+      "sha": "f5bdcfb68a2639edb4fd89c11443ca4529c2b38c353cb1933f7f108b0e6280c9"
+    },
+    {
+      "round": 2,
+      "n": 259,
+      "sha": "83d61c14f7788c0528043f024498d9f01db9363e7f5467e831757adae6aec0c0"
+    }
+  ],
+  "base_reconstruction": "Initial BASE line deterministically regenerated from source prefix before L=C.CDLL; exact hash equals original run. No SMT call in reconstruction.",
+  "scope": "Selected one bounded ratio<=3 S3/T2 ordinary extremal fixed-endpoint-sum chamber; no general theorem.",
+  "replay": "Run verify_learned.py and replay_final.py. Independent replay already passed."
+}

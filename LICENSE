@@ -1,11 +1,11 @@
-Complete EFX for Four Additive Agents and Eleven Goods with One Bounded-Ratio Valuation
+Complete EFX for Four Additive Agents and Eleven Goods under Partial Restrictions on Valuations
 
 Copyright (c) 2026 Tohid Atashbar
 
 1. TEXT AND DATA
 
-The text (paper/), the certificates, input data and saved outputs of the programs (the .json and
-.log files in code/) and the documentation in this repository are licensed under the Creative Commons Attribution 4.0
+The text (paper/), the certificates, input data and saved outputs of the programs (the .json, .smt2
+and .log files in code/) and the documentation in this repository are licensed under the Creative Commons Attribution 4.0
 International License (CC BY 4.0).
 
 You may share and adapt the material for any purpose, provided that you give

@@ -1,0 +1,6 @@
+Independent replay performed on 27 December 2026, byte-verified formula, system libz3 SMT-LIB evaluator.
+FORMULA 817237 eee0abd78ff286d551773c424fec9cceb842e8183b29a74edc3bfeb594718016
+EXACT_REPLAY unsat
+seconds 73.75115280899627
+Original solver: incremental Z3 C API. Independent solver invocation: Z3_eval_smtlib2_string.
+Preflight: deterministic source prefix regenerated base 521 assertions and both batches 241/259, final byte equality. All 500 learned origins independently checked with exact integer and rational arithmetic.
