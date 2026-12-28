@@ -1,21 +1,22 @@
 # Exact computations
 
-Programs in Python 3, with their input data and saved outputs. The answers rest on exact integers, exact fractions or exact linear arithmetic, and no program uses the network. The programs in this folder corroborate two sub-branches of the proof in Appendix A of the paper, recompute the counts of Section 6 and give two examples for Theorem 3. They are not premises of the proofs. The folder `ratio3_chamber/` is different: Theorem 12 of the paper rests on it.
+Programs in Python 3, with their input data and saved outputs. The answers rest on exact integers, exact fractions or exact linear arithmetic, and no program uses the network. The programs in this folder corroborate two sub-branches of the proof in Appendix A of the paper, recompute the counts of Section 8 and give examples for Theorems 1, 3, 4 and 24. They are not premises of the proofs. The folder `ratio3_chamber/` is different: Theorem 14 of the paper rests on it.
 
 ## The programs in this folder
 
 | Program | What it checks | Input data | Saved output |
 | --- | --- | --- | --- |
-| `verify_examples.py` | Enumerates all complete allocations of the seven-good example of Chaudhury, Garg and Mehlhorn (their Theorem 21): 21 are EFX, and 2, 13 and 4 of them preserve the utilities of the pairs 1,2, then 1,3, then 2,3; none preserves all three. Repeats this for a strictly positive perturbation. Recounts one numerical example for each of the two solver programs. Checks the four rows given in Section 6 and finds a complete EFX allocation for them. | the two `*_positive_control.json` files and the two certificates | `examples_replay.log` |
+| `verify_examples.py` | Enumerates all complete allocations of the seven-good example of Chaudhury, Garg and Mehlhorn (their Theorem 21): 21 are EFX, and 2, 13 and 4 of them preserve the utilities of the pairs 1,2, then 1,3, then 2,3; none preserves all three. Repeats this for a strictly positive perturbation. Recounts one numerical example for each of the two solver programs. Checks the four rows given in Section 8 and finds a complete EFX allocation for them. | the two `*_positive_control.json` files and the two certificates | `examples_replay.log` |
 | `replay_source2_quad.py` | A sub-branch of the case "Source 2 a quadruple" of Appendix A: nine goods, shape 2,4,2, both the retained and the discarded part of source 2 are pairs, protected pair 2,3. It assumes further inequalities that the branch in the paper does not assume (for example, agent 3 values each of the two retained goods of source 2 below c, and agent 1 values c+b' above a+d+e), so it covers a part of that branch only. It takes a fixed list of 293 reallocations and shows with the Z3 solver that the inequalities of the configuration can hold (`sat`), but not together with the failure of every reallocation on the list (`unsat`). | `source2_quad_certificate.json` | `source2_quad_replay.log` |
 | `replay_sink_323.py` | The branch "Shape 3,2,3, sink minimum cardinality two" of Appendix A in which the retained part of source 1 is a pair, the protected pair is 2,3, agent 1 is a champion of the sink with two goods, agent 2 is not, and agent 1 rejects the cut a_0+e. It takes a fixed list of 627 reallocations and shows in the same way that at least one of them always works. It does not follow the argument printed in the paper for this branch. | `sink_323_certificate.json` | `sink_323_replay.log` |
 | `verify_wider_scope.py` | Two examples with four agents and eleven goods in which two agents satisfy the condition of Theorem 3 with a ratio above three, in the second example with one good of value zero. For each it finds a complete EFX allocation and prints it as four bit masks. It illustrates the theorem and proves nothing in general. | none | `wider_scope.log` |
+| `verify_revision3.py` | Three examples with four agents and eleven goods, each with a complete EFX allocation that it finds: one agent satisfies the condition of Theorem 1 with a ratio above two; three agents satisfy the condition of Theorem 4 but not those of Theorems 1 and 3; and three agents satisfy it with two goods of value zero. Two examples with three agents and eleven goods for Theorem 24, one that starts from a partial allocation and has two agents with three disjoint high pairs, and one in which all three agents have them; for each it finds a complete EFX allocation above the thresholds. It uses exact integers, illustrates the theorems and proves nothing in general. | none | `revision3_examples.log` |
 
 The conditions of the two branches are written into the programs with short comments; they are not derived there. The certificates are lists of bundles written as bit masks. The programs check that the listed bundles are nonempty and disjoint before they call the solver. The answers of the solver for these two programs are not themselves checked by a second program.
 
 ## The folder `ratio3_chamber/`
 
-This is the computation of Appendix E of the paper, on which Theorem 12 rests: favorite offer of three goods, envied bundle of two goods, one agent of ratio at most three.
+This is the computation of Appendix E of the paper, on which Theorem 14 rests: favorite offer of three goods, envied bundle of two goods, one agent of ratio at most three.
 
 | File | What it is |
 | --- | --- |
@@ -77,7 +78,7 @@ python3 replay_final.py
 
 On a desktop computer the first two took a few seconds each and the third two to three minutes. `verify_wider_scope.py` and `verify_learned.py` took about a second or two each, `replay_final.py` one to three minutes. `replay_final.py` stops after five minutes, and the answer `unknown` is then not a result.
 
-## Theorem 12: commands for any system, including Windows
+## Theorem 14: commands for any system, including Windows
 
 From this folder. On Linux and macOS write `python3` instead of `python`.
 

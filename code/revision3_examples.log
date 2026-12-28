@@ -1,0 +1,6 @@
+Pair-dominance profile outside ratio two: ([[9, 10], [6, 7, 8], [4, 5, 11], [1, 2, 3]], [200, 152, 2099, 3063])
+Three-row sum-three profile outside both earlier classes: ([[7, 8, 9, 10], [4, 5, 6], [1, 2, 3], [11]], [4022, 3018, 3021, 2049])
+Three-row two-zero outlier profile: ([[8, 9, 10, 11], [5, 6, 7], [3, 4], [1, 2]], [400, 300, 200, 2333])
+Eleven residual goods, two dense rows and one sparse seeded row: ([[6, 8, 9, 10, 11], [3, 4, 5, 7], [1, 2]], [141216, 118876, 45059])
+Eleven residual goods, unseeded three dense rows: ([[8, 9, 10, 11], [1, 4, 6, 7], [2, 3, 5]], [116608, 127081, 94230])
+All exact illustrative checks passed.

@@ -23,24 +23,24 @@
 \title{Complete EFX for Four Additive Agents and Eleven Goods\\ under Partial Restrictions on Valuations}
 \author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
 author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version 1.1, 27 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio}.}}
+\date{Version 1.2, 27 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio}.}}
 
 \begin{document}
 \lefthyphenmin=2 \righthyphenmin=3
 \maketitle
 
 \begin{abstract}
-\noindent Every instance with four additive agents and at most eleven indivisible goods admits a complete allocation that is envy-free up to any good (EFX), including zero-valued goods, provided at least one agent values all goods within a factor of two of one another (or values all goods at zero). No restriction is imposed on the other three valuations. We also establish a second sufficient condition: at least two agents have a largest single-good value of at most twice their smallest plus their second smallest, and the other two are unrestricted. The condition holds whenever the ratio of the largest to the smallest value is at most three, and it also allows one good to be worth much less than all the others. For two restricted agents and eleven goods, Kumar and Roy (2025) give existence under a stronger condition. A separate result establishes that every partial EFX allocation of at most nine goods among three additive agents, with all three bundles nonempty, has a complete EFX allocation preserving the utilities of any prescribed two agents. We also derive further results for four agents and eleven goods; they are necessary conditions on counterexamples, not existence results. One of them, for the case of one agent with ratio at most three, is a computer-assisted exclusion (exact linear arithmetic, decided by the solver Z3) of one selected chamber of configurations. The two existence theorems and the prescribed-two completion have analytical proofs. The two existence theorems use structural results of Li (2026), which are at present in a preprint that has not been refereed. Unrestricted four-agent EFX remains open. The paper has not yet been peer reviewed.
+\noindent A complete allocation is envy-free up to any good (EFX) if no agent envies another agent's bundle once any single good, including one she values at zero, is removed. For an agent, let $s_1\le s_2\le\cdots$ be her values of single goods and $s_{\max}$ the largest. For four additive agents and at most eleven indivisible goods, a complete EFX allocation exists if (i) one agent has $s_{\max}\le s_1+s_2$, or (ii) two agents have $s_{\max}\le 2s_1+s_2$, or (iii) three agents have $s_{\max}\le s_1+s_2+s_3$; the other agents are unrestricted. Condition (i) holds when the agent's values are within a factor of two. For eleven goods, Kumar and Roy (2025) give existence when two or three agents satisfy a condition that for additive agents implies the one in (i), with arbitrary monotone valuations for the others. Also, a partial EFX allocation of at most nine goods among three agents with nonempty bundles can be completed so that two agents chosen in advance keep their utilities; all three can keep prescribed levels when enough disjoint pairs of goods are worth more. Further results are necessary conditions on counterexamples with eleven goods, not existence results; one is computer-assisted, and another has its case proofs in a supplement. The existence theorems use structural results of Li (2026), an unrefereed preprint. Unrestricted four-agent EFX remains open. The paper is not yet peer reviewed.
 \end{abstract}
 
 \noindent\textbf{JEL:} C62, D63. \quad \textbf{Keywords:} fair division, indivisible goods, envy-freeness up to any good, EFX, additive valuations, four agents, partial allocations, complete allocations.
 
 \section{Introduction}\label{sec:intro}
-An allocation of indivisible goods is envy-free up to any good (EFX) if no agent envies another agent's bundle once any single good is removed from it. A complete EFX allocation is known to exist for two agents and for three additive agents \citep{cgm}. Four additive agents always admit a partial EFX allocation with at most one unassigned item \citep{berger}. For four additive agents, recent results establish complete EFX allocations for up to nine goods \citep{afm} and then for up to ten goods \citep[Theorem~2]{li}, with a partly computer-assisted proof, in a preprint; a computer-assisted result for ten goods was announced ten days earlier by \citet{bratby}. We treat the next size, eleven goods, for two classes in which only some agents are restricted. For two restricted agents, \citet{kumarroy} give existence under a stronger condition on their values and with arbitrary monotone valuations for the other two; Theorem~\ref{thm:tworows} weakens the condition. In the first class one agent is restricted (Theorem~\ref{thm:main}); the other three may have arbitrarily dispersed item values, different cardinal and ordinal preferences, and no shared ranking. In the second class two agents are restricted by a weaker condition, which allows one good of very low value, and the other two are arbitrary (Theorem~\ref{thm:tworows}). Neither hypothesis bounds the number of types of goods or the rank of the matrix of values. The two sufficient conditions are incomparable: one restricts a single row more strongly, the other restricts two rows more weakly.
+An allocation of indivisible goods is envy-free up to any good (EFX) if no agent envies another agent's bundle once any single good is removed from it. A complete EFX allocation is known to exist for two agents and for three additive agents \citep{cgm}. Four additive agents always admit a partial EFX allocation with at most one unassigned item \citep{berger}. For four additive agents, recent results establish complete EFX allocations for up to nine goods \citep{afm} and then for up to ten goods \citep[Theorem~2]{li}, with a partly computer-assisted proof, in a preprint; a computer-assisted result for ten goods was announced ten days earlier by \citet{bratby}. We treat the next size, eleven goods, for three classes in which only some agents are restricted. In the first class one agent is restricted: any two goods are together worth at least as much to her as any single good (Theorem~\ref{thm:pairsum}). This holds when her values lie within a factor of two of one another (Corollary~\ref{thm:main}). The other three agents may have arbitrarily dispersed item values, different cardinal and ordinal preferences, and no shared ranking. In the second class two agents are restricted by a weaker condition, which allows one good of very low value (Theorem~\ref{thm:tworows}). In the third class three agents are restricted by a still weaker condition, which allows two such goods (Theorem~\ref{thm:threerows}). The conditions compare the largest value of a single good with a sum of the smallest ones; they do not bound the number of types of goods or the rank of the matrix of values. No two of the three classes are nested: a weaker condition is required of more agents. The three conditions become weaker as the number of restricted agents grows: with \(m\) goods, \(s_m\le s_1+s_2\) implies \(s_m\le 2s_1+s_2\), which implies \(s_m\le s_1+s_2+s_3\). For two or three restricted agents, \citet{kumarroy} give existence under a condition that for additive agents implies all three, and with arbitrary monotone valuations for the other agents. The condition of Theorem~\ref{thm:pairsum}, that any two goods are worth at least any one good, is used by \citet{dugongue}, who for eleven goods requires it of three agents; Theorem~\ref{thm:pairsum} requires it of one. Section~\ref{sec:related} compares the results.
 
-A second question is of interest on its own: when a partial EFX allocation of three agents is completed, for how many agents can the old utility be kept as a floor? \citet{cgm} give, with their existence proof for three agents, an example in which no complete EFX allocation preserves the utilities of all three. Our theorem for at most nine goods (Theorem~\ref{thm:two}) protects two agents chosen in advance. This additional control is what allows a three-agent completion to serve as a witness for a fourth agent's favorite offer (both terms are defined in Section~\ref{sec:offers}).
+A second question is of interest on its own: when a partial EFX allocation of three agents is completed, for how many agents can the old utility be kept as a floor? \citet{cgm} give, with their existence proof for three agents, an example in which no complete EFX allocation preserves the utilities of all three. Our theorem for at most nine goods (Theorem~\ref{thm:two}) protects two agents chosen in advance. This additional control is what allows a three-agent completion to serve as a witness for a fourth agent's favorite offer (both terms are defined in Section~\ref{sec:offers}). In Section~\ref{sec:densecompletion} all three agents keep prescribed utility levels, under a condition on the number of disjoint pairs of goods that are worth more than these levels; with a partial allocation above the levels as a starting point, only two of the three agents need this condition.
 
-Without the two conditions we derive necessary conditions on counterexamples with four agents and eleven goods: on the ranks of goods in favorite offers (Section~\ref{sec:ranks}), on the favorite offers of different agents and on the values of the goods outside them (Section~\ref{sec:structural}), and on a special class of threshold graphs (Appendix~\ref{app:graphs}). For the case in which one agent has a ratio of at most three between her largest and smallest value, Theorem~\ref{thm:chamber} excludes one chamber of configurations; this step is computer-assisted (Appendix~\ref{app:computational}), and it does not prove existence in that case.
+Without the three conditions we derive necessary conditions on counterexamples with four agents and eleven goods: on the ranks of goods in favorite offers (Section~\ref{sec:ranks}), on the favorite offers of different agents and on the values of the goods outside them (Section~\ref{sec:structural}), on a special class of threshold graphs (Appendix~\ref{app:graphs}), and on the case in which all favorite offers are pairs of goods (Section~\ref{sec:newstruct}). The case proofs of one theorem of Section~\ref{sec:newstruct}, Theorem~\ref{thm:two-top}, are in the supplement to this paper, ``Supplement: Case Proofs for the Two-Favorites Theorem'', which is in the same repository. For the case in which one agent has a ratio of at most three between her largest and smallest value, Theorem~\ref{thm:chamber} excludes one chamber of configurations; this step is computer-assisted (Appendix~\ref{app:computational}), and it does not prove existence in that case.
 
 \section{Definitions and results}\label{sec:defs}
 Let \(M\) be a finite set of goods. Each agent \(i\) has nonnegative additive utility \(i(B)=\sum_{g\in B}v_i(g)\). We abbreviate singleton \(\{g\}\) to \(g\), and use \(+\) or juxtaposition for disjoint union. Put
@@ -49,24 +49,45 @@ Let \(M\) be a finite set of goods. Each agent \(i\) has nonnegative additive ut
 \]
 A partial allocation is a tuple of disjoint bundles, complete when their union is \(M\). It is \(\efx\) if \(i(X_i)\ge\rho_i(X_j)\) for all ordered pairs. This literal deletion convention includes goods worth zero to the observer. Nonempty partial means each own bundle is nonempty. An ordinary envy edge \(i\to j\) means \(i(X_i)<i(X_j)\).
 
-\begin{theorem}[Four agents, one bounded ratio]\label{thm:main}
-Let \(|M|\le11\) and let there be four nonnegative additive agents. If one agent \(b\) has \(p_b\le b(g)\le2p_b\) for all \(g\in M\) for some \(p_b>0\), or \(b(g)=0\) for all \(g\), then a complete \(\efx\) allocation exists.
+For an agent \(i\) let \(s_1\le s_2\le\cdots\le s_{|M|}\) denote the ordered singleton values \(i(g)\), \(g\in M\). With at most one good every allocation is \(\efx\).
+
+\begin{theorem}[One row satisfying pair dominance]\label{thm:pairsum}
+Let there be four nonnegative additive agents and a set \(M\) of goods with \(2\le|M|\le11\). If the ordered values
+\(s_1\le\cdots\le s_{|M|}\) of at least one agent satisfy \(s_{|M|}\le s_1+s_2\), then a complete \(\efx\) allocation
+exists. The three other rows are unrestricted.
 \end{theorem}
+The condition says that any two goods together are worth at least as much to this agent as any single good. It
+contains Corollary~\ref{thm:main} for \(|M|\ge2\): if all values lie in \([p_b,2p_b]\), then
+\(s_{|M|}\le2p_b\le s_1+s_2\), and the zero row satisfies it with equality. It does not bound the ratio of the values:
+the row \((0,1,\ldots,1)\) satisfies it. The proof is given in Appendix~\ref{app:pairdominance}. It extends the proof of the following special case, which is given in Section~\ref{sec:offers} with Appendices~\ref{app:capfour} and~\ref{app:capthree}.
+\begin{corollary}[Four agents, one bounded ratio]\label{thm:main}
+Let \(|M|\le11\) and let there be four nonnegative additive agents. If one agent \(b\) has \(p_b\le b(g)\le2p_b\) for all \(g\in M\) for some \(p_b>0\), or \(b(g)=0\) for all \(g\), then a complete \(\efx\) allocation exists.
+\end{corollary}
+
+\begin{theorem}[Four agents, two rows with one potentially low outlier]\label{thm:tworows}
+Let there be four nonnegative additive agents and a set \(M\) of goods with \(2\le|M|\le11\). If the ordered singleton values of at least two agents satisfy
+\[
+s_{|M|}\le 2s_1+s_2,
+\]
+then a complete \(\efx\) allocation exists. In particular, two rows of ratio at most three suffice, and the two other rows are unrestricted.
+\end{theorem}
+The proof is in Appendix~\ref{app:tworows}. For example, a row with entries \(10,100,101,\ldots,109\) satisfies the condition despite a ratio of \(10.9\). Indeed \((\epsilon,1,\ldots,1)\) qualifies for every \(\epsilon\in[0,1]\), so there is no universal finite ratio bound in the two-row theorem.
+
+\begin{theorem}[Four agents, three rows with two potentially low outliers]\label{thm:threerows}
+Let there be four nonnegative additive agents and a set \(M\) of goods with \(3\le|M|\le11\). For at least three agents, let \(s_1\le s_2\le\cdots\le s_{|M|}\) denote that agent's ordered singleton values. If each of those three rows satisfies
+\[
+s_{|M|}\le s_1+s_2+s_3,
+\]
+then a complete \(\efx\) allocation exists. The fourth row is unrestricted. With at most two goods the conclusion holds without a condition.
+\end{theorem}
+The proof is in Appendix~\ref{app:threerows}. For example, each of the three rows can have the values \(1,2,100,100.1,\ldots,100.8\), in different orders and with different values in different rows; such a row satisfies this condition but not those of Theorems~\ref{thm:pairsum} and~\ref{thm:tworows}. The three conditions become weaker from Theorem~\ref{thm:pairsum} to Theorem~\ref{thm:threerows}, and the number of agents who have to satisfy them grows from one to three. For eleven goods and three agents who weakly prefer every set of three goods to every set of two, with an arbitrary monotone fourth agent, existence is due to \citet[Theorem~3.2(ii)]{kumarroy}; for additive agents that condition reads \(s_1+s_2+s_3\ge s_{10}+s_{11}\) and implies the one above.
+
 \begin{theorem}[Prescribed-two completion]\label{thm:two}
 For three nonnegative additive agents and \(|M|\le9\), let \(X\) be a partial \(\efx\) allocation with all three own bundles nonempty. For any prescribed distinct pair \(I\) of agents, there exists a complete \(\efx\) allocation \(Y\) such that \(i(Y_i)\ge i(X_i)\) for all \(i\in I\).
 \end{theorem}
 Theorem~\ref{thm:two} protects the two utility floors, not the physical contents of the two bundles. Appendix~\ref{app:completion} gives the explicit local constructions and a perturbation that keeps the original partial allocation EFX.
 
-\begin{theorem}[Four agents, two rows with one potentially low outlier]\label{thm:tworows}
-Let there be four nonnegative additive agents and a set \(M\) of goods with \(2\le|M|\le11\). For at least two agents, let \(s_1\le s_2\le\cdots\le s_{|M|}\) denote that agent's ordered singleton values. If each of those two rows satisfies
-\[
-s_{|M|}\le 2s_1+s_2,
-\]
-then a complete \(\efx\) allocation exists. With at most one good every allocation is \(\efx\). In particular, two rows of ratio at most three suffice, and the two other rows are unrestricted.
-\end{theorem}
-The proof is in Appendix~\ref{app:tworows}. For example, a row with entries \(10,100,101,\ldots,109\) satisfies the condition despite a ratio of \(10.9\). Indeed \((\epsilon,1,\ldots,1)\) qualifies for every \(\epsilon\in[0,1]\), so there is no universal finite ratio bound in the two-row theorem.
-
-\section{Favorite offers and proof of the main theorem}\label{sec:offers}
+\section{Favorite offers and one bounded ratio}\label{sec:offers}
 We use the structural part of the framework of \citet[Sections~2--5, 7.1 and 7.2, Appendices~A and~B]{li}. These parts hold for any number of goods and do not use his finite ten-good computation. First take strictly positive valuations with distinct subset sums in each row. Fix a chooser \(c\). An offer \(S\) for \(c\) is a subset of goods with a partial EFX allocation outside it among the other three agents, each receiving utility at least \(\rho_i(S)\). This allocation is called a witness. Choose \(S\) maximizing \(c(S)\) over offers; positivity implies inclusion-maximality. By Li's Theorem 4 (the complete-witness theorem), a complete witness for \(S\) can be replaced by one in which every one-good deletion of each of the three bundles is again an offer. Since \(S\) is a favorite offer of \(c\), giving \(S\) to \(c\) completes an EFX allocation for all four. We do not assume the chooser accepts the cuts of an arbitrary complete witness.
 
 In a counterexample no favorite offer has a complete witness, by the complete-witness theorem. This is the only
@@ -108,7 +129,7 @@ In a hypothetical counterexample with eleven goods and \(b(g)\in[1,2]\), every f
 \begin{proof}
 It suffices to exclude sizes four and three. Appendices~\ref{app:capfour} and \ref{app:capthree} supply the respective constructions, including both possible cardinalities of \(T\) for size three. Each construction is a residual witness observing \(S\), strictly improving both endpoint owners while weakly improving the bounded row. This contradicts the extremal Pareto refinement. No common favorite offer across choosers and no comparison from \(c\) toward the new holdings is used.
 \end{proof}
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\begin{proof}[Proof of Corollary~\ref{thm:main}]
 Suppose the bounded row \(b\) is strictly positive, all rows are positive and generic, \(|M|\le 11\), and no complete
 \(\efx\) allocation exists. Scale \(b\) to \([1,2]\), pick a chooser \(c\ne b\), and let \(S\) be its favorite offer. By
 the complete-witness theorem \(S\) has no complete witness, so the structure above applies: \(|S|\ge2\), and at least
@@ -236,26 +257,101 @@ Let \(A\cap B\ne\varnothing\). By symmetry let \(\theta_A\ge\theta_B\). Then \(B
 Let \(A\cap B=\varnothing\). Since \(b(A-a)=\theta_A\), the second inequality gives \(b(G+a)\ge2\theta_B-\theta_A\ge\theta_B\ge\theta_A\). So \(b\) accepts all cuts of \(A-a\) and \(B\), and the empty cut of \(x\). By Proposition~\ref{prop:highcaps}, \(i(A-a)>i(x)\) and \(j(B)>j(x)\), and \(k\) holds \(x\). Each arbitrary agent is an endpoint for every other arbitrary chooser, so \(\rho_i(B)<i(x)\), \(\rho_j(A)<j(x)\), \(\rho_k(A)<k(x)\) and \(\rho_k(B)<k(x)\). These cover all comparisons among \(i,j,k\).
 \end{proof}
 
+\section{Further exclusions by thresholds and pair topology}\label{sec:newstruct}
+Every statement in this section is about a positive generic hypothetical counterexample with exactly eleven goods. A favorite offer (or favorite pair) is an actual offer of maximum value, not an arbitrary set of that size. The deletion convention is that of Section~\ref{sec:defs}. The configurations treated here do not cover all counterexamples. \citet{naradistinct} shows that four additive agents with at most thirteen goods have a complete \(\efx\) allocation whenever four distinct goods can be assigned to them so that each receives one of her favorite goods. In a counterexample with at most thirteen goods at least two agents therefore share their favorite good. The configurations excluded here are of this kind. For ten goods, notes in the same repository treat a common favorite good and two favorite goods shared by two agents each, under the condition that a favorite good is worth at least any two other goods. The proof of Theorem~\ref{thm:two-top} is outlined below; its case proofs are written out in the supplement, and we cite them by the names of its parts (T-score, T-exposure, T-bridge, T-reserves, T0b, T0a, T0, T2 and T3). The other proofs of this section are in the paper.
+
+\begin{theorem}[Common favorite, matching number at most one]\label{thm:matchingonefull}
+Suppose every chooser's actual favorite offer is a pair, all four rows have the same global favorite physical good $h$, and, for each row $i$, the graph on $M\setminus\{h\}$ with edges $uv$ when $i(u+v)>i(h)$ has matching number at most one. Then the profile cannot be a counterexample.
+\end{theorem}
+\begin{proof}
+Every row \(i\) is a row other than the chooser for some favorite offer, and there it has an edge outside that offer: \(W\) for \(e\), \(F\) for \(t\), and \(N\) or \(K\) for \(n\). So every graph has matching number exactly one, and Theorem~\ref{thm:graphs} applies. By Lemma~\ref{lem:allornone} either all statements \(P_i\) hold or none does. These cases are impossible by Propositions~\ref{prop:allP} and~\ref{prop:noP}. The lemma and the two propositions are proved in Appendix~\ref{app:graphs}, after Theorem~\ref{thm:graphs}. That these bundles are pairs is shown there in the paragraph on the shape of a witness: \(|T|=3\) and \(|U+H|=3\), since a bundle \(T\) of two goods would itself be an edge.
+\end{proof}
+
+\begin{theorem}[Two physical favorites, pair offers]\label{thm:two-top}
+In a positive generic four-agent profile with exactly eleven goods, suppose all four actual favorite offers are pairs, with two rows favoring $x$ globally and two favoring $y\ne x$ globally. If any actual favorite pair differs from $\{x,y\}$, the profile cannot be a counterexample. Thus a surviving profile in this two-plus-two case must have all four actual favorite pairs equal to $\{x,y\}$.
+\end{theorem}
+\begin{proof}
+Each actual pair contains its chooser's own global favorite, by Proposition~\ref{prop:rank}. Call a pair \emph{cross} if it contains both favorites and \emph{side} otherwise. Let $L=M\setminus\{x,y\}$. For a side chooser with favorite $x$ and offer $x+a$, the old sink is the singleton $y$, both $y$-rows are endpoints, and the other $x$-row is the bystander. The endpoint budget in \eqref{eq:budget} and the symmetric chooser score imply that in rows of the chooser and both endpoints the value of $L\setminus\{a\}$ is strictly below twice their own global singleton. The score proof is supplied in Supplement T-score. It gives the chooser her favorite part of Li's
+two-budget cut, the bystander the other part, and the two endpoints the offer and the sink, which would be a complete
+\(\efx\) allocation if the bound failed.
+
+If the side chooser's same-favorite mate is cross, choose that mate's actual cross offer instead. All three offering rows are precisely the three rows with the strict small budgets above. The sink is compound, and the bystander's two-piece cut of its complement has full value at least twice the bystander's old compound utility, strictly above twice its global singleton. Hence $a$ cannot belong to this sink. Both endpoints value the sink and their respective native arms $W,F$ strictly above their global singletons. Their two disjoint native arms avoid the sink. Under the small-budget inequalities, each arm must then contain $a$, a contradiction to disjointness. This argument simultaneously covers one or three cross pairs, and two cross pairs with side choosers in opposite groups. Only the side offer of one row and the cross offer of its same-favorite mate are used (see also Supplement T3).
+
+Only two configurations besides all-cross remain. For four side pairs, the companion goods are distinct: repeated physical companions for any two side choosers would force distinct unique bystanders at an identical physical cut. The disjoint cap exchange and companion rank then force common physical top two goods and the common intersecting threshold family on the five remaining tail goods. These facts are proved in Supplements T0b, T0a and in the last part of T0. Supplement T0 then gives the threshold exchange proof
+for tail pieces of two, three and four goods, with zero to four successive cuts. If exactly two side pairs belong to one group, Supplement T2 gives the side-bystander and other-cross-bystander constructions. In both bystander roles the budgets exclude the bystander's own companion, respectively both side companions, from the
+compound sink. If a side row is the bystander, the native arms and pairs of goods give the contradiction; if the other
+cross row is the bystander, a minimal high part of the two-piece cut is used. In each case the favorite-offer exposure gives the contradiction. All cardinalities and all coincidences of companions are treated there. Consequently only all-cross can survive.
+
+The proof, with the parts of the supplement that it cites, uses Theorem~\ref{thm:two} (through the exposure argument of Supplements T-exposure and T-bridge), Lemma~\ref{lem:one}, Propositions~\ref{prop:rank} and~\ref{prop:caps}, the packing of safe offers in Supplement T-reserves (in Supplement T0a), and from \citet{li} Lemmas~4 and~5, Theorem~4, the opening of Section~7, and Sections~7.1 and~7.2.
+\end{proof}
+
+\begin{lemma}[Dense sink restriction]\label{lem:densesink}
+For an actual favorite pair $S$, write $\theta_i=\rho_i(S)$. If the sink row $t$ of its extremal residual witness has three disjoint pairs outside $S$ each strictly worth more than $\theta_t$, then its sink bundle $T$ cannot have size at least three.
+\end{lemma}
+\begin{proof}
+In row $t$, every atom of $H,L,p$ is below every atom of $T$, and $\rho_t(T)<\theta_t$. If $|T|\ge3$, no pair avoiding $U+V$ exceeds $\theta_t$, because its two atoms are each either in $T$ or below each atom of $T$. Thus a matching of size three requires at least three atoms in $U+V$. Since $H,L,p$ are nonempty, the cardinalities of the nine residual goods force $|T|=3$ and $|U+V|=3$. Each of the three high pairs uses a distinct core atom and a distinct noncore partner. Any two partners have combined value at most $\rho_t(T)<\theta_t$; therefore each pair of core atoms is high. However the native bystander partition of $R$ into two pieces below $\theta_t$ in the endpoint row $t$ cannot contain a triangle of high core pairs (one piece must contain two). Contradiction.
+\end{proof}
+
+\begin{proposition}[Same-favorite dense common-pair configuration]\label{prop:commonpairdense}
+Suppose all four actual pairs equal $G=\{x,y\}$, two rows favor $x$ and two favor $y$, and in each row both atoms of $G$ exceed every outside singleton. For a fixed chooser $q$ and extremal bystander $n$ with the same favorite, suppose that $q,n$ have matching number at least two, and $e,t$ at least three, in the outside-$G$ graphs of pairs strictly above their respective maximum singleton values. This fixed-witness configuration is impossible.
+\end{proposition}
+\begin{proof}
+Take $S=G$ as the favorite pair of the chooser $q$. The residual rows are $n,e,t$. For each of them
+$\theta_i=\rho_i(G)$ is the larger of $i(x),i(y)$, which exceeds every outside singleton. The rows $e$ and $t$
+each have three disjoint outside pairs strictly above $\theta_i$. This contradicts
+Corollary~\ref{cor:densefavorite}, by which at most one residual row can have three such pairs.
+\end{proof}
+
+\section{Threshold-preserving completion with dense pair matchings}\label{sec:densecompletion}
+We now give a different completion theorem, which reaches three thresholds instead of keeping two utilities. For three additive rows on nine goods and a row-specific threshold $d_i$, call a physical pair high for $i$ if its value is strictly greater than $d_i$. Density here means that three disjoint high pairs exist; it is not a condition on the number of edges.
+
+\begin{theorem}[Matching-three threshold completion]\label{thm:thresholdcompletion}
+Let three nonnegative additive agents value exactly nine goods. Let $d_i$ be at least the largest singleton in row $i$. If each row has three disjoint high pairs, then there is a complete literal $\efx$ allocation with own utilities at least $d_i$ for all three.
+\end{theorem}
+\begin{theorem}[Seeded completion with two dense rows]\label{thm:seeded}
+Let the valuations be positive generic, there be exactly nine goods, and $d_i$ be at least the largest singleton in each row. Suppose there is a partial $\efx$ allocation with every own utility strictly greater than $d_i$ (in particular every own bundle is compound). If two of the rows have three disjoint high pairs, the partial allocation can be replaced by a complete $\efx$ allocation with all own utilities at least their respective $d_i$. The third row need not have any high matching.
+\end{theorem}
+The proof in Appendix~\ref{app:densecompletion} modifies the finite lexicographic improvement proof of \citet{cgm} at each point at which a utility floor could be lost. The unseeded theorem uses a matching of the three agents to disjoint high pairs. That such pairs exist also follows from the argument with which \citet[proof of Proposition~14]{bl} compare an instance with the instance in which all agents rank the goods in the same order: in each agent's own order the pairs formed by her first and sixth, second and fifth, and third and fourth goods are high, and picking in the order \(1,2,3,3,2,1\) gives each agent a high pair. We do not claim this fact as new.
+
+\citet[Theorem~21]{cgm} show that the utilities of all three agents in a partial \(\efx\) allocation cannot always be kept. Our Theorem~\ref{thm:thresholdcompletion} does not keep them: it gives each agent a prescribed threshold, under a condition on pairs of goods, and the threshold may be below her utility in the given partial allocation.
+
+\begin{corollary}[Favorite pair with two dense residual rows]\label{cor:densefavorite}
+In a positive generic hypothetical eleven-good counterexample, let $S$ be any actual favorite pair for which each residual row's threshold $\theta_i=\rho_i(S)$ is strictly above every outside singleton. At most one of the three residual rows can have three disjoint pairs strictly exceeding $\theta_i$.
+\end{corollary}
+\begin{proof}
+The actual favorite witness already supplies a partial EFX seed with utility at least $\theta_i$ for all residual rows. Distinct subset sums and physical disjointness make these inequalities strict. Theorem~\ref{thm:seeded} preserves all three thresholds, yielding a complete favorite witness, hence Li's Theorem 4 gives a contradiction.
+\end{proof}
+In particular, if all four actual favorite pairs equal the same physical pair $G$ containing every row's global favorite, there can be at most one row with a matching of size three in its outside-$G$ high-pair graph: if there were two, choose another row as chooser and apply the corollary. Proposition~\ref{prop:commonpairdense} is a case of the corollary. The seeded result requires neither a common favorite good nor a common favorite pair.
+
+\begin{theorem}[Extension to eleven residual goods]\label{thm:dense11}
+Theorems~\ref{thm:thresholdcompletion} and \ref{thm:seeded} remain true with at most eleven goods in place of exactly nine (under the same respective hypotheses).
+\end{theorem}
+As a consequence, in a hypothetical counterexample with four positive generic additive agents and at most thirteen goods, no actual favorite pair whose residual thresholds strictly exceed all outside singletons has two residual rows with matching number at least three in their high-pair graphs. By the result of \citet{naradistinct} quoted in Section~\ref{sec:newstruct}, at least two agents share their favorite good in such a counterexample. This is a conditional structural result, not unrestricted EFX for thirteen goods.
+
 \section{Relation to prior work and reproducibility}\label{sec:related}
 \citet{cgm} prove existence for three agents and document the obstruction to full Pareto improvement. On the seven-good instance of their Theorem 21, exact enumeration of the labeled complete allocations gives 21 EFX allocations, with 2, 13, and 4 preserving respectively the pairs \(1,2\), \(1,3\), and \(2,3\) relative to the indicated partial allocation. None preserves all three. The program \prog{code/verify_examples.py} reproduces these counts and repeats the enumeration for a strictly positive generic perturbation of the instance; the obstruction itself is due to Chaudhury, Garg and Mehlhorn.
 
-The interval-valued result of \citet[Theorem~4.4]{interval} requires the ratio bound in \emph{every} row and permits any number of goods and agents. The theorem for three types of agents \citep{agenttypes} instead limits the number of distinct valuation functions, and the results for three types of goods \citep{atashbar,davis,song} restrict the columns of the matrix of values, one column for each good. These hypotheses are different from ours, which bound the values of one or two agents. For example, for \(j=1,\dots,11\), choose rows
+The interval-valued result of \citet[Theorem~4.4]{interval} requires the ratio bound in \emph{every} row and permits any number of goods and agents. The theorem for three types of agents \citep{agenttypes} instead limits the number of distinct valuation functions, and the results for three types of goods \citep{atashbar,davis,song} restrict the columns of the matrix of values, one column for each good. These hypotheses are different from ours, which compare values of one, two or three agents. For example, for \(j=1,\dots,11\), choose rows
 \[
   11+j,\qquad j^2+1,\qquad (12-j)^3+1,\qquad 2^j+1.
 \]
-Only the first has maximum/minimum at most two. The four rows are distinct even after row scaling, and all eleven columns differ. Thus this example is within our hypothesis without being an all-interval, three-agent-type, or three-item-type instance. It illustrates the scopes of the results; it is not evidence for the theorem.
+Only the first has maximum/minimum at most two. The four rows are distinct even after row scaling, and all eleven columns differ. Thus this example satisfies the hypothesis of Corollary~\ref{thm:main} without being an all-interval, three-agent-type, or three-item-type instance. It illustrates the scopes of the results; it is not evidence for the theorem.
 
-Results on allocations that leave few goods unassigned \citep{berger}, on completion under a no-crossing condition, and on existence for rank-two or middle-preference profiles \citep{davis} give complementary conclusions.
+Results on allocations that leave few goods unassigned \citep{berger}, on completion under a no-crossing condition, and on existence for rank-two or middle-preference profiles \citep{davis} answer different questions.
 
-Several results restrict only some of the agents. The closest to Theorem~\ref{thm:tworows} is due to \citet[Theorem~3.3]{kumarroy}. For four agents and eleven goods it requires two agents who weakly prefer every set of three goods to every set of two, and every set of two to every single good; the other two may have arbitrary monotone valuations. For an additive agent the requirement says that her three least valuable goods are together worth at least her two most valuable ones. With \(s_1\le\cdots\le s_{11}\), this reads \(s_1+s_2+s_3\ge s_{10}+s_{11}\), and since \(s_3\le s_{10}\) it implies \(s_{11}\le s_1+s_2\le 2s_1+s_2\). Theorem~\ref{thm:tworows} therefore weakens the condition on the two restricted agents, while it requires additive valuations of the other two. A ratio of at most \(3/2\) between the largest and the smallest value suffices for the condition of \citet{kumarroy}, a ratio of two does not; a ratio of three suffices for ours. \citet[Theorem~1]{fakhry} also covers four agents and eleven goods with two arbitrary monotone agents. There the two restricted agents compare bundles by size, except for at most two goods each, and the two sets of exceptional goods are disjoint. Neither that condition nor ours implies the other.
+Several results restrict only some of the agents. \citet[Theorem~3.3]{kumarroy} require, for four agents and eleven goods, two agents who weakly prefer every set of three goods to every set of two, and every set of two to every single good; the other two may have arbitrary monotone valuations. Their Theorem~3.2 requires the comparison of three goods with two of three agents and leaves one agent arbitrary. For an additive agent each of these requirements says that \(s_1+s_2+s_3\ge s_{10}+s_{11}\). Since \(s_3\le s_{10}\), this implies \(s_{11}\le s_1+s_2\), and hence the conditions of Theorems~\ref{thm:tworows} and~\ref{thm:threerows} as well. The converse fails: the row \(10,100,101,\dots,109\) satisfies \(s_{11}\le s_1+s_2\), but \(211<217\). For four additive agents and eleven goods, both cases are therefore contained in Theorem~\ref{thm:pairsum}, which needs one such agent. Their results are more general in another direction, since they allow monotone valuations that are not additive, and any number of agents.
 
-Two public notes are also close. \citet{nara} treats four additive agents and ten goods, where one agent's three least valuable goods are together worth at least her two most valuable ones and the other three agents are arbitrary. Theorem~\ref{thm:main} has one good more and a different condition on the one agent: a ratio of at most \(3/2\) between her largest and smallest value suffices for the condition of the note, a ratio of two does not. \citet{dugongue} treats, for four agents and eleven goods, three additive agents for whom any two goods are worth at least any one good, which holds when the ratio is at most two, and one arbitrary additive agent. Theorem~\ref{thm:main} puts the ratio condition on one agent instead of three. Theorem~\ref{thm:tworows} needs two agents instead of three, and a weaker condition on them. For four agents who all have values \(1,2,3\) up to scaling, \citet{correia} gives existence for any number of goods; for eleven goods this case is also covered by Theorem~\ref{thm:tworows}.
+\citet[Theorem~1]{fakhry} also covers four agents and eleven goods, with two arbitrary monotone agents, or with one. The restricted agents compare bundles by size, except for a few goods each: at most two goods for each of two agents, with disjoint sets of exceptional goods, or at most four for each of three agents, with conditions on the intersections of these sets. For an additive agent this means that all goods outside the exceptional set have the same value, the largest in the row. Neither this condition nor those of Theorems~\ref{thm:pairsum} and~\ref{thm:threerows} implies the other. If each of three additive agents has at most two exceptional goods, her row satisfies the condition of Theorem~\ref{thm:threerows}. The row \(11,12,\dots,21\) satisfies ours and not his; a row with three goods of value \(0\) and eight of value \(1\) is allowed in his result with three restricted agents and satisfies none of ours.
 
-A record deposited on 27 December 2026 \citep{deniz} announces, in its title, results on complete EFX allocations with one free agent and for four agents and eleven goods. Its public description does not state the assumptions on the valuations, and its files are not public, so we cannot say how its results relate to Theorems~\ref{thm:main} and~\ref{thm:tworows}.
+Theorems~\ref{thm:tworows} and~\ref{thm:threerows} are not nested either. A row that satisfies \(s_{|M|}\le2s_1+s_2\) also satisfies \(s_{|M|}\le s_1+s_2+s_3\), but Theorem~\ref{thm:threerows} asks for three such rows and Theorem~\ref{thm:tworows} for two.
 
-For three agents, the argument of \citet{cgm} never lowers the utility of one agent chosen in advance, and their Theorem~21 shows that all three utilities cannot always be kept. Theorem~\ref{thm:two} keeps two, for at most nine goods. With four additive agents and nine goods even one agent chosen in advance cannot always be protected, for a version of EFX with a small multiplicative error \citep[Theorem~25]{rainbow}.
+Public notes are also close. \citet{dugongue} uses the condition of Theorem~\ref{thm:pairsum}, that any two goods are worth at least any one good, for any number of agents. For four agents and eleven goods the note requires it of three additive agents, with one arbitrary additive agent. Theorem~\ref{thm:pairsum} requires it of one agent. \citet{nara} treats four additive agents and ten goods, where one agent satisfies \(s_1+s_2+s_3\ge s_9+s_{10}\) and the other three are arbitrary; another note in the same repository (file \prog{FLOOR.md}) treats ten goods when every agent satisfies a condition implied by \(s_{10}\le s_1+s_2+s_3\). Theorem~\ref{thm:threerows} has one good more and requires \(s_{11}\le s_1+s_2+s_3\) of three agents. For four agents who all have values \(1,2,3\) up to scaling, \citet{correia} gives existence for any number of goods; for eleven goods this case is also covered by Theorems~\ref{thm:tworows} and~\ref{thm:threerows}.
 
-The main recent result for comparison, with no restriction on the valuations and a bound on the number of goods, is that of \citet{li}. Two supplementary programs, \prog{code/replay_source2_quad.py} and \prog{code/replay_sink_323.py}, treat in exact linear arithmetic two named sub-branches of Appendix~\ref{app:completion}, both for the protected pair \(\{2,3\}\): a sub-branch of the case in which source 2 is a quadruple, and the branch of the shape \(3,2,3\) in which row 1 rejects \(a_0+e\). In each of them the conditions under which all the listed reallocations fail are inconsistent. The programs corroborate the analytical local constructions; they do not certify the whole space of valuations of eleven goods. The proofs of Theorems~\ref{thm:main}, \ref{thm:two} and~\ref{thm:tworows} do not rely on the correctness of a solver, for any number of goods up to the bounds stated; none of them uses Theorem~2 of \citet{li}, whose proof is partly computer-assisted. The separate exclusion of the selected chamber in Appendix~\ref{app:computational} does use an exact computation of unsatisfiability by a solver, with a saved formula that can be run again, a program that checks the origin of its clauses, and a certificate that can be checked without that solver. Theorems~\ref{thm:main} and~\ref{thm:tworows} depend on Li's structural theorems, which are at present in a preprint and not refereed. Of these, Theorem~\ref{thm:tworows} uses his Sections~2--5 and~7.1 with his Appendices~A and~B; it uses neither Theorem~\ref{thm:two} nor Section~\ref{sec:ranks}. We do not prove the eleven-good case without one of the two conditions. No proof is formalized in a proof assistant, and the paper has not yet been peer reviewed.
+A record deposited on 27 December 2026 \citep{deniz} announces, in its title, results on complete EFX allocations with one free agent and for four agents and eleven goods. Its public description does not state the assumptions on the valuations, and its files are not public, so we cannot say how its results relate to Theorems~\ref{thm:pairsum}, \ref{thm:tworows} and~\ref{thm:threerows}.
+
+For three agents, the argument of \citet{cgm} never lowers the utility of one agent chosen in advance, and their Theorem~21 shows that all three utilities cannot always be kept. Theorem~\ref{thm:two} keeps two, for at most nine goods. Theorems~\ref{thm:thresholdcompletion}, \ref{thm:seeded} and~\ref{thm:dense11} keep three prescribed levels, under a condition on disjoint pairs. The seed of their proof is an allocation of one pair of high value to each agent; its existence also follows from the argument of \citet[proof of Proposition~14]{bl}, and we give a direct proof. With four additive agents and nine goods even one agent chosen in advance cannot always be protected, for a version of EFX with a small multiplicative error \citep[Theorem~25]{rainbow}.
+
+The main recent result for comparison, with no restriction on the valuations and a bound on the number of goods, is that of \citet{li}. Two supplementary programs, \prog{code/replay_source2_quad.py} and \prog{code/replay_sink_323.py}, treat in exact linear arithmetic two named sub-branches of Appendix~\ref{app:completion}, both for the protected pair \(\{2,3\}\): a sub-branch of the case in which source 2 is a quadruple, and the branch of the shape \(3,2,3\) in which row 1 rejects \(a_0+e\). In each of them the conditions under which all the listed reallocations fail are inconsistent. The programs corroborate the analytical local constructions; they do not certify the whole space of valuations of eleven goods. The proofs of Corollary~\ref{thm:main} and Theorems~\ref{thm:pairsum}, \ref{thm:tworows}, \ref{thm:threerows} and~\ref{thm:two} do not rely on the correctness of a solver, for any number of goods up to the bounds stated; none of them uses Theorem~2 of \citet{li}, whose proof is partly computer-assisted. The separate exclusion of the selected chamber in Appendix~\ref{app:computational} does use an exact computation of unsatisfiability by a solver, with a saved formula that can be run again, a program that checks the origin of its clauses, and a certificate that can be checked without that solver. Theorems~\ref{thm:pairsum}, \ref{thm:tworows} and~\ref{thm:threerows} and Corollary~\ref{thm:main} depend on Li's structural theorems, which are at present in a preprint and not refereed. Of these, Theorems~\ref{thm:tworows} and~\ref{thm:threerows} use his Sections~2--5 and~7.1 with his Appendices~A and~B; they use neither Theorem~\ref{thm:two} nor Section~\ref{sec:ranks}. We do not prove the eleven-good case without one of the three conditions. No proof is formalized in a proof assistant, and the paper has not yet been peer reviewed.
 
 \newcounter{mainsections}\setcounter{mainsections}{\value{section}}
 \appendix
@@ -568,7 +664,7 @@ Consider a hypothetical counterexample with eleven goods and positive generic va
 Suppose that every \(G_i\) has at least one edge and no two disjoint edges. Order the vertices as \(g_1,g_2,\dots\) by decreasing \(i\)-value. Replacing an endpoint of an edge by a more valuable good gives an edge again. If \(g_2g_3\) is an edge, then so are \(g_1g_2\) and \(g_1g_3\), and every edge with an endpoint outside \(\{g_1,g_2,g_3\}\) is disjoint from one of these three; so \(G_i\) is the triangle \(g_1g_2g_3\). If \(g_2g_3\) is not an edge, every edge contains \(g_1\), and \(G_i\) is a star. We call \(g_1\) its \emph{center}, also when it has a single edge. Hence the center of a star is the most valuable good of \(M\setminus\{h\}\) in that row, and the vertices of a triangle are the three most valuable ones. The term vertex below is used only for these three goods.
 
 \begin{theorem}[Matching-one threshold graph restriction]\label{thm:graphs}
-In a positive generic counterexample with four agents and eleven goods, suppose that all four favorite offers are pairs, that the four rows have the same most valuable good \(h\), and that each of the four graphs \(G_i\) has matching number exactly one. Then all four graphs are stars, and their centers are two distinct goods, each the center of exactly two rows. The goods \(s_c\) are not assumed to be equal. The theorem does not decide whether such a counterexample exists.
+In a positive generic counterexample with four agents and eleven goods, suppose that all four favorite offers are pairs, that the four rows have the same most valuable good \(h\), and that each of the four graphs \(G_i\) has matching number exactly one. Then all four graphs are stars, and their centers are two distinct goods, each the center of exactly two rows. The goods \(s_c\) are not assumed to be equal. This theorem alone does not decide whether such a counterexample exists; Theorem~\ref{thm:matchingonefull} excludes it.
 \end{theorem}
 \begin{proof}
 Fix a chooser \(c\) and an extremal witness of \(S_c=\{h,s_c\}\), with the notation of Section~\ref{sec:offers}. Its owners value their bundles at least at \(\rho_i(S_c)=i(h)\), and strictly more by genericity.
@@ -657,6 +753,312 @@ In every case each of the two stars holds its own center, and the two centers ar
 By (b)--(f), the only remaining possibility is four stars with two distinct centers, each shared by two rows.
 \end{proof}
 
+\subsection*{Four stars with two centers: the roles and the case in which no center completes a leaf}
+
+We now exclude the configuration that Theorem~\ref{thm:graphs} leaves, and so complete the proof of Theorem~\ref{thm:matchingonefull}. The names \(A_1,A_2,B,D\) of rows in paragraph (f) are not used any more; below, \(B\), \(C\), \(A_d\) and \(A_u\) are names of roles, and \(D\) is a set of goods.
+
+By Theorem~\ref{thm:graphs} the four graphs are stars with two centers \(a\ne b\). We call the two rows with the same center a \emph{group}, and the other row of the group of \(i\) the \emph{mate} of \(i\). Write \(\gamma_i\) for the center of row \(i\).
+
+For a chooser \(c\), every row \(i\ne c\) has an edge among the goods outside \(S_c\) (\(W\) for \(e\), \(F\) for \(t\), \(N\) or \(K\) for \(n\)), and this edge contains \(\gamma_i\). Both centers occur among the three rows \(i\ne c\), so neither \(a\) nor \(b\) is a leaf \(s_c\). Let \(Q\) be the set of the eight goods other than \(h,a,b\); all four leaves lie in \(Q\). A good \(x\in Q\) is a \emph{partner} of row \(i\) if \(\gamma_i+x\) is high in row \(i\). A pair without \(\gamma_i\) is low in row \(i\). Hence a bundle of three goods is acceptable to a row \(i\) with a high bundle if it does not contain \(\gamma_i\), or if it is \(\gamma_i+x+y\) with \(x,y\in Q\) not partners of \(i\); a pair is always acceptable to such a row.
+
+We use three kinds of contradictions.
+\begin{itemize}
+\item[(X1)] a complete witness for \(S_c\);
+\item[(X2)] a complete \(\efx\) allocation of all eleven goods;
+\item[(X3)] disjoint bundles, one for each row, in which three rows form a witness for the bundle of the fourth row \(r\) and \(r\) values its own bundle above \(S_r\). By the choice of \(S_r\) this is impossible. It applies when \(r\) holds \(h+\gamma_r\), or \(h+x\) with \(r(x)>r(s_r)\).
+\end{itemize}
+
+\paragraph{The four roles.} The rows \(e\) and \(t\) have different centers, since \(W\) and \(F\) are disjoint edges of \(G_e\) and \(G_t\). So the mate of \(c\) is \(e\) or \(t\), and \(n\) is in the other group. Recall that \(V=\gamma_t\), \(|T|=3\), \(L=\{l\}\).
+\begin{itemize}
+\item \(t\) is the mate of \(c\), doubled \(U\): the edge \(N=V+H\) of \(G_n\) gives \(H=\gamma_n=\gamma_e\). Role \(B\): \(V=\gamma_c\), \(H=\gamma_n\), \(U\subset Q\), \(|U|=2\).
+\item \(t\) is the mate of \(c\), doubled \(H\): \(U=\gamma_e\). Role \(C\): \(V=\gamma_c\), \(U=\gamma_n\), \(H\subset Q\), \(|H|=2\).
+\item \(e\) is the mate of \(c\), doubled \(U\): the edge \(W=u+d\) contains \(\gamma_e=\gamma_c\). If \(d=\gamma_c\) we have role \(A_d\): \(H=\gamma_c\), \(V=\gamma_n\), \(U\subset Q\), \(|U|=2\). If \(u=\gamma_c\) we have role \(A_u\): \(U=\gamma_c+z\), \(H=d\), \(V=\gamma_n\), \(z,d\in Q\).
+\item \(e\) is the mate of \(c\), doubled \(H\): then \(U=\gamma_e\) and the edge \(K=U+p\) of \(G_n\) contains \(\gamma_n=\gamma_t=V\), which is impossible.
+\end{itemize}
+In every role \(T,l,p\subset Q\). In every role each good of \(T\) and \(p\) are partners of \(t\), because \(t(V)>\rho_t(T)\) and \(F=V+p\) is high for \(t\). The set \(h+p\) is an offer, with the witness \(E,N,T\), because these bundles are high for their owners. So \(c(p)<c(s_c)\) by the choice of \(S_c\).
+
+\begin{lemma}\label{lem:roles}
+Let \(c\) be a chooser with roles \(e,n,t\) as above.
+\begin{enumerate}
+\item[(i)] In role \(B\) or \(A_d\), the pair \(a+b\) is high for \(n\) and low for \(e\) and for \(t\).
+\item[(ii)] In role \(B\), \(A_d\) or \(A_u\), \(p\) is not a partner of \(e\) and not a partner of \(n\).
+\item[(iii)] In role \(A_u\), none of \(z,l,p\) is a partner of \(c\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Here \(N=V+H=a+b\). It is high for \(n\), and low for \(e\) and \(t\) by \eqref{eq:budget}.
+
+(ii) \emph{Role \(B\).} If \(p\) is a partner of \(n\), then \(c:h+\gamma_c,\ t:T,\ e:U+l,\ n:\gamma_n+p\) is of kind (X3). If \(l\) is a partner of \(e\), then \(c:h+\gamma_c,\ t:T,\ n:U+p,\ e:\gamma_e+l\) is of kind (X3). So \(l\) is not a partner of \(e\), and neither is \(p\), since \(e(p)<e(l)\).
+
+\emph{Role \(A_d\).} If \(p\) is a partner of \(n\), use \(c:h+\gamma_c,\ e:U+l,\ t:T,\ n:\gamma_n+p\), of kind (X3). If \(l\) is a partner of \(t\), use \(c:h+\gamma_c,\ e:T,\ n:U+p,\ t:\gamma_t+l\), of kind (X3). Suppose that \(l\) is a partner of \(e\), and consider
+\[
+ c:S_c,\qquad e:a+b+l,\qquad n:K=U+p,\qquad t:T .
+\]
+Row \(n\) accepts \(a+b+l\): \(n(K)>n(N)=n(a+b)\), \(n(H)>n(l)\) gives \(n(V+l)<n(N)\), and \(H+l\) avoids \(\gamma_n\). Row \(t\) accepts it: \(N\) and \(V+l\) are low for \(t\), and \(H+l\) avoids \(\gamma_t\). So if \(c\) accepts \(a+b+l\), this is (X2). If \(c\) values a pair \(D\subset a+b+l\) above \(S_c\), then \(c:D,\ e:S_c,\ n:K,\ t:T\) is of kind (X3). Hence \(l\) is not a partner of \(e\), and neither is \(p\).
+
+\emph{Role \(A_u\).} \(K=\gamma_e+z+p\) is low for \(e\) by \eqref{eq:budget}, so \(p\) is not a partner of \(e\). Let \(J=T+l\), and suppose that \(p\) is a partner of \(n\), so that \(F=\gamma_n+p\) is high for \(n\). If \(n(F)\ge\rho_n(J)\), give \(e:W+z,\ n:F,\ t:J\). Otherwise \(J\) is high for \(n\); give \(e:W+z,\ n:J,\ t:F\). These bundles contain all nine goods outside \(S_c\). The table of Section~\ref{sec:offers} gives all comparisons of \(e\) and \(t\) toward \(W,F,J\), and \(n\) accepts \(F\) or \(J\). Rows \(n\) and \(t\) accept \(W+z=\gamma_c+d+z\), which does not contain their center. This is (X1).
+
+(iii) Let \(\{x,y,r\}=\{z,l,p\}\) and suppose that \(\gamma_c+x+y\) is high for \(c\). Consider
+\[
+ t:h+s_c,\qquad e:T,\qquad n:V+d+r,\qquad c:\gamma_c+x+y .
+\]
+These are all eleven goods, and all bundles are high for their owners. Row \(e\) accepts \(\gamma_c+x+y\): the pairs \(\gamma_c+z,\gamma_c+l\) lie in \(E\) and \(\gamma_c+p\) lies in \(K\), and \(e(T)>e(E),e(K)\). Rows \(n\) and \(t\) accept it because it avoids their center, and \(c,e\) accept \(V+d+r\) for the same reason. For \(t\), \(V+d=N\) is low and \(d+r\) is low. So only \(t(V+r)>t(h+s_c)\) can prevent (X2). In that case \(t(r)>t(s_c)\), and
+\[
+ t:h+r,\qquad e:T,\qquad n:V+d+s_c,\qquad c:\gamma_c+x+y
+\]
+is of kind (X2), since \(t(V+s_c)<t(h+r)\). Hence \(\gamma_c+x+y\) is low for every choice of \(x,y\), which proves (iii).
+\end{proof}
+
+Let \(P_i\) be the statement that \(s_i\) is a partner of row \(i\).
+
+\begin{lemma}\label{lem:allornone}
+Either all four statements \(P_i\) hold and every chooser has role \(C\) or \(A_u\), or no \(P_i\) holds.
+\end{lemma}
+\begin{proof}
+Let \(P_c\) hold. In role \(B\) or \(A_d\), \(c:\gamma_c+s_c,\ n:h+\gamma_n,\ e:U+l,\ t:T\) is of kind (X3) with \(r=n\). In role \(C\), consider
+\[
+ c:\gamma_c+s_c,\ e:U+l,\ n:h+p,\ t:T\qquad\text{and}\qquad c:\gamma_c+s_c,\ e:h+l,\ n:U+p,\ t:T .
+\]
+By (X3), \(n(p)\le n(s_n)\) and \(e(l)\le e(s_e)\). Since \(U=\gamma_n=\gamma_e\) and \(K=U+p\), \(E=U+l\) are high for \(n\) and \(e\), \(P_n\) and \(P_e\) hold. In role \(A_u\), consider
+\[
+ c:\gamma_c+s_c,\ e:T,\ n:h+d,\ t:V+p\qquad\text{and}\qquad c:\gamma_c+s_c,\ e:T,\ n:V+d,\ t:h+p .
+\]
+In the same way \(n(d)\le n(s_n)\), \(t(p)\le t(s_t)\), and \(P_n,P_t\) hold. So \(P_c\) implies \(P_i\) for both rows of the other group, and one more step gives it for the mate of \(c\).
+\end{proof}
+
+\begin{proposition}\label{prop:noP}
+Under the hypotheses of Theorem~\ref{thm:graphs}, the case in which no \(P_i\) holds is impossible.
+\end{proposition}
+\begin{proof}
+Fix an extremal witness for every chooser \(i\) and write \(e_i,n_i,t_i,T_i,p_i\), and so on. Now \(s_i\) is not a partner of \(i\), and since \(i(p_i)<i(s_i)\), neither is \(p_i\). By Lemma~\ref{lem:roles}(ii),
+\begin{equation}\label{eq:onlyt}
+ \text{in role } B,A_d \text{ or } A_u,\quad p_i \text{ is a partner of } t_i \text{ and of no other row.}
+\end{equation}
+The map \(i\mapsto t_i\) has no fixed point. Consider one of its directed cycles.
+
+\emph{No row \(j\) of the cycle has role \(C\).} Let \(j=t_i\) have role \(C\). The three goods of \(T_i\) and \(p_i\) are partners of \(j\), and \(p_j,s_j\) are not, so \(j\) has a partner \(q\in Q\) outside \(T_j\), \(q\ne p_j\). Row \(e_j\) has the two partners \(l_j\) and \(d_j\), where \(W_j=\gamma_{e_j}+d_j\), \(d_j\in H_j\). Let \(r\) be one of them with \(r\ne q\). Row \(n_j\) has the partner \(p_j\), while \(s_{n_j}\) is not one. So
+\[
+ n_j:h+p_j,\qquad t_j:T_j,\qquad j:\gamma_j+q,\qquad e_j:\gamma_{e_j}+r
+\]
+is of kind (X3).
+
+\emph{No row \(j\) of the cycle has role \(A_u\).} Let \(j=t_i\) have role \(A_u\); by the first step, \(i\) does not have role \(C\). By Lemma~\ref{lem:roles}(iii), all partners of \(j\) lie in \(T_j+d_j\), so \(p_i\in T_j+d_j\). Every good of \(T_j\) is a partner of \(t_j\ne j\), and \(d_j\) is a partner of \(e_j\ne j\), because \(W_j=\gamma_{e_j}+d_j\). This contradicts \eqref{eq:onlyt}.
+
+So every row \(i\) of the cycle has role \(B\) or \(A_d\). By Lemma~\ref{lem:roles}(i), \(a+b\) is low for \(t_i\), hence for every row of the cycle, and high for \(n_i\). Therefore \(n_i\) is not on the cycle. Since \(n_i\) is in the group other than that of \(i\), a cycle that meets both groups contains exactly one row of each group, say \(i\) and \(j\). Then \(t_i=j\) and \(t_j=i\), so \(n_j\) is the mate of \(i\), which is \(e_i\); but \(a+b\) is high for \(n_j\) and low for \(e_i\), a contradiction.
+
+The cycle therefore consists of the two rows of one group, say \(1\) and \(2\), both of role \(B\). As \(a+b\) is high for \(n_1,n_2\) and low for \(e_1,e_2\), we have \(n_1=n_2=n\) and \(e_1=e_2=e\). Every good of \(T_1\) is a partner of \(2\), and every good of \(T_2\) is a partner of \(1\). Put \(D_1=Q\setminus\{s_1,p_1\}=U_1+l_1+T_1\) and \(D_2=Q\setminus\{s_2,p_2\}=U_2+l_2+T_2\). As \(s_1,p_1\) are not partners of \(1\), \(T_2\subset D_1\). If \(D_1\setminus T_2\) were high for \(e\), then
+\[
+ 1:T_2,\qquad 2:\gamma_1+p_1,\qquad e:D_1\setminus T_2,\qquad n:h+\gamma_n
+\]
+would be of kind (X3). So \(e(D_1\setminus T_2)<e(h)<e(D_2\setminus T_2)\), which gives \(e(s_1+p_1)>e(s_2+p_2)\). Exchanging \(1\) and \(2\) gives the opposite inequality, a contradiction.
+\end{proof}
+
+\subsection*{The case in which every center completes its leaf}
+
+In role \(C\) write \(H=\{d,y\}\) with \(W=\gamma_e+d\). In role \(A_u\), \(H=d\) and \(U=\gamma_c+z\), as before; for the chooser \(j\) we write \(d_j\) and \(z_j\) for these two goods of \(Q\).
+
+\begin{lemma}\label{lem:roleC}
+Let \(c\) have role \(C\). Then \(T+l\) is low for \(n\); \(\gamma_c+d+y\) is low for \(c\); and neither \(d\) nor \(y\) is a partner of \(c\), \(t\) or \(n\).
+\end{lemma}
+\begin{proof}
+Let \(J=T+l\), and suppose that \(J\) is high for \(n\). If \(n(W)\ge n(J)\), give \(e:J,\ n:W,\ t:F+y\); otherwise give \(e:W,\ n:J,\ t:F+y\). These bundles contain all nine goods outside \(S_c\). The table of Section~\ref{sec:offers} gives the comparisons of \(e\) and \(t\) toward \(W,F,J\), and \(n\) accepts \(W\) or \(J\). Rows \(e\) and \(n\) accept \(F+y=\gamma_c+p+y\), which does not contain their center. This is (X1). So \(J\) is low for \(n\).
+
+If \(x\in H\) is a partner of \(n\), let \(x'\) be the other good of \(H\), and give \(e:J,\ n:\gamma_n+x,\ t:F+x'\). Row \(n\) accepts \(J\), which is low; row \(t\) accepts \(J\), since \(t(l)<t(p)<t(g)\) for \(g\in T\) and \(t(F)>t(T)\); rows \(e,n\) accept \(F+x'\) as before. This is (X1). So \(d,y\) are not partners of \(n\). They are not partners of \(t\), because \(\gamma_t=\gamma_c=V\) and \(N=V+d+y\) is low for \(t\) by \eqref{eq:budget}.
+
+Suppose that \(\gamma_c+d+y\) is high for \(c\), and consider
+\[
+ c:\gamma_c+d+y,\qquad e:h+s_c,\qquad n:\gamma_n+p+l,\qquad t:T .
+\]
+These are all eleven goods. Row \(n\) has a high bundle, as \(K=\gamma_n+p\) is high for \(n\). Row \(t\) accepts \(\gamma_c+d+y=N\), and \(e,n\) accept it because it avoids their center; \(c,t\) accept \(\gamma_n+p+l\) for the same reason. For \(e\), \(\gamma_n+p=K\) is low by \eqref{eq:budget}. So only \(e(\gamma_n+l)>e(h+s_c)\) can prevent (X2). Then \(e(l)>e(s_c)\), and
+\[
+ c:\gamma_c+d+y,\qquad e:h+l,\qquad n:\gamma_n+p+s_c,\qquad t:T
+\]
+is of kind (X2), since \(e(\gamma_n+s_c)<e(h+l)\). So \(\gamma_c+d+y\) is low for \(c\), and \(d,y\) are not partners of \(c\).
+\end{proof}
+
+\begin{lemma}\label{lem:leaves}
+Suppose that all four statements \(P_i\) hold. Then every leaf \(s_c\) is a partner of both rows of the group of \(c\).
+\end{lemma}
+\begin{proof}
+For \(c\) this is \(P_c\). By Lemma~\ref{lem:allornone}, \(c\) has role \(C\) or \(A_u\). In role \(C\) the mate is \(t\). Consider
+\[
+ c:\gamma_c+s_c+d,\qquad e:\gamma_n+l+y,\qquad n:h+p,\qquad t:T .
+\]
+These are all eleven goods, and all bundles are high for their owners. Row \(n\) accepts \(\gamma_n+l+y\), since \(n(l)<n(p)\), \(n(\gamma_n)<n(h)\) and \(y\) is not a partner of \(n\). Rows \(c,t\) accept it, and \(e,n\) accept \(\gamma_c+s_c+d\), because these bundles avoid their centers. As \(\gamma_c+d\) is low for \(t\), only \(t(\gamma_c+s_c)>t(T)\) can prevent (X2). So \(s_c\) is a partner of \(t\).
+
+In role \(A_u\) the mate is \(e\). Consider
+\[
+ c:\gamma_c+s_c+z,\qquad e:T,\qquad n:\gamma_n+d+l,\qquad t:h+p .
+\]
+Again these are all eleven goods, and all bundles are high for their owners (\(N=\gamma_n+d\)). Row \(t\) accepts \(\gamma_n+d+l\), since \(N\) is low for \(t\) and \(t(l)<t(p)\); \(c,e\) accept it, and \(n,t\) accept \(\gamma_c+s_c+z\), because these bundles avoid their centers. As \(e(\gamma_c+z)<e(E)<e(T)\), only \(e(\gamma_c+s_c)>e(T)\) can prevent (X2). So \(s_c\) is a partner of \(e\).
+\end{proof}
+
+\begin{proposition}\label{prop:allP}
+Under the hypotheses of Theorem~\ref{thm:graphs}, the case in which all \(P_i\) hold is impossible.
+\end{proposition}
+\begin{proof}
+Fix an extremal witness for every chooser \(i\) and write \(e_i,n_i,t_i,T_i,p_i\), and so on.
+
+\emph{No chooser has role \(A_u\).} Let \(i\) have role \(A_u\) and put \(j=t_i\). By Lemma~\ref{lem:roles}(ii),(iii), \(p_i\) is a partner of \(j\) and of no other row. By Lemma~\ref{lem:leaves} it is not \(s_j\). The goods of \(T_j\) and \(p_j\) are partners of \(t_j\ne j\). If \(j\) has role \(C\), then \(l_j\) is a partner of \(e_j\ne j\), as \(E_j=\gamma_{e_j}+l_j\), and the goods of \(H_j\) are not partners of \(j\), by Lemma~\ref{lem:roleC}. If \(j\) has role \(A_u\), then \(d_j\) is a partner of \(e_j\ne j\), as \(W_j=\gamma_{e_j}+d_j\), and \(z_j,l_j\) are not partners of \(j\), by Lemma~\ref{lem:roles}(iii). So \(p_i\) is none of the eight goods of \(Q\), a contradiction.
+
+So all four choosers have role \(C\). Name the rows so that \(\{1,2\}\) and \(\{3,4\}\) are the groups and \(e_3=1\); then \(n_3=2\), \(t_3=4\), \(t_1=2\), and \(e_1\in\{3,4\}\). By Lemma~\ref{lem:roleC} the goods of \(H_3\) are not partners of \(3\), \(4\) or \(2\), and those of \(H_1\) are not partners of \(1\). The row \(2=t_1\) has the five partners \(T_1,p_1,s_1\), by Lemma~\ref{lem:leaves} for \(s_1\). So \(H_3\) lies in \(H_1+l_1\), the set of the other three goods of \(Q\). The good \(d_3\) is a partner of \(e_3=1\), because \(W_3=\gamma_{e_3}+d_3\). So \(d_3\notin H_1\), and \(d_3=l_1\). But \(l_1\) is a partner of \(e_1\in\{3,4\}\), because \(E_1=\gamma_{e_1}+l_1\) is high for \(e_1\), and \(d_3\in H_3\) is not. This is a contradiction.
+\end{proof}
+
+\section{Extension to pair dominance}\label{app:pairdominance}
+We first take all rows positive and generic and suppose that there is no complete \(\efx\) allocation. Let \(b\) be the
+row of the hypothesis. In row \(b\) the following hold.
+\begin{itemize}
+\item[(P)] Two distinct goods are together worth at least as much as any single good. Hence three goods are worth
+strictly more than any single good.
+\item[(Q)] Four distinct goods are worth at least as much as any two goods. To see this, split the four goods into two
+pairs and apply (P) to each of the two goods.
+\item[(D)] If a pair is worth strictly more than a triple, then each good of the pair is worth strictly more than each
+good of the triple. Otherwise some good of the pair is worth at most some good of the triple, and by (P) the other good
+of the pair is worth at most the two remaining goods of the triple, a contradiction.
+\end{itemize}
+The two bundles compared in (P), (Q) and (D) need not be disjoint.
+
+\begin{lemma}\label{lem:cappair}
+Let \(c\ne b\) be a chooser with favorite offer \(S\). Then at least eight goods lie outside \(S\). If exactly eight
+goods lie outside \(S\), then \(|S|\ne3\).
+\end{lemma}
+\begin{proof}
+The two claims are proved in Appendices~\ref{app:capfour} and~\ref{app:capthree} for \(b(g)\in[1,2]\). We keep every
+allocation and every comparison in the rows \(e\) and \(t\), which do not use the bounded row. We list all places where
+the bounds \(1\le b(g)\le2\) are used, and the reason that replaces them. In every allocation row \(b\) keeps at least
+its old utility \(N_b\ge\rho_b(S)\), so it observes \(S\); this again uses no bound.
+
+\emph{Appendix~\ref{app:capfour}.} Row \(b\) is not an endpoint: \(E_b>(N+p)_b\) with two goods against four
+contradicts (Q); \(W_b>E_b\) with \(W=a+h\), \(E=a+z+\ell\) gives \(h_b>z_b+\ell_b\) and contradicts (P); one good is
+not worth more than two, by (P), which excludes \(b=t\). In the first case \(\ell_b+s_b\ge h_b\) is (P). In the second
+case \(z_b+\ell_b\ge p_b\) is (P), and the statement on the goods of \(K\) and \(N\) is (D). The later bundles
+\(a+v+p\) and \(a+h+p\) contain \(K\), and \((a+z+\ell)_b>N_b\) was shown. Cuts consisting of one good are accepted
+by (P).
+
+\emph{Appendix~\ref{app:capthree}, position of \(b\).} If \(T=x\), then \(\rho_b(S)\) is the value of two goods and is at
+least \(b(x)\) by (P), against \(j(x)>\rho_j(S)\) for both endpoints. If \(|T|=2\), then \(V_b>U_b\) in type I and
+\(p_b>H_b\) in type II contradict (P), \(E_b>(N+p)_b\) in type II contradicts (Q), and \(h_b>z_b+\ell_b\) in type I
+contradicts (P).
+
+\emph{Singleton \(T\).} The sizes \((4,2)\) and \((2,4)\) contradict (Q) through \(N_b>E_b\) and \(K_b>N_b\).
+In the direct pair construction the four goods of \(b\) accept the cuts of \(S\), which are pairs, and in type A are worth
+at least \(K_b>N_b\), both by (Q). In type C two goods are worth at least \(h_b\), and \(V_2+\ell\ge u\); in type B,
+for \(a=p\), two goods are worth at least the \(H\)-atom that they replace, and, for \(a=v\), \(r+\ell\ge u\); all are
+(P). In hard type B two \(E\)-atoms are worth at least \(v_b\), two \(U\)-atoms at least an \(H\)-atom, and
+\(u_b+\ell_b\ge r_b\), by (P). If \(p_b<h_b\), then \(u+p\) and \(\ell+p\) are below \(h+v+r\) because
+\(v_b+r_b\ge u_b,\ell_b\). If \(p_b\ge h_b\), then \(h+u\) and \(h+\ell\) are at most \(h+v+r=N\) for the same reason,
+which replaces \(h_b+2\le N_b\).
+
+\emph{Compound \(T\).} In type I, \(N_b>E_b\) and (D) put \(v_b,h_b\) above every atom of \(E\); in type II, \(K_b>N_b\)
+and (D) put \(a_b,p_b\) above every atom of \(N\). By (Q), \(B_{4,b}\ge N_b\) in type I and \(B_{4,b}\ge K_b>N_b\) in type II.
+Let \(\tau\) denote any atom of \(T\). The following sums of two distinct goods replace the value \(2\), all by (P).
+\begin{itemize}
+\item Paragraph 1. Type I: \(p+r\ge h,\tau\) and \(a+p\ge\tau\). Type II: \(v+r\ge a,\tau,z\) and \(a+h\ge\tau\).
+\item Paragraph 2. Type I: \(a+z\ge\tau\).
+\item Paragraph 3. Type I: \(a+\ell\ge v,\tau\). Type II: \(h+\ell\ge p,\tau\).
+\item Paragraph 4. Type II: \(h+s\ge p,x,\ell\) and \(v+h\ge x,z\). Type I: \(a+s\ge v,x,z\), then \(p+h\ge x,z\), and
+\(s+p\ge v\) and \(s+p\ge\) each of \(a,z,x,\ell\).
+\item Paragraph 5. \(\ell+p\ge v\), \(\ell+p\ge h\), and \(\ell+p\ge\) each atom of the bundles compared with it;
+\(a+q\ge v,x\); \(z+q\ge v,x\); \(z+\ell\ge h\).
+\end{itemize}
+In paragraph 5 a pair rejected by \(b\) is worth more than a triple. By (D) both of its goods are worth more than each of
+\(a,\ell,p\) in the first layout, and more than each of \(v,z,\ell\) in the layout \((W,T+p,v+z+\ell)\). In the second
+case the pair contains an atom of \(T\), so \(x_b>v_b\) and \((x+p+\ell)_b\ge v_b+h_b=N_b\). The bundles
+\(T+\ell+p\) and \(h+z+\ell+p\) of \(b\) have four goods and are worth at least \(N_b\), the value of two goods, by (Q).
+No other bound on \(b\) is used in the two appendices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pairsum}]
+Continue with positive generic rows and no complete \(\efx\) allocation. Choose \(c\ne b\) and let \(S\) be its favorite
+offer. By Li's Theorem~4 it has no complete witness, so the structure of Section~\ref{sec:offers} applies and
+\(|S|\ge2\). By Lemma~\ref{lem:cappair} at least eight goods lie outside \(S\), so \(|S|\le3\), and \(|S|=3\) would leave
+exactly eight, which the lemma excludes. Hence \(|S|=2\), and eight or nine goods lie outside \(S\).
+
+Apply Theorem~\ref{thm:two} to these goods, protecting the two rows other than \(b\) and \(c\); they still observe \(S\).
+If \(b\) received at most one good, one of the other two bundles would have at least four goods. Its cuts of at least three
+goods would be worth strictly more to \(b\) than its own bundle, by (P). Hence \(b\) has at least two goods, and it accepts
+both cuts of \(S\), which are single goods, by (P). The allocation is a complete witness for \(S\), a contradiction to
+Li's Theorem~4. This covers every \(|M|\le11\) and does not use Li's Theorem~2.
+
+For nonnegative rows let \(k>0\) and \(0<\varepsilon<1\), and replace the row \(s\) of \(b\) by
+\((1-\varepsilon)s+\varepsilon k\). The order of the values is kept, and \(s_1+s_2-s_{|M|}\) becomes
+\((1-\varepsilon)(s_1+s_2-s_{|M|})+\varepsilon k\ge\varepsilon k>0\). This quantity is continuous in the row, so every
+sufficiently small further change keeps the condition. Hence there are positive generic profiles in the class that
+converge to the given profile; the three other rows are approximated freely. There are finitely many allocations, so one
+of them is a complete \(\efx\) allocation for infinitely many of these profiles. Each inequality
+\(i(Y_i)\ge i(Y_j\setminus\{g\})\), \(g\in Y_j\), is closed and holds in the limit, also when \(i(g)=0\).
+\end{proof}
+
+\section{Three qualifying rows with two low outliers}\label{app:threerows}
+\begin{proof}[Proof of Theorem~\ref{thm:threerows}]
+For a row put \(\gamma=s_1+s_2+s_3\), and call the row \emph{weakly qualifying} if its largest singleton is at most \(\gamma\). In such a row any three distinct goods are worth at least \(\gamma\), and every single good is worth at most \(\gamma\).
+
+Suppose first that all rows are positive and generic, that \(|M|\le11\), and that no complete \(\efx\) allocation exists. Choose the chooser \(c\) so that the three other rows are weakly qualifying. Let \(S\) be the favorite offer of \(c\). By Li's Theorem 4 it has no complete witness, so the structure of Section~\ref{sec:offers} applies, and at least seven goods lie outside \(S\). In particular the envier \(e\) is weakly qualifying; the proof uses the hypothesis only in her row.
+
+By \eqref{eq:budget}, \(|S|\ge2\). If \(|S|=2\), then \(\rho_e(S)\le\gamma\). The set \(R\) contains \(U+H\), \(L\), \(V\) and \(p\), hence at least six goods, and \(e(R)\ge2\gamma\). This contradicts \eqref{eq:budget}. If \(T=\{x\}\), then \(e(E)\) and \(e(N)\) are both less than \(e(x)\le\gamma\), so \(E\) and \(N\) have at most two goods each, and at most six goods lie outside \(S\), again a contradiction. Hence \(|S|\ge3\) and \(|T|\ge2\). Since \(|U+H|\ge3\) and \(L,V,\{p\}\) are nonempty, at least eight goods lie outside \(S\). Therefore \(|M|=11\), \(|S|=3\) and \(|T|=2\).
+
+Part 1 of the proof of Lemma~\ref{lem:qualendpoint} now applies with \(\gamma\) in place of \(\beta\). It treats every remaining case, since \(e\) is the envier, and it uses only two properties of the number \(\beta\) in the row of \(e\): three distinct goods are worth at least \(\beta\), and a single good is worth at most \(\beta\). They are used for \(u>v+d+p\ge\beta\), for \(b+l>z+l+p\ge\beta\), for \(t_j>E-\beta\), and for \(E>v+p+z+l\ge v+\beta\ge v+t_1\). The resulting improvement of the witness is a contradiction. The case of at most ten goods is included in this argument and does not use Li's Theorem 2.
+
+For the general case, let \(k>0\) and \(0<\varepsilon<1\) and replace each of the three weakly qualifying rows \(s\) by \((1-\varepsilon)s+\varepsilon k\). The order of the entries is kept, and \(s_1+s_2+s_3-s_{|M|}\) becomes
+\[
+(1-\varepsilon)(s_1+s_2+s_3-s_{|M|})+2\varepsilon k>0 .
+\]
+This quantity depends continuously on the row, so every sufficiently small further change keeps the row weakly qualifying. Hence there are positive generic profiles in the class that converge to the given profile, the fourth row being approximated freely. As in the proof of Theorem~\ref{thm:tworows}, one complete allocation is \(\efx\) for infinitely many of them, and the inequalities hold in the limit, also for goods of value zero.
+\end{proof}
+
+\section{Proof of matching-based threshold completion}\label{app:densecompletion}
+We write $h_i=d_i$ in this appendix. Start with the generic case, where $h_i$ may be increased sufficiently slightly to strictly exceed all singleton values while retaining the strict high-matching and seed inequalities. We also choose \(h_i\) different from every subset sum of row \(i\), so that ``at least \(h_i\)'' and ``above \(h_i\)'' agree for bundles. All eligible partial allocations then have compound own bundles.
+
+\paragraph{Initial seed for Theorem~\ref{thm:thresholdcompletion}.}
+Here is a direct constructive rainbow matching proof (existence also follows from the argument of \citet[proof of Proposition~14]{bl}). For any number $r$ of rows with matchings of size $r$ in their respective additive threshold graphs, fix $r$ disjoint high pairs of row 1 as slots. Match the other rows to slots high in their own row by a maximum bipartite matching. If all are matched, give row 1 an unused slot. Otherwise let $I$ be the rows reachable by alternating paths from unmatched rows. All neighbors of $I$ are matched to $I$, so every row outside $I$ other than row 1 can receive its matched slot outside the neighborhood of $I$. Row 1 receives any unused slot. Delete these $r-|I|$ disjoint allocated pairs, each low in all rows of $I$. Deleting a low pair reduces a high matching's cardinality by at most one: if it meets two edges, recombine their two surviving mates, whose sum is strictly high by additivity; the remaining cases are immediate. Thus each row of $I$ retains a matching of size at least $|I|$. Induct on $r$. This yields the three high pairs needed here, which are mutually EFX because all cuts are atomic and all owners exceed their maximum singleton.
+
+\paragraph{Lexicographic reduction.}
+Fix a highest-priority agent $a$ and maximize the full lexicographic vector of own utilities (with this first coordinate and an arbitrary fixed order thereafter) among the finitely many partial EFX allocations meeting all three floors. Suppose charity remains. We use the cases of \citet[Sections~3--4]{cgm}: ordinary cycles, a self-champion or a unique ordinary source (Corollary 7), three sources (Lemma 15), two sources with both ordinary edges into a sink, and the champion-reach/cycle cases preceding Figure 2. All these give Pareto improvements, so preserve the three floors and increase the lexicographic vector. Their sole remaining source geometry (Figure 2) has an ordinary edge $1\to3$ and champions $2\to1$, $3\to2$ for a charity $p$. Use the source's actual favorite subsets and nonempty decompositions $X_1=U_1+D_1$, $X_2=U_2+D_2$. Write
+\[
+ K=U_1+p,\quad F=U_2+p,\quad T=X_3,\quad J=U_1+D_2 .
+\]
+The actual champion cuts of $K,F$ are old-safe, $K$ is strictly above old row 2's utility, and $F$ strictly above old row 3. The source's provisional reassignment $(T,J,F)$ strictly improves the three rows with the only possible veto by row 1 against $J$. Their Observation 16 gives, for endpoint rows $i=1,3$, $i(T)>M_i=\max\{i(K),i(X_2)\}$; old row 2 fully accepts $T$. We now check all possible floors in the two priority cases. The physical count is at most nine, including $p$.
+
+\paragraph{Two matching facts.}
+(A) If a bundle has full value at most $h$ and there are two disjoint pairs strictly above $h$, at least one high pair survives deleting that bundle: it cannot contain a high pair in full, and if it meets both pairs, the surviving mates have sum exceeding $2h-h$. In particular a low pair deleted from a matching of size three leaves a matching of size two.
+(B) Deleting a low set of size at most four from three disjoint high pairs leaves either two disjoint high pairs or a high triangle. If the set meets all three pairs, their three surviving mates form a triangle by the same two-mate inequality; otherwise use (A) and a surviving pair. If a graph containing a triangle has no matching of size two, it consists exactly of that triangle plus isolated vertices. Two rows each with a matching of size two have disjoint high pairs by the initial rainbow proof. If one graph has a matching of size two and the other a triangle, some matching edge avoids some triangle edge; likewise if both triangle vertex sets differ. The only common obstruction is two identical physical triangles and no other high edges.
+
+\paragraph{The priority is an endpoint ($a=1$ or $3$).}
+If the provisional layout works, it is a strict improvement. Otherwise $|J|\ge3$. If row 2 values either $T$ or $F$ at least $h_2$, use the minimum-cardinality subset of their Section 4.1, $Z\subset J$ with $2(Z)>\max\{2(T),2(F)\}$. If $1(Z)\le1(T)$, use $(T,Z,F)$; otherwise give row 1 $Z$, row 2 its preferred of $T,F$, and row 3 the other. The source verifies all cuts and row 1's strict and row 3's weak improvements; if the priority is row 3 and unchanged, its unique-source improvement chase strictly increases it without loss to the other rows. Row 2 retains at least its floor by the assumed maximum.
+If both $T,F$ are low in row 2, at least one is a pair: otherwise the disjoint blocks $T,F,U_1,D_1,D_2$ would have size at least nine, forcing the latter three singleton and $J$ a pair, impossible for the veto. Delete the low pair from row 2's matching of size three, then the other low bundle by (A), to obtain a high pair $H$ disjoint from $T,F$. Give $(T,H,F)$. All endpoints see one another by old-safe cuts and $H$ by atomics; row 2 sees the other two bundles in full below its floor. Both endpoints strictly gain.
+
+\paragraph{The priority is the middle ($a=2$).}
+Here $2\le |K|\le4$. Call endpoint $i$ deficient if $M_i<h_i$. If neither endpoint is deficient, their Section 4.2 chooses a winner by the smaller cardinality of a least subset of $T$ above $M_i$, with the loser receiving its preferred of $K,X_2$, and the middle receiving the other. If the loser vetoes, the source trims the winner's least atoms until it accepts; Claim 17 guarantees the winner remains above $M_i$ and the loser reaches $M_i$. Row 2 is at least its old floor. If row 2 receives $K$ it strictly improves; if it receives $X_2$, the source's unique-source or two-charity champion-cycle chase yields strict middle improvement with Pareto nonloss.
+
+Suppose exactly one endpoint $d$ is deficient, the other $g$ not. Give $d:T$, $g$ its favorite of $K,X_2$, middle the other. Row $d$ fully accepts both low bundles; row 2 sees $T$ and the other by old-safe cuts; row $g$ sees the other in full. Only $g$ may veto $T$. If none, middle either strictly improves with $K$, or with $X_2$ the chain $2\to g\to d$ gives unique source 2 and available charity $D_1$, so Corollary 7 yields a strict middle Pareto improvement. If veto occurs choose a minimal $Q\subset T$ with $g(Q)>M_g$. If $d(Q)\ge h_d$, give $d:Q$ instead; the same proof works by minimality and the same strict envy chain. If $d(Q)<h_d$, find high pair $H$ for $d$ outside $K,Q$. When $K$ is a pair, delete it and then $Q$ by (A). When $K$ is a triple, $T$ has size at most three and its proper veto $Q$ size at most two; apply (B) to $K$ and (A) to $Q$, or delete $Q$ from the surviving triangle (it cannot contain two triangle vertices). When $K$ has size four, $T$ is a pair and a veto is impossible. Then give $g:Q,2:K,d:H$. The middle accepts $Q\subset T$, the deficient row fully accepts low $K,Q$, and $g$ accepts $K$ and the atomic pair cuts. All floors hold and the middle strictly gains.
+
+Finally suppose both endpoints are deficient. Delete low $K$ from both matchings. Using (A)--(B) find two disjoint high pairs and give them to the endpoints, middle $K$, unless the remaining two high graphs are exactly the same triangle $C$. In the latter case every original matching must have all three pairs crossing $K$ to $C$. Let $Z$ be the isolated goods outside $K+C$. The old low $X_2$ intersects $C$ in at most one atom.
+\begin{itemize}
+\item If $|X_2|=2$ and some $r\in Z\setminus X_2$ exists, give middle $X_2+r$. Its pair cuts are low in both endpoints since it contains at most one triangle atom. Each endpoint retains two disjoint high cross pairs between $K$ and the remaining $C$, and the rainbow pair lemma allocates one to each. Middle gains strictly.
+\item If $|K|=3,|X_2|=3$, cardinality forces $D_1$ singleton and $T$ pair. The high old $T$ in row 3 contains two triangle vertices. Row 1 must have $D_1$ the third triangle atom: each isolated atom $z$ has $1(z)+\max_{c\in C}1(c)\le h_1$, while each $K$ atom has a high mate in $C$. Thus $z<\min(K)$ in row 1, and $D_1\in Z$ would imply low $X_1<K<h_1$, contradiction. So $X_2=Z$. Give middle $X_2+r$ for any $r\in K$. Every triple cut is bounded by $K$ in both endpoint rows, because all isolated atoms are below each $K$ atom. Each endpoint retains two matching cross pairs after deleting $r$, giving the required disjoint high pairs.
+\item If $K$ has four atoms and $X_2=Z$ has two, choose $r\in K$ not maximal in either endpoint row (at most two forbidden choices). Then $r\le h_i/2<\max_i C$ for each endpoint. Consequently the new mixed cuts $z+r$ of $X_2+r$ are low, since each $z+\max_i C$ is low. Again delete $r$ from the cross matchings and use the rainbow lemma.
+\end{itemize}
+All cases give a middle strict gain with all three floors. The lexicographic maximum therefore has no charity. The cardinality argument exhausts $K$ sizes and the same-triangle subcases.
+
+\paragraph{Which rows need density, and boundary extension.}
+In the endpoint-priority modifications only row 2 uses a high matching of size three; in the middle-priority modifications only the endpoint rows need it. Therefore, for an already eligible compound seed, choose the nondense row as the highest lexicographic priority to prove Theorem~\ref{thm:seeded}. The other two rows suffice. The generic hypotheses and strict seed floors ensure appropriate treatment of ties without claiming arbitrary floor-preserving perturbations of singleton seeds.
+For the unseeded Theorem~\ref{thm:thresholdcompletion}, the original strict matching margins permit arbitrarily small positive generic perturbations and a slight increase of each threshold, retaining all three matching witnesses. Apply the generic theorem and take a constant complete assignment subsequence. All literal comparisons and the three original threshold inequalities survive. The result includes nonnegative valuations and literal zero-good cuts.
+
+\subsection{Extending the dense completion result to eleven goods}
+\begin{proof}[Proof of Theorem~\ref{thm:dense11}]
+The same lexicographic reduction works, and the former cardinality restriction appears only in the deficient-row repairs. First observe a size-independent fact: if three disjoint high pairs exist, any partition of the grounds into three blocks has an internal high pair somewhere. Otherwise each matching edge crosses blocks. If two of these edges join the same two blocks, the two internal pairs obtained from their endpoints have combined value greater than $2h$, impossible. If all three cross block pairs differ, they form a triangle of blocks, and the three internal pairs formed by the respective endpoints have combined value greater than $3h$, also impossible. Thus deleting any two disjoint \emph{full-low} bundles leaves a high pair in the complement. In the endpoint-priority both-low repair this supplies the high pair outside $T,F$ without requiring either to be a pair. In the middle-priority one-deficient repair with low veto $Q$, it supplies the high pair outside $K,Q$. The other original cases are unchanged.
+
+For the both-deficient case, deleting any low $K$ from a matching of three leaves two disjoint high pairs or a triangle, by the earlier recombination argument (no cardinality bound is necessary). The only remaining obstruction is the same physical triangle $C$ in both endpoint rows, all other outside-$K$ vertices $Z$ isolated. Each row's matching has three edges crossing $K$ to $C$; each isolated atom is below every matched $K$ atom in that endpoint's row. The old $X_2$ is low, so contains at most one $C$ atom.
+
+If an isolated atom $r\in Z\setminus X_2$ exists, put $L=X_2+r$. If all proper cuts of $L$ are low in the endpoints, give middle $L$ and find two high rainbow pairs across $K$ and $C\setminus X_2$ (each row retains two matching edges). If there is a high proper cut, choose a minimum-cardinality proper subset $Q\subset L$ qualifying either for an endpoint ($>h_i$) or for the middle ($>2(K)$, where $2(K)$ is row 2's utility). Its proper cuts are low for both endpoints and at most $2(K)$ for the middle. If it qualifies for the middle, give middle $Q$ and the endpoints rainbow high pairs on $K+(C\setminus Q)$. If it qualifies for endpoint $e$, give $e:Q$, middle $K$, and the other endpoint any pair of $C\setminus Q$, which contains at least two vertices. In the latter case the endpoints accept low $K$ in full, and all observers accept $Q$ cuts or the remaining pair's atomics. All floors are preserved and the middle strictly improves.
+
+It remains that $Z\subseteq X_2$. The nonempty $D_1$ and compound $T$ are disjoint from $K,X_2$, and must consume all three $C$ vertices. Hence $D_1$ is singleton, $T$ is a pair, $X_2=Z$ with no unused outside atom other than the chosen charity in $K$. Also $|K|\ge3$, since deleting a low pair would leave a matching of size two. If $|U_2|\le2$, the actual high champion $F=U_2+p$ would be at most $K$ in row 3: replace at most two isolated atoms by two distinct matched $K$ atoms other than $p$. This is impossible because $K$ is low. Hence $|U_2|\ge3$ and $|X_2|\ge4$. The eleven-good bound gives $|K|+|X_2|\le8$. The only possibilities are $|K|=3,|X_2|=4$ or 5, or $|K|=4,|X_2|=4$. In particular $|D_2|\le2$, with equality only if $|K|=3$.
+
+Now let $L=X_2+p$ and choose a minimum-cardinality qualifying proper subset $Q\subset L$, using the same thresholds as before. It exists because $F$ qualifies for row 3. Necessarily $p\in Q$, $|Q|\le |F|$, and all proper cuts are low for the endpoints and at most $2(K)$ for the middle. If the middle qualifies, give it $Q$, and obtain two high pairs for endpoints from the original cross matches after deleting $p$; all other $Q$ atoms are isolated. Otherwise let $e$ be a qualifying endpoint. Choose $R'\subset X_2\setminus Q$ of size $|D_2|$, possible since $p\in Q$ and $|Q|\le|U_2|+1$. In the middle row $2(R')\ge2(p)$: the actual unique champion of $X_2+p$ is row 3 with desired cardinality $|F|$; $X_2\setminus R'+p$ has this same cardinality and cannot strictly improve row 2. Thus $K'=U_1+R'$ gives row 2 utility at least $2(K)>2(X_2)$. Assign $e:Q$, middle $K'$, and the other endpoint any pair of $C$. The sets are physically disjoint.
+
+For $|K|=3$ all three $K$ atoms are matched and each isolated atom is smaller than every one in either endpoint row. As $|R'|\le2$, a proper cut of $K'$ has size at most three and is bounded by the low $K$ (compare to distinct atoms). For $|K|=4$, $R'$ is singleton. In a given endpoint row, if $p$ is matched, the isolated replacement is smaller than $p$ and $K'<K$ in full. If $p$ is not matched, all three retained $U_1$ atoms are matched, so any proper cut of $K'$ is at most $U_1<K$. Thus all endpoint cuts of $K'$ are low. All $Q$ cuts are safe for middle and the other endpoint by minimality, and the pair cuts are atomic. Every floor is preserved and middle strictly gains. This exhausts the new no-spare triangle cases and proves the extension. The initial rainbow pair lemma and perturbation argument for the unseeded theorem are unchanged.
+\end{proof}
+
 \setcounter{section}{\value{mainsections}}\renewcommand{\thesection}{\arabic{section}}
 
 \section{How this work was carried out}\label{sec:how}
@@ -685,22 +1087,32 @@ references to earlier results on two restricted agents. Several statements now n
 For Theorem~\ref{thm:chamber} the formula was rebuilt separately from the conditions stated in Appendix~\ref{app:computational} and
 agrees with the saved one, the answer of the solver was reproduced, and a certificate that does not rely on that solver was made; it
 is supplied with the programs.
+For Version 1.2, Theorems~\ref{thm:pairsum} and~\ref{thm:threerows}, Sections~\ref{sec:newstruct} and~\ref{sec:densecompletion} and the
+supplement were obtained in the same way, under the author's direction.
+The proofs of Theorems~\ref{thm:pairsum} and~\ref{thm:threerows} include the case of at most ten goods and do not use an earlier
+computer-based result. The proof of Theorem~\ref{thm:matchingonefull} is printed in full in Appendix~\ref{app:graphs},
+Proposition~\ref{prop:commonpairdense} is derived from Corollary~\ref{cor:densefavorite}, and the case proofs of
+Theorem~\ref{thm:two-top} are in the supplement.
 There is no formal proof verification. The author is responsible for the content
 and for any errors. The results have not yet been peer reviewed.\par}
 
-\textbf{Status of the results:} Theorems~\ref{thm:main} and~\ref{thm:two}, Lemmas~\ref{lem:cap} and~\ref{lem:one}, Proposition~\ref{prop:rank} and Corollary~\ref{cor:pairs} have analytical proofs in the text. The proofs use results of earlier work that are quoted and not proved here: the structural results of \citet{li} named in Section~\ref{sec:offers}, among them his Theorem~4, and the local analysis and the existence theorem for three agents of \citet{cgm}. For at most ten goods Theorem~\ref{thm:main} is also contained in Theorem~2 of \citet{li}, which needs no condition on the ratios and has a partly computer-assisted proof; our proof does not use that theorem. No step of the proofs of Theorems~\ref{thm:main}, \ref{thm:two} and~\ref{thm:tworows} uses a computation. Our programs corroborate two sub-branches of the proof in Appendix~\ref{app:completion}.
+\textbf{Status of the results:} The four existence results for four agents (Theorems~\ref{thm:pairsum}, \ref{thm:tworows} and~\ref{thm:threerows} and Corollary~\ref{thm:main}) and the completion theorems for three agents (Theorems~\ref{thm:two}, \ref{thm:thresholdcompletion}, \ref{thm:seeded} and~\ref{thm:dense11}) are proved in the paper by hand arguments, given the earlier results named below. Of the necessary conditions on counterexamples, one is computer-assisted: Theorem~\ref{thm:chamber}, with its certificate; Propositions~\ref{prop:highcaps} and~\ref{prop:reserves} rest on it in part. One, Theorem~\ref{thm:two-top}, has its case proofs, also by hand arguments, in the supplement, which contains nothing else. The others are proved in the paper by hand arguments.
+
+The theorems for three agents use the results of \citet{cgm} and nothing from \citet{li}. All results for four agents use the preprint of \citet{li}. Theorem~\ref{thm:pairsum} uses his structural results named in Section~\ref{sec:offers}, among them his Theorem~4, and Theorem~\ref{thm:two}. Theorem~\ref{thm:threerows} uses his Sections~2--5 and~7.1 with his Appendices~A and~B, and part~1 of the proof of Lemma~\ref{lem:qualendpoint}. Theorem~\ref{thm:matchingonefull} uses Theorem~\ref{thm:graphs} with the results of \citet{li} on which that theorem rests, and also the table of his Section~7.2 that is quoted in Section~\ref{sec:offers}. The results of \citet{li} used for Theorem~\ref{thm:two-top} are named at the end of its proof. Lemma~\ref{lem:densesink} uses his Lemmas~4 and~5 and his ranks in \eqref{eq:rank}, and Corollary~\ref{cor:densefavorite} and Proposition~\ref{prop:commonpairdense} use his Theorem~4. No existence result of this paper uses his Theorem~2, on at most ten goods, whose proof is partly computer-assisted.
+
+Corollary~\ref{thm:main}, Theorem~\ref{thm:two}, Lemmas~\ref{lem:cap} and~\ref{lem:one}, Proposition~\ref{prop:rank} and Corollary~\ref{cor:pairs} have analytical proofs in the text. The proofs use results of earlier work that are quoted and not proved here: the structural results of \citet{li} named in Section~\ref{sec:offers}, among them his Theorem~4, and the local analysis and the existence theorem for three agents of \citet{cgm}. For at most ten goods Corollary~\ref{thm:main} is also contained in Theorem~2 of \citet{li}, which needs no condition on the ratios and has a partly computer-assisted proof; our proof does not use that theorem. No step of the proofs of Corollary~\ref{thm:main} and Theorems~\ref{thm:pairsum}, \ref{thm:tworows}, \ref{thm:threerows} and~\ref{thm:two} uses a computation. Our programs corroborate two sub-branches of the proof in Appendix~\ref{app:completion}.
 
 Theorem~\ref{thm:tworows} and Lemma~\ref{lem:qualendpoint} have analytical proofs in Appendix~\ref{app:tworows}; they rest on Sections~2--5 and~7.1 of \citet{li} with his Appendices~A and~B, and on no other result of this text. For at most ten goods Theorem~\ref{thm:tworows} is also contained in his Theorem~2, which our proof does not use. Propositions~\ref{prop:caps} and~\ref{prop:bins}, Corollaries~\ref{cor:clique} and~\ref{cor:onequal} and Theorem~\ref{thm:graphs} have analytical proofs; besides the results named above Proposition~\ref{prop:caps} uses the opening of Section~7 and Propositions~1 and~2 of \citet{li}, and Corollary~\ref{cor:onequal} uses Lemma~\ref{lem:qualendpoint}. Theorem~\ref{thm:chamber} is computer-assisted: besides Corollary~\ref{cor:onequal}, and thus Lemma~\ref{lem:qualendpoint}, it rests on one exact finite computation, described in Appendix~\ref{app:computational}, in which the solver Z3 finds a system of linear conditions over the reals unsatisfiable. The certificate supplied with it lets a reader confirm this answer with exact arithmetic and propositional solvers, without Z3; the conditions themselves are derived in the appendix. Propositions~\ref{prop:highcaps} and~\ref{prop:reserves} have analytical proofs for the configuration that Theorem~\ref{thm:chamber} leaves; as statements about every counterexample with one row of ratio at most three they rest on that computation too.
 
 \textbf{What remains open:} Whether four additive agents always have a complete EFX allocation, for any number of goods, when no valuation is restricted.
 
-\textbf{Limits:} We do not prove the eleven-good case without one of the conditions of Theorems~\ref{thm:main} and~\ref{thm:tworows}; in particular we do not prove it for one agent of ratio at most three and three arbitrary agents. Theorems~\ref{thm:main} and~\ref{thm:tworows} depend on results of \citet{li}, which are at present in a preprint and have not been refereed; Lemmas~\ref{lem:cap}, \ref{lem:one} and~\ref{lem:qualendpoint}, Proposition~\ref{prop:rank}, Corollary~\ref{cor:pairs}, Theorem~\ref{thm:graphs} and all results of Section~\ref{sec:structural} use them too. Theorem~\ref{thm:main} needs one agent whose values lie within a factor of two of one another, or are all zero; we do not claim that the factor two is the best possible, nor that the condition of Theorem~\ref{thm:tworows} is. Theorem~\ref{thm:two} is for at most nine goods and three nonempty bundles, and it keeps the utilities of two agents, not of all three and not their bundles. The results of Sections~\ref{sec:ranks} and~\ref{sec:structural} and of Appendix~\ref{app:graphs} are necessary conditions on a hypothetical counterexample. Theorem~\ref{thm:chamber} excludes one selected chamber only, and it depends on the correctness of the programs named in Appendix~\ref{app:computational}; neither its computation nor any proof was checked by a proof assistant.
+\textbf{Limits:} We do not prove the eleven-good case without one of the conditions of Theorems~\ref{thm:pairsum}, \ref{thm:tworows} and~\ref{thm:threerows}; in particular we do not prove it for one agent of ratio at most three and three arbitrary agents. Theorems~\ref{thm:pairsum}, \ref{thm:tworows} and~\ref{thm:threerows} and Corollary~\ref{thm:main} depend on results of \citet{li}, which are at present in a preprint and have not been refereed; Lemmas~\ref{lem:cap}, \ref{lem:one} and~\ref{lem:qualendpoint}, Proposition~\ref{prop:rank}, Corollary~\ref{cor:pairs}, Theorem~\ref{thm:graphs}, all results of Sections~\ref{sec:structural} and~\ref{sec:newstruct} and Corollary~\ref{cor:densefavorite} use them too. We do not claim that any of the three conditions is the best possible. Theorem~\ref{thm:two} is for at most nine goods and three nonempty bundles, and it keeps the utilities of two agents, not of all three and not their bundles. Theorems~\ref{thm:thresholdcompletion}, \ref{thm:seeded} and~\ref{thm:dense11} are for three agents and at most eleven goods, and they need rows with three disjoint high pairs. The results of Sections~\ref{sec:ranks}, \ref{sec:structural} and~\ref{sec:newstruct}, of Appendix~\ref{app:graphs} and Corollary~\ref{cor:densefavorite} are necessary conditions on a hypothetical counterexample. Theorem~\ref{thm:chamber} excludes one selected chamber only, and it depends on the correctness of the programs named in Appendix~\ref{app:computational}; neither its computation nor any proof was checked by a proof assistant.
 
-\textbf{Programs and saved outputs:} The folder \prog{code} of the repository named on the first page holds the programs in Python~3, their input data and their saved outputs. \prog{code/verify_examples.py} uses the standard library only and recomputes the counts of Section~\ref{sec:related} by exact enumeration. \prog{code/replay_source2_quad.py} and \prog{code/replay_sink_323.py} call the Z3 solver in exact linear arithmetic for the two sub-branches named there. \prog{code/verify_wider_scope.py} uses the standard library only and finds complete EFX allocations for two examples that satisfy the condition of Theorem~\ref{thm:tworows} with ratios above three; it illustrates the theorem and is not part of the proof. The folder \prog{code/ratio3_chamber} holds the computation of Appendix~\ref{app:computational}: the generator, the final formula, the program that checks the origin of its clauses without a solver, the programs that run the solver on it again, and the certificates with the program that checks them. Each run took from less than a second to a few minutes on a desktop computer.
+\textbf{Programs and saved outputs:} The folder \prog{code} of the repository named on the first page holds the programs in Python~3, their input data and their saved outputs. \prog{code/verify_examples.py} uses the standard library only and recomputes the counts of Section~\ref{sec:related} by exact enumeration. \prog{code/replay_source2_quad.py} and \prog{code/replay_sink_323.py} call the Z3 solver in exact linear arithmetic for the two sub-branches named there. \prog{code/verify_wider_scope.py} uses the standard library only and finds complete EFX allocations for two examples that satisfy the condition of Theorem~\ref{thm:tworows} with ratios above three; it illustrates the theorem and is not part of the proof. \prog{code/verify_revision3.py} does the same for three examples of Theorems~\ref{thm:pairsum} and~\ref{thm:threerows}, and for two examples with three agents and eleven goods it finds complete EFX allocations above the thresholds of Theorem~\ref{thm:dense11}; it is not part of a proof either. The folder \prog{code/ratio3_chamber} holds the computation of Appendix~\ref{app:computational}: the generator, the final formula, the program that checks the origin of its clauses without a solver, the programs that run the solver on it again, and the certificates with the program that checks them. Each run took from less than a second to a few minutes on a desktop computer.
 
-\textbf{Earlier work:} The existence of complete EFX allocations for three agents and the obstruction to preserving all three utilities are due to \citet{cgm}, and the framework of favorite offers is due to \citet{li}. \citet{interval} require the ratio bound for every agent, and the results for three types of agents \citep{agenttypes} and three types of goods \citep{atashbar,davis,song} restrict other features of the valuations. Results in which only some of the agents are restricted are described in Section~\ref{sec:related}. The restrictions in Section~\ref{sec:structural} and Appendix~\ref{app:graphs} are obtained within the framework of \citet{li}; Proposition~\ref{prop:caps} strengthens his Proposition~2.
+\textbf{Earlier work:} The existence of complete EFX allocations for three agents and the obstruction to preserving all three utilities are due to \citet{cgm}, and the framework of favorite offers is due to \citet{li}. \citet{interval} require the ratio bound for every agent, and the results for three types of agents \citep{agenttypes} and three types of goods \citep{atashbar,davis,song} restrict other features of the valuations. Results in which only some of the agents are restricted are described in Section~\ref{sec:related}. The restrictions in Sections~\ref{sec:structural} and~\ref{sec:newstruct} and Appendix~\ref{app:graphs} are obtained within the framework of \citet{li}; Proposition~\ref{prop:caps} strengthens his Proposition~2.
 
-\textbf{Changes from version 1.0:} Version 1.1 adds Theorem~\ref{thm:tworows}, the restrictions in Section~\ref{sec:structural}, Appendices~\ref{app:tworows}, \ref{app:computational} and~\ref{app:graphs}, and the programs that belong to them. The title was changed to cover both existence theorems. No statement of Version 1.0 changed, except that Corollary~\ref{cor:pairs} now names its assumption of a positive generic eleven-good counterexample for both of its claims. Theorems~\ref{thm:main} and~\ref{thm:two} keep their numbers; the new theorem on two rows is Theorem~\ref{thm:tworows}, and the lemmas, proposition and corollary of Sections~\ref{sec:offers} and~\ref{sec:ranks} move up by one.
+\textbf{Changes from earlier versions:} Version 1.1 added the theorem on two rows, the restrictions in Section~\ref{sec:structural}, Appendices~\ref{app:tworows}, \ref{app:computational} and~\ref{app:graphs}, the programs that belong to them, and the present title. Version 1.2 adds Theorems~\ref{thm:pairsum} and~\ref{thm:threerows}, Sections~\ref{sec:newstruct} and~\ref{sec:densecompletion}, Appendices~\ref{app:pairdominance}, \ref{app:threerows} and~\ref{app:densecompletion}, one program and the supplement, and it extends Appendix~\ref{app:graphs} by the proof of Theorem~\ref{thm:matchingonefull}. The first theorem of Version 1.1 is now Corollary~\ref{thm:main}, a special case of Theorem~\ref{thm:pairsum}; its proof is the same. The file \prog{CHANGES.md} of the repository lists the numbers that moved.
 
 {\sloppy\begin{thebibliography}{99}\small
 \setlength{\itemsep}{3pt}
@@ -712,6 +1124,8 @@ Theorem~\ref{thm:tworows} and Lemma~\ref{lem:qualendpoint} have analytical proof
 \bibitem[Atashbar(2026)]{atashbar} Atashbar, T. (2026). {EFX} allocations for three types of goods: Exact certificates for four agents up to 15 goods, five agents up to 12 goods and six agents up to 10 goods. Version 1.1, 30 November 2026. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/efx-three-types-of-goods}. \href{https://doi.org/10.5281/zenodo.24639718}{doi:10.5281/zenodo.24639718}.
 
 \bibitem[Berger et~al.(2022)]{berger} Berger, B., Cohen, A., Feldman, M. and Fiat, A. (2022). Almost full {EFX} exists for four agents. \emph{Proceedings of the AAAI Conference on Artificial Intelligence} 36(5), 4826--4833. \href{https://doi.org/10.1609/aaai.v36i5.20410}{doi:10.1609/aaai.v36i5.20410}. \href{https://arxiv.org/abs/2102.10654v2}{\mbox{arXiv:2102.10654v2}}, under the title ``(Almost full) {EFX} exists for four agents (and beyond)''.
+
+\bibitem[Bouveret and Lema\^{\i}tre(2016)]{bl} Bouveret, S. and Lema\^{\i}tre, M. (2016). Characterizing conflicts in fair division of indivisible goods using a scale of criteria. \emph{Autonomous Agents and Multi-Agent Systems}, 30(2), 259--290. \href{https://doi.org/10.1007/s10458-015-9287-3}{doi:10.1007/s10458-015-9287-3}.
 
 \bibitem[Bratby(2026)]{bratby} Bratby, J. (2026). Complete {EFX} allocations for four agents and ten goods with additive valuations. 12 December 2026. \href{https://doi.org/10.13140/RG.2.2.18285.42727}{doi:10.13140/RG.2.2.18285.42727}. \url{https://github.com/jb11206/EFX_4x10}.
 
@@ -735,7 +1149,9 @@ Theorem~\ref{thm:tworows} and Lemma~\ref{lem:qualendpoint} have analytical proof
 
 \bibitem[Li(2026)]{li} Li, Y. (2026). {EFX} exists for four agents along a cycle or at most ten goods. Preprint, 22 December 2026. \href{https://arxiv.org/abs/2612.36871v1}{\mbox{arXiv:2612.36871v1}}.
 
-\bibitem[Nara3544(2026)]{nara} Nara3544 (GitHub account) (2026). Complete {EFX0} from one regular row: four agents and ten goods. 15 December 2026. \url{https://github.com/Nara3544/efx-four-agents-ten-goods}, file \prog{one-regular/ONE_REGULAR.md}.
+\bibitem[Nara3544(2026a)]{nara} Nara3544 (GitHub account) (2026a). Complete {EFX0} from one regular row: four agents and ten goods. 15 December 2026. \url{https://github.com/Nara3544/efx-four-agents-ten-goods}, file \prog{one-regular/ONE_REGULAR.md}.
+
+\bibitem[Nara3544(2026b)]{naradistinct} Nara3544 (GitHub account) (2026b). Matching favorite singletons lift {EFX}$_0$ without a pair cap. 16 December 2026. \url{https://github.com/Nara3544/efx-four-agents-ten-goods}, file \prog{DISTINCT-FAVORITES.md}.
 
 \bibitem[Song(2026)]{song} Song, L. (2026). {EFX} allocations exist for three types of goods. 27 December 2026. \href{https://doi.org/10.5281/zenodo.25682467}{doi:10.5281/zenodo.25682467}.
 \end{thebibliography}}
