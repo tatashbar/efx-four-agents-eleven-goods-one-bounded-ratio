@@ -1,0 +1,11 @@
+{
+  "scope": "positive alpha=min,gamma=second,beta<=2alpha+gamma,new region beta>3alpha,beta>2gamma; selected S3/T2 fixed n-bystander max endpoint sum",
+  "source_sha": "05a3fdfeef4844ae4a70dc78a99d51d42356f14baeb5b96da97598134ad669b5",
+  "result": -1,
+  "seconds": 33.82157732898486,
+  "sha": "f47808b1f8a9db514fbc5c3699373171e5a44e27a4c632f3f7b61b0422511ce3",
+  "bytes": 839986,
+  "z3": "4.13.3.0",
+  "timeout_ms": 55000,
+  "exit_code": 0
+}

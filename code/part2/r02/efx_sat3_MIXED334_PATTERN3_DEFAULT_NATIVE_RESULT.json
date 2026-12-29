@@ -1,0 +1,12 @@
+{
+  "pattern": 3,
+  "sha": "0ef95a9b125ee956bfa7c271887228f209284dc9d8b0974dbaca0addef31d695",
+  "bytes": 1450919,
+  "result": "unsat",
+  "seconds": 0.22432290599681437,
+  "z3": "4.13.3.0",
+  "source_sha256": "d7f367f8f49e5d16e18463c0d34e74eb9436dab3f6d8d53b934e2baaa02870b6",
+  "timeout_ms": 28000,
+  "aggregate_process_exit": 0,
+  "mode": "default"
+}

@@ -1,0 +1,13 @@
+{
+  "result": -1,
+  "seconds": 14.19142411800567,
+  "sha": "13c99a05746249fd3fb859464e1bfe4928d4776e5a2e5e89199dda1e2c3da31f",
+  "bytes": 3586212,
+  "z3": "4.13.3.0",
+  "timeout_ms": 55000,
+  "scope": "sum-three-smallest positive row, beta>alpha+2gamma, mixed344 common physical singleton under selected T1/common-x native ranks",
+  "transform_sha": "a4f27484b65a7f96e52c00a70e08b52aa09a626c263181d61652c9f9e78ce5c2",
+  "generator_sha": "81ad25e0bab21acdfb4a26c0dd8d915e8a685a7a11ebbfcacae06b0596c9c47b",
+  "exit_code": 0,
+  "status": "UNSAT exact necessary relaxation"
+}

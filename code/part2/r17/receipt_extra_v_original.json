@@ -1,0 +1,28 @@
+{
+  "scope": "m9 native extra-V U1/H2, t/n both physical T chosen maxima, t Eempty, e top u/h1",
+  "source_sha": "b84f7be24176448f096a64e8d63686dca6008a323e847bd5779c218bf9f9ab5f",
+  "source_bytes": 5850,
+  "smt_sha": "f580d9fc8049e00c2b8ba3e605258c4c8bad8dd17a0a44211e815c34a4adcf39",
+  "smt_bytes": 23916942,
+  "assertions": 68330,
+  "base_assertions": 122,
+  "complete_blockers": 11508,
+  "partial_blockers": [
+    26460,
+    22680,
+    7560
+  ],
+  "num_checks": 1,
+  "external_timeout": "59s TERM, 1s KILL",
+  "version": "Z3 4.13.3.0",
+  "parse_elapsed_seconds": 2.696534187999532,
+  "solver_timeout_ms": 51303,
+  "check_seconds": 2.2639801359991907,
+  "total_seconds": 4.960795457999666,
+  "exit_code": 0,
+  "result": "UNSAT",
+  "proof": null,
+  "model": null,
+  "stdout": "VERIFIED_SOURCE 5850 b84f7be24176448f096a64e8d63686dca6008a323e847bd5779c218bf9f9ab5f\nVERIFIED_SMT 23916942 f580d9fc8049e00c2b8ba3e605258c4c8bad8dd17a0a44211e815c34a4adcf39 ASSERTIONS 68330 ELAPSED 1.5240988249997827\nZ3 4.13.3.0 LIB libz3.so.4\nPARSED ELAPSED 2.696534187999532\nSOLVER_TIMEOUT_MS 51303\nRESULT -1 UNSAT CHECK_SECONDS 2.2639801359991907 TOTAL_SECONDS 4.960795457999666\nPROOF_OBJECT_NOT_GENERATED\n",
+  "independent_native_replay": false
+}

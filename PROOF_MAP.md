@@ -1,6 +1,8 @@
 # Map of the proofs
 
-This file shows which step of the paper uses which earlier result, and where the step is carried out. The numbers are those of the paper, Version 1.2, and `CHANGES.md` says which numbers moved. The paper itself contains the full statements and proofs.
+This file has two parts. For Part I it shows which step of the paper uses which earlier result, and where the step is carried out; the numbers are those of Part I, the same as in Version 1.2, and `CHANGES.md` says which numbers moved in earlier versions. For Part II it shows, chapter by chapter, where the proofs are and their status. The papers contain the full statements.
+
+# Part I
 
 ## Results taken from earlier papers
 
@@ -69,3 +71,32 @@ The results of steps 20 to 22 and Corollary 23 are statements about a hypothetic
 Steps 1 to 14 and 17 to 23 use no computation. The programs `replay_source2_quad.py` and `replay_sink_323.py` in `code/` corroborate two sub-branches of Section A.2, both for the protected pair 2,3; `code/README.md` describes them. Li's Theorem 2 (at most ten goods, partly computer-assisted) is earlier work; no proof in the paper uses it.
 
 Theorem 14 rests on the computation in `code/ratio3_chamber/`: a formula in linear arithmetic over the reals with 1021 conditions, each a necessary condition on a counterexample in the chamber, which the solver Z3 finds unsatisfiable. The folder also holds a certificate for each of the two shapes; exact arithmetic and propositional solvers confirm the answer from it without Z3. The conditions themselves are derived in Appendix E. Propositions 15 and 16 describe what is left after it. `code/verify_wider_scope.py` gives two examples for Theorem 3, and `code/verify_revision3.py` gives examples for Theorems 1, 4 and 24; they are not part of a proof.
+
+# Part II
+
+Common start: Section II.0 gives the terms, the structure of an incomplete witness after Li (2026), and Theorem II.0.1 (three additive agents, one good and three thresholds), which Chapters 1 and 2 and the proof details of Chapter 17 use. "Argument" means a proof without a computation. "Computer-assisted" means that the proof uses recorded solver answers or a recorded finite certificate.
+
+| Chapter | Subject | Main statements | Where the proof is | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Four agents, any number of goods: few low values, equal dominant goods, pivot goods | II.1.3 to II.1.9 | Part II; supplement, sections "Six-spare double pivots: the role filter" and "One double six-spare pivot row suffices", and Notes N1 to N4 and N29 to N33 | argument |
+| 2 | Four agents, one agent whose largest value is at most the sum of her three smallest values (at most eleven goods); a common ranking (at most twelve goods); agreeing signed comparisons | II.2.2 to II.2.18, among them II.2.12, II.2.14, II.2.15 | Part II; supplement, the sections from "One positive row of ratio at most three" to "Bundles for the distinguished row: caps of sizes three and four", and Notes N5 to N28, N38 and N39; `code/part2/r02` | Theorem II.2.12 computer-assisted (recorded answers of one solver, no proof object); the others argument |
+| 3 | Completion with the given bundles left in place: exact criteria and complexity | II.3.1 to II.3.4 | Part II; supplement, section "Frozen seeds: exact criteria" | argument |
+| 4 | Completion with enough common least-valued goods | II.4.1 to II.4.4 | Part II; supplement, sections "A sufficiently abundant common currency stock" and "Sharp uniform-currency augmentation for intact base bundles" | argument |
+| 5 | A common favorite good and personal central goods, one agent unrestricted | II.5.1, II.5.2 | Part II; supplement, section "Personalized centers with one unrestricted agent", and Notes N34 to N37 | argument |
+| 6 | Three agents: how much utility can be retained | II.6.1, II.6.2 | Part II; supplement, section "Retention bounds for three agents" | argument |
+| 7 | A strict pattern in every failure of completion, and conditions that exclude it | II.7.1 to II.7.6 | Part II | argument |
+| 8 | Agents who agree outside a few bundles or goods; few goods left unassigned | II.8.1 to II.8.3 | Part II; `code/part2/r08_personal_uplift_exact.py` | argument; one example by exact enumeration |
+| 9 | One agent with an unknown valuation; three binary agents | II.9.1 to II.9.6 | Part II; supplement, section "Three binary additive rows: the exact certificate"; `code/part2/r09` | Theorem II.9.6 computer-assisted (finite certificate, recorded check); the others argument |
+| 10 | Completion with required comparisons without envy | II.10.1, II.10.2 | Part II; `code/part2/r10_base_exact.py` | argument; one example by exact enumeration |
+| 11 | Two groupings of the goods, EFX under every permutation | II.11.1, II.11.2 | Part II; supplement, section "Two physical grouping systems and block dispersion" | argument |
+| 12 | Bundles of equal size: complexity and a sharp factor | II.12.1, II.12.2 | Part II; supplement, section "Balanced EFX with fixed bundle size: complexity" | argument |
+| 13 | Agents with quotas | II.13.1, II.13.2 | Part II | argument |
+| 14 | One agent who accepts every bundle once she holds two or three goods | II.14.2 to II.14.4 | Part II | argument |
+| 15 | A normal form for counterexamples, and exclusions at it | II.15.1 to II.15.3 | Part II | argument |
+| 16 | Two monotone agents; agents with one shared valuation | II.16.2 to II.16.4 | Part II | argument |
+| 17 | The largest number of goods for completion above prescribed levels | II.17.1 to II.17.4 | Part II; supplement, "Proof details for Chapter 17", and Notes N40 and N41; `code/part2/r17` | the bound of nine goods for three agents computer-assisted (recorded answers of one solver, no proof object); the others argument |
+| 18 | Two agents: the EFX factor against the share of utility kept | II.18.1 | Part II | argument |
+| 19 | Three additive agents: completion without loss at the factor 1/sqrt(2) | II.19.1 | Part II; `code/part2/r19_upper_exact.py` | argument; the upper bound 474469/660018 by exact enumeration of one example |
+| 20 | EFX for comparisons along a graph | II.20.1, II.20.2 | Part II | argument |
+
+Theorem II.2.12 uses Lemma 6, Corollary 13 with Lemma 25, Theorem 14, and Propositions 15 and 16 of Part I. No step of Part I uses Part II.

@@ -1,0 +1,88 @@
+{
+  "CGM_base_complete": {
+    "counts": {
+      "efxVeto": 9,
+      "floorFail": 2178,
+      "success": 0,
+      "total": 2187
+    },
+    "pass": [],
+    "seedEFX": true,
+    "seedFloor": true,
+    "seedUtilities": [
+      16,
+      15,
+      10
+    ]
+  },
+  "CGM_lift_complete": {
+    "counts": {
+      "efxVeto": 31,
+      "floorFail": 59018,
+      "success": 0,
+      "total": 59049
+    },
+    "pass": [],
+    "seedEFX": true,
+    "seedFloor": true,
+    "seedUtilities": [
+      6605,
+      6504,
+      6003
+    ]
+  },
+  "R10_base_complete": {
+    "counts": {
+      "efxVeto": 18,
+      "floorFail": 2169,
+      "success": 0,
+      "total": 2187
+    },
+    "pass": [],
+    "seedEFX": true,
+    "seedFloor": true,
+    "seedUtilities": [
+      99,
+      125,
+      100
+    ]
+  },
+  "R10_base_partial": {
+    "counts": {
+      "efxVeto": 24,
+      "floorFail": 16359,
+      "success": 1,
+      "total": 16384
+    },
+    "pass": [
+      [
+        3,
+        28,
+        32
+      ]
+    ],
+    "seedEFX": true,
+    "seedFloor": true,
+    "seedUtilities": [
+      99,
+      125,
+      100
+    ]
+  },
+  "R10_lift_complete": {
+    "counts": {
+      "efxVeto": 60,
+      "floorFail": 58989,
+      "success": 0,
+      "total": 59049
+    },
+    "pass": [],
+    "seedEFX": true,
+    "seedFloor": true,
+    "seedUtilities": [
+      10991,
+      11251,
+      11001
+    ]
+  }
+}

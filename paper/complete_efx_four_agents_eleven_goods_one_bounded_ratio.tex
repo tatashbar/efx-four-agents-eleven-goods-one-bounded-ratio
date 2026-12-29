@@ -23,7 +23,7 @@
 \title{Complete EFX for Four Additive Agents and Eleven Goods\\ under Partial Restrictions on Valuations}
 \author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
 author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version 1.2, 27 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio}.}}
+\date{Version 1.3, 28 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio}.}}
 
 \begin{document}
 \lefthyphenmin=2 \righthyphenmin=3
@@ -1061,6 +1061,36 @@ For $|K|=3$ all three $K$ atoms are matched and each isolated atom is smaller th
 
 \setcounter{section}{\value{mainsections}}\renewcommand{\thesection}{\arabic{section}}
 
+\section{Results of Part II}\label{sec:parttwo}
+Part~II of this record, ``Complete Envy-Freeness up to Any Good: Structural Existence, Seeded Completion, and Computational Boundaries'', treats related questions; its longer proofs are in a supplement of its own (``Supplement to Part II: Proof Notes''). Its statements have numbers with the prefix II. Four additive agents are meant where nothing else is said. No statement or proof of Part~I uses Part~II.
+
+\textbf{One agent and the sum of the three smallest values (Theorem~II.2.12, computer-assisted):} For four nonnegative additive agents and at most eleven goods, a complete EFX allocation exists if, for at least one agent, the largest value of a single good is at most the sum of her three smallest values. The other three agents are unrestricted. This contains Theorems~\ref{thm:pairsum}, \ref{thm:tworows} and~\ref{thm:threerows} and Corollary~\ref{thm:main}, and it gives existence for one agent of ratio at most three, which Part~I does not prove. The proof in Part~II rests on recorded answers of one solver for finitely many systems of linear conditions, without a proof object, and on Theorem~2 of \citet{li} for at most ten goods; its case notes are in the supplement to Part~II. The proofs in Part~I use none of these. The statements of Part~I about a hypothetical counterexample (Lemma~\ref{lem:cap}, Corollary~\ref{cor:onequal}, Theorem~\ref{thm:chamber} and Propositions~\ref{prop:highcaps} and~\ref{prop:reserves}) stay true and are used in that proof.
+
+\textbf{The chapters of Part II:}
+\begin{description}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item[\normalfont 1.] Any number of goods: one agent with two values and few goods of low value, or two agents under similar conditions, or three or four equal dominant goods (Theorems~II.1.3 to~II.1.9).
+\item[\normalfont 2.] The theorem above; at most twelve goods when three additive agents rank all but the three lowest goods in the same strict order and the fourth is monotone (Theorem~II.2.14); two agents whose signed comparisons agree (II.2.15 and~II.2.18).
+\item[\normalfont 3.] Completion of a partial allocation with its bundles left in place: exact criteria (II.3.1 and~II.3.2), and strong NP-completeness of the decision (II.3.3).
+\item[\normalfont 4.] Completion with enough common least-valued goods (II.4.1 to~II.4.4).
+\item[\normalfont 5.] Any number of agents with a common favorite good and personal central goods, one agent unrestricted (II.5.1 and~II.5.2).
+\item[\normalfont 6.] Three additive agents: two keep their utility and the third keeps at least one half, and one half is best possible (II.6.1).
+\item[\normalfont 7.] A strict pattern that every failure of completion contains, and conditions that exclude it (II.7.1 to~II.7.6).
+\item[\normalfont 8.] Agents who agree outside a few bundles or goods, with sharp bounds on the number of unassigned goods (II.8.1 to~II.8.3).
+\item[\normalfont 9.] One agent with an unknown valuation (II.9.1 to~II.9.5); three known binary agents and one unknown monotone agent (II.9.6, computer-assisted).
+\item[\normalfont 10.] Completion when some comparisons must be free of envy (II.10.1 and~II.10.2).
+\item[\normalfont 11.] Two groupings of the goods and allocations that are EFX under every permutation (II.11.1 and~II.11.2).
+\item[\normalfont 12.] Bundles of equal size: when the decision is polynomial and when it is strongly NP-complete (II.12.1), and a sharp factor (II.12.2).
+\item[\normalfont 13.] Agents with quotas beside unrestricted agents (II.13.1 and~II.13.2).
+\item[\normalfont 14.] One agent who accepts every bundle once she holds two goods, or three (II.14.2 to~II.14.4).
+\item[\normalfont 15.] A normal form that every additive counterexample would give (II.15.1), and exclusions at that form.
+\item[\normalfont 16.] Two monotone agents: the sharp level of utility that can be kept (II.16.2 and~II.16.3).
+\item[\normalfont 17.] The largest number of goods for which every partial allocation can be completed above prescribed levels (II.17.1 to~II.17.4); the bound of nine goods for three agents is computer-assisted.
+\item[\normalfont 18.] Two agents: the exact tradeoff between the EFX factor and the share of utility kept (II.18.1).
+\item[\normalfont 19.] Three additive agents: completion without loss of utility at the factor \(1/\sqrt2\) (II.19.1).
+\item[\normalfont 20.] Comparisons along a graph (II.20.1 and~II.20.2).
+\end{description}
+The sentences of Part~I on what we do not prove, here and in Section~\ref{sec:how}, are about Part~I. Without a restriction, existence for four agents remains open after Part~II as well.
+
 \section{How this work was carried out}\label{sec:how}
 
 {\sloppy The modeling work in this paper was carried out by the author with the use of \AIsystems, along with his own AI modeling tool,
@@ -1068,7 +1098,7 @@ Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Eco
 the author's direction and step-by-step guidance. The author chose the problem, directed the work at each
 stage, decided which results to pursue and set the standards of verification. Under that direction the
 statements, their proofs, the programs and the text were obtained with these systems.
-The proofs were then checked separately, part by part, and each part was also tested by exact computation: every case of
+The proofs of Part~I were then checked separately, part by part, and each part was also tested by exact computation: every case of
 Appendices~\ref{app:capfour} and~\ref{app:capthree} by a solver for linear arithmetic over the rationals, those of
 Appendix~\ref{app:capthree} also on random exact instances, and Theorem~\ref{thm:two} by exhaustive enumeration for up to eight goods with small
 integer values and by sampling at nine goods. This led to one correction in the proof of Theorem~\ref{thm:two} (the last step of
@@ -1093,12 +1123,15 @@ The proofs of Theorems~\ref{thm:pairsum} and~\ref{thm:threerows} include the cas
 computer-based result. The proof of Theorem~\ref{thm:matchingonefull} is printed in full in Appendix~\ref{app:graphs},
 Proposition~\ref{prop:commonpairdense} is derived from Corollary~\ref{cor:densefavorite}, and the case proofs of
 Theorem~\ref{thm:two-top} are in the supplement.
+For Version 1.3, Part~II and its supplement were obtained with the same systems, under the author's direction. The separate checks
+described here are checks of the proofs of Part~I: Theorems~\ref{thm:pairsum}, \ref{thm:tworows}, \ref{thm:threerows} and~\ref{thm:two},
+Corollary~\ref{thm:main}, and the results of Sections~\ref{sec:offers} to~\ref{sec:densecompletion} with their appendices.
 There is no formal proof verification. The author is responsible for the content
 and for any errors. The results have not yet been peer reviewed.\par}
 
 \textbf{Status of the results:} The four existence results for four agents (Theorems~\ref{thm:pairsum}, \ref{thm:tworows} and~\ref{thm:threerows} and Corollary~\ref{thm:main}) and the completion theorems for three agents (Theorems~\ref{thm:two}, \ref{thm:thresholdcompletion}, \ref{thm:seeded} and~\ref{thm:dense11}) are proved in the paper by hand arguments, given the earlier results named below. Of the necessary conditions on counterexamples, one is computer-assisted: Theorem~\ref{thm:chamber}, with its certificate; Propositions~\ref{prop:highcaps} and~\ref{prop:reserves} rest on it in part. One, Theorem~\ref{thm:two-top}, has its case proofs, also by hand arguments, in the supplement, which contains nothing else. The others are proved in the paper by hand arguments.
 
-The theorems for three agents use the results of \citet{cgm} and nothing from \citet{li}. All results for four agents use the preprint of \citet{li}. Theorem~\ref{thm:pairsum} uses his structural results named in Section~\ref{sec:offers}, among them his Theorem~4, and Theorem~\ref{thm:two}. Theorem~\ref{thm:threerows} uses his Sections~2--5 and~7.1 with his Appendices~A and~B, and part~1 of the proof of Lemma~\ref{lem:qualendpoint}. Theorem~\ref{thm:matchingonefull} uses Theorem~\ref{thm:graphs} with the results of \citet{li} on which that theorem rests, and also the table of his Section~7.2 that is quoted in Section~\ref{sec:offers}. The results of \citet{li} used for Theorem~\ref{thm:two-top} are named at the end of its proof. Lemma~\ref{lem:densesink} uses his Lemmas~4 and~5 and his ranks in \eqref{eq:rank}, and Corollary~\ref{cor:densefavorite} and Proposition~\ref{prop:commonpairdense} use his Theorem~4. No existence result of this paper uses his Theorem~2, on at most ten goods, whose proof is partly computer-assisted.
+The theorems for three agents use the results of \citet{cgm} and nothing from \citet{li}. All results for four agents use the preprint of \citet{li}. Theorem~\ref{thm:pairsum} uses his structural results named in Section~\ref{sec:offers}, among them his Theorem~4, and Theorem~\ref{thm:two}. Theorem~\ref{thm:threerows} uses his Sections~2--5 and~7.1 with his Appendices~A and~B, and part~1 of the proof of Lemma~\ref{lem:qualendpoint}. Theorem~\ref{thm:matchingonefull} uses Theorem~\ref{thm:graphs} with the results of \citet{li} on which that theorem rests, and also the table of his Section~7.2 that is quoted in Section~\ref{sec:offers}. The results of \citet{li} used for Theorem~\ref{thm:two-top} are named at the end of its proof. Lemma~\ref{lem:densesink} uses his Lemmas~4 and~5 and his ranks in \eqref{eq:rank}, and Corollary~\ref{cor:densefavorite} and Proposition~\ref{prop:commonpairdense} use his Theorem~4. No result of Part~I uses his Theorem~2, on at most ten goods, whose proof is partly computer-assisted.
 
 Corollary~\ref{thm:main}, Theorem~\ref{thm:two}, Lemmas~\ref{lem:cap} and~\ref{lem:one}, Proposition~\ref{prop:rank} and Corollary~\ref{cor:pairs} have analytical proofs in the text. The proofs use results of earlier work that are quoted and not proved here: the structural results of \citet{li} named in Section~\ref{sec:offers}, among them his Theorem~4, and the local analysis and the existence theorem for three agents of \citet{cgm}. For at most ten goods Corollary~\ref{thm:main} is also contained in Theorem~2 of \citet{li}, which needs no condition on the ratios and has a partly computer-assisted proof; our proof does not use that theorem. No step of the proofs of Corollary~\ref{thm:main} and Theorems~\ref{thm:pairsum}, \ref{thm:tworows}, \ref{thm:threerows} and~\ref{thm:two} uses a computation. Our programs corroborate two sub-branches of the proof in Appendix~\ref{app:completion}.
 
@@ -1113,6 +1146,8 @@ Theorem~\ref{thm:tworows} and Lemma~\ref{lem:qualendpoint} have analytical proof
 \textbf{Earlier work:} The existence of complete EFX allocations for three agents and the obstruction to preserving all three utilities are due to \citet{cgm}, and the framework of favorite offers is due to \citet{li}. \citet{interval} require the ratio bound for every agent, and the results for three types of agents \citep{agenttypes} and three types of goods \citep{atashbar,davis,song} restrict other features of the valuations. Results in which only some of the agents are restricted are described in Section~\ref{sec:related}. The restrictions in Sections~\ref{sec:structural} and~\ref{sec:newstruct} and Appendix~\ref{app:graphs} are obtained within the framework of \citet{li}; Proposition~\ref{prop:caps} strengthens his Proposition~2.
 
 \textbf{Changes from earlier versions:} Version 1.1 added the theorem on two rows, the restrictions in Section~\ref{sec:structural}, Appendices~\ref{app:tworows}, \ref{app:computational} and~\ref{app:graphs}, the programs that belong to them, and the present title. Version 1.2 adds Theorems~\ref{thm:pairsum} and~\ref{thm:threerows}, Sections~\ref{sec:newstruct} and~\ref{sec:densecompletion}, Appendices~\ref{app:pairdominance}, \ref{app:threerows} and~\ref{app:densecompletion}, one program and the supplement, and it extends Appendix~\ref{app:graphs} by the proof of Theorem~\ref{thm:matchingonefull}. The first theorem of Version 1.1 is now Corollary~\ref{thm:main}, a special case of Theorem~\ref{thm:pairsum}; its proof is the same. The file \prog{CHANGES.md} of the repository lists the numbers that moved.
+
+\textbf{Changes from version 1.2:} Part~II and its supplement are added to the record, with their programs in the folder \prog{code/part2}. Section~\ref{sec:parttwo} is added to Part~I. No statement or proof of Part~I has changed.
 
 {\sloppy\begin{thebibliography}{99}\small
 \setlength{\itemsep}{3pt}

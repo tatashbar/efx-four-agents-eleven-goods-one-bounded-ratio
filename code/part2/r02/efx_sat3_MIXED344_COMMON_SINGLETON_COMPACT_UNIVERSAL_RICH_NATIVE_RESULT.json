@@ -1,0 +1,13 @@
+{
+  "shape": "344",
+  "scope": "compact universal favorite and rich n-floor ranks",
+  "source_sha256": "df37622e1b1983887e3236d7c5e5f4c9daa7bd79059ccb891471183455ace2a5",
+  "smt_sha256": "c9fa46f7f3a5b2fd02f6a415635783c46e2d46e202978a87ceacea444ab879a5",
+  "bytes": 3591169,
+  "z3": "4.13.3.0",
+  "timeout_ms": 55000,
+  "outer_wall_limit_seconds": 60,
+  "result": "unsat",
+  "eval_elapsed_seconds": 39.57377255600295,
+  "process_exit": 0
+}

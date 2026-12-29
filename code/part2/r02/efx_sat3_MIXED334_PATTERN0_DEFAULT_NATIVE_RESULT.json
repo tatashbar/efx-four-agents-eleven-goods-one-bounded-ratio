@@ -1,0 +1,38 @@
+{
+  "pattern": 0,
+  "incidence": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "caps": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      4,
+      5,
+      6
+    ],
+    [
+      7,
+      8,
+      9,
+      10
+    ]
+  ],
+  "source_sha256": "d7f367f8f49e5d16e18463c0d34e74eb9436dab3f6d8d53b934e2baaa02870b6",
+  "smt_sha256": "760a5233ef73b81489fba2cbd64c2ef5b7a1f67401ff2a5fb856c3e51b587d56",
+  "smt_bytes": 1467386,
+  "z3_version": "4.13.3.0",
+  "mode": "default",
+  "native_timeout_ms": 55000,
+  "outer_wall_limit_seconds": 60,
+  "result": "unsat",
+  "eval_elapsed_seconds": 0.2199465650046477,
+  "process_exit": 0,
+  "process_wall_seconds": 0.398572749
+}

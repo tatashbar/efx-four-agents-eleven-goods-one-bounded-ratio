@@ -1,0 +1,11 @@
+{
+  "scope": "positive alpha=min,gamma=second,beta<=alpha+2gamma,new region beta>2alpha+gamma,beta>2gamma; selected S3/T2 bounded n native bystander, fixed two other arbitrary endpoint score; selected bounded t excluded separately",
+  "source_sha": "7c167ffc50e20c650ceaebab4fdcec8200dcb7fd4117a82ba0f37d3fd95e0997",
+  "result": -1,
+  "seconds": 45.509814471995924,
+  "sha": "0a2b61b57eceb2960fad8d3f62765b8ae4824c62857d518d107303bcb8087495",
+  "bytes": 840086,
+  "z3": "4.13.3.0",
+  "timeout_ms": 55000,
+  "exit_code": 0
+}

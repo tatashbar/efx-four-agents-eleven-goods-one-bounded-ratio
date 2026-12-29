@@ -2,6 +2,43 @@
 
 The numbers in the entry of each version are those of that version.
 
+## Version 1.3, 28 December 2026
+
+Added:
+
+- Part II, `paper/efx_part2_structural_seeded_computational.pdf`, with the title of the record. Its chapters:
+  - Chapter 1: Four agents, any number of goods: few low values, equal dominant goods, pivot goods. Status: argument.
+  - Chapter 2: Four agents, one agent whose largest value is at most the sum of her three smallest values (at most eleven goods); a common ranking (at most twelve goods); agreeing signed comparisons. Status: Theorem II.2.12 computer-assisted (recorded answers of one solver, no proof object); the others argument.
+  - Chapter 3: Completion with the given bundles left in place: exact criteria and complexity. Status: argument.
+  - Chapter 4: Completion with enough common least-valued goods. Status: argument.
+  - Chapter 5: A common favorite good and personal central goods, one agent unrestricted. Status: argument.
+  - Chapter 6: Three agents: how much utility can be retained. Status: argument.
+  - Chapter 7: A strict pattern in every failure of completion, and conditions that exclude it. Status: argument.
+  - Chapter 8: Agents who agree outside a few bundles or goods; few goods left unassigned. Status: argument; one example by exact enumeration.
+  - Chapter 9: One agent with an unknown valuation; three binary agents. Status: Theorem II.9.6 computer-assisted (finite certificate, recorded check); the others argument.
+  - Chapter 10: Completion with required comparisons without envy. Status: argument; one example by exact enumeration.
+  - Chapter 11: Two groupings of the goods, EFX under every permutation. Status: argument.
+  - Chapter 12: Bundles of equal size: complexity and a sharp factor. Status: argument.
+  - Chapter 13: Agents with quotas. Status: argument.
+  - Chapter 14: One agent who accepts every bundle once she holds two or three goods. Status: argument.
+  - Chapter 15: A normal form for counterexamples, and exclusions at it. Status: argument.
+  - Chapter 16: Two monotone agents; agents with one shared valuation. Status: argument.
+  - Chapter 17: The largest number of goods for completion above prescribed levels. Status: the bound of nine goods for three agents computer-assisted (recorded answers of one solver, no proof object); the others argument.
+  - Chapter 18: Two agents: the EFX factor against the share of utility kept. Status: argument.
+  - Chapter 19: Three additive agents: completion without loss at the factor 1/sqrt(2). Status: argument; the upper bound 474469/660018 by exact enumeration of one example.
+  - Chapter 20: EFX for comparisons along a graph. Status: argument.
+- Theorem II.0.1 of Part II, on one good and three thresholds, with its proof.
+- The supplement to Part II, `paper/supplement_part2_proof_notes.pdf`, with the proof notes, the proof details of Chapter 17, and the further notes N1 to N41.
+- The folder `code/part2/` with the programs, systems of linear conditions, recorded solver answers and saved outputs of Part II.
+- In Part I, Section 9, "Results of Part II". The section on how the work was carried out is now Section 10.
+
+Changed:
+
+- The title of the record is now that of Part II. Part I keeps its title, and the repository keeps its name.
+- In Part I, the sentences on separate checks and on Theorem 2 of Li (2026) now name Part I, because Part II was added. The first supplement has a new version line only.
+
+No statement, proof or number of Part I changed.
+
 ## Version 1.2, 27 December 2026
 
 Added:

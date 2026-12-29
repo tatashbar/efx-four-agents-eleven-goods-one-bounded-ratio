@@ -1,0 +1,191 @@
+[
+  {
+    "tree": 0,
+    "length": 378564,
+    "fnv1a64": "f3140229a3d686ce",
+    "chunks": [
+      {
+        "path": "STAR_chunk00.txt",
+        "length": 30000,
+        "fnv1a64": "b8d922e56eae70a7"
+      },
+      {
+        "path": "STAR_chunk01.txt",
+        "length": 30000,
+        "fnv1a64": "c71d9ada6c85c2b8"
+      },
+      {
+        "path": "STAR_chunk02.txt",
+        "length": 30000,
+        "fnv1a64": "cadd1c27a6799e1c"
+      },
+      {
+        "path": "STAR_chunk03.txt",
+        "length": 30000,
+        "fnv1a64": "7b21344dda20f15b"
+      },
+      {
+        "path": "STAR_chunk04.txt",
+        "length": 30000,
+        "fnv1a64": "480123b6b7ee29f4"
+      },
+      {
+        "path": "STAR_chunk05.txt",
+        "length": 30000,
+        "fnv1a64": "a7d70c98b752ec6c"
+      },
+      {
+        "path": "STAR_chunk06.txt",
+        "length": 30000,
+        "fnv1a64": "1381fc5ffc752712"
+      },
+      {
+        "path": "STAR_chunk07.txt",
+        "length": 30000,
+        "fnv1a64": "7f3a6da3cccd072e"
+      },
+      {
+        "path": "STAR_chunk08.txt",
+        "length": 30000,
+        "fnv1a64": "661ed5cf5ab95e05"
+      },
+      {
+        "path": "STAR_chunk09.txt",
+        "length": 30000,
+        "fnv1a64": "a05cfceaff528e89"
+      },
+      {
+        "path": "STAR_chunk10.txt",
+        "length": 30000,
+        "fnv1a64": "c577446cfef65ff3"
+      },
+      {
+        "path": "STAR_chunk11.txt",
+        "length": 30000,
+        "fnv1a64": "c2af3ac5f602f750"
+      },
+      {
+        "path": "STAR_chunk12.txt",
+        "length": 18564,
+        "fnv1a64": "80a45b9fe86c2345"
+      }
+    ]
+  },
+  {
+    "tree": 1,
+    "length": 640330,
+    "fnv1a64": "ee494963011698ba",
+    "chunks": [
+      {
+        "path": "PATH_chunk00.txt",
+        "length": 30000,
+        "fnv1a64": "78c6a47a86031f44"
+      },
+      {
+        "path": "PATH_chunk01.txt",
+        "length": 30000,
+        "fnv1a64": "78b9247f134943c8"
+      },
+      {
+        "path": "PATH_chunk02.txt",
+        "length": 30000,
+        "fnv1a64": "4bf1f38ccdf8f93e"
+      },
+      {
+        "path": "PATH_chunk03.txt",
+        "length": 30000,
+        "fnv1a64": "885eb6e854fa8515"
+      },
+      {
+        "path": "PATH_chunk04.txt",
+        "length": 30000,
+        "fnv1a64": "d56706d5db84e2b5"
+      },
+      {
+        "path": "PATH_chunk05.txt",
+        "length": 30000,
+        "fnv1a64": "9b1600b2d83fafde"
+      },
+      {
+        "path": "PATH_chunk06.txt",
+        "length": 30000,
+        "fnv1a64": "ce845d1d2dcb6bd5"
+      },
+      {
+        "path": "PATH_chunk07.txt",
+        "length": 30000,
+        "fnv1a64": "90606bfe2028f7bd"
+      },
+      {
+        "path": "PATH_chunk08.txt",
+        "length": 30000,
+        "fnv1a64": "8299befa9daf5910"
+      },
+      {
+        "path": "PATH_chunk09.txt",
+        "length": 30000,
+        "fnv1a64": "1bb3d9905bbc449f"
+      },
+      {
+        "path": "PATH_chunk10.txt",
+        "length": 30000,
+        "fnv1a64": "1b2752c04436463e"
+      },
+      {
+        "path": "PATH_chunk11.txt",
+        "length": 30000,
+        "fnv1a64": "4556e3c918dc65b6"
+      },
+      {
+        "path": "PATH_chunk12.txt",
+        "length": 30000,
+        "fnv1a64": "f1faa6a0e394f180"
+      },
+      {
+        "path": "PATH_chunk13.txt",
+        "length": 30000,
+        "fnv1a64": "96204633dd4a83ca"
+      },
+      {
+        "path": "PATH_chunk14.txt",
+        "length": 30000,
+        "fnv1a64": "9bd9f51fa6d248"
+      },
+      {
+        "path": "PATH_chunk15.txt",
+        "length": 30000,
+        "fnv1a64": "826f0f9743e26e7f"
+      },
+      {
+        "path": "PATH_chunk16.txt",
+        "length": 30000,
+        "fnv1a64": "1075a7f499a5403d"
+      },
+      {
+        "path": "PATH_chunk17.txt",
+        "length": 30000,
+        "fnv1a64": "941f4a40161c5533"
+      },
+      {
+        "path": "PATH_chunk18.txt",
+        "length": 30000,
+        "fnv1a64": "2373c5a1bb5d0486"
+      },
+      {
+        "path": "PATH_chunk19.txt",
+        "length": 30000,
+        "fnv1a64": "237e0a929388c782"
+      },
+      {
+        "path": "PATH_chunk20.txt",
+        "length": 30000,
+        "fnv1a64": "73f7fe6bb7c85f6"
+      },
+      {
+        "path": "PATH_chunk21.txt",
+        "length": 10330,
+        "fnv1a64": "5f8a8b6c44c8ec9d"
+      }
+    ]
+  }
+]

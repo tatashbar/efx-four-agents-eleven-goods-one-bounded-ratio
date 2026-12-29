@@ -1,0 +1,14 @@
+{
+  "shape": "334",
+  "pattern": 6,
+  "scope": "compact n-specific exactly-one-strong A symmetry + MAX/top2/n floor ranks",
+  "source_sha256": "6dff514fe511a4103606871138230a8a945b39614fb28843f1636f1364f12371",
+  "smt_sha256": "3cc1addf01f694d167b722ae46fcbcaf57063e106483beedfdbf13d5f72f6232",
+  "bytes": 2188522,
+  "z3": "4.13.3.0",
+  "timeout_ms": 55000,
+  "outer_wall_limit_seconds": 60,
+  "result": "unsat",
+  "eval_elapsed_seconds": 31.764666743023554,
+  "process_exit": 0
+}

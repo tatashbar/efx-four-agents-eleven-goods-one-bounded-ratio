@@ -1,0 +1,16 @@
+{
+  "scope": "four equal favorite offers of four goods, every two with two common goods and all three with one, at least two rows with a high pair outside",
+  "source_sha256": "11eaeb59765fe35285059d02a55970fec05f8aeb88e38bbc8868e40a74be6bf0",
+  "base_sha256": "0d052e53cfae64b202d8169e5f890f0ad5c9a4ff39bfb85971845ed43a618810",
+  "base_bytes": 179118,
+  "assertions": 283,
+  "declarations": 36,
+  "direct_success_negations": 24,
+  "no_exterior_success_negations": 72,
+  "api": "Z3_solver_from_string",
+  "timeout_ms": 52000,
+  "result": -1,
+  "status": "UNSAT",
+  "seconds": 1.6438054019963602,
+  "exit_code": 0
+}

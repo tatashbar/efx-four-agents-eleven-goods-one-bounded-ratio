@@ -1,0 +1,80 @@
+{
+  "scope": "m9 extra-V U1/H2 T2, t/n distinct chosen maxima both within T, t nonanchor eligibility empty, e max u or H atom; arbitrary strict singleton-exceeding residual floors, generic ordinary Pmax contradiction chamber only",
+  "source_ascii_bytes": 5430,
+  "source_sha256": "4c59ff66d982e3be120cd76bb07f442f086b8f8452012804e6e498375674e02e",
+  "smt_bytes": 23916942,
+  "smt_sha256": "f580d9fc8049e00c2b8ba3e605258c4c8bad8dd17a0a44211e815c34a4adcf39",
+  "assertions": 68330,
+  "base": 122,
+  "complete": 11508,
+  "partial_charity_counts": [
+    26460,
+    22680,
+    7560
+  ],
+  "solver": "system libz3.so.4 via ctypes",
+  "version": [
+    4,
+    13,
+    3,
+    0
+  ],
+  "different_solver_available": false,
+  "z3py_available": false,
+  "proof_enabled": true,
+  "internal_timeout_ms": 45000,
+  "external_hard_seconds": 57,
+  "parse_seconds": 1.646650905999195,
+  "check_seconds": 7.199852297000689,
+  "total_solver_seconds": 8.846503202999884,
+  "status": "UNSAT",
+  "exit_code": 0,
+  "proof_obtained": true,
+  "proof_bytes": 1793,
+  "proof_sha256": "18118b3664b06ec30d31f9481e66cb47cf247b9304d9df263e10f47331ce90eb",
+  "proof_retained": false,
+  "proof_independently_checked": false,
+  "proof_note": "Proof AST bytes obtained and hashed in process, not returned or saved; read-only execution profile, no retry to recover. Corroborating same-solver independent generator replay, not a formally checked certificate.",
+  "runs": 1,
+  "raw_stdout": [
+    {
+      "assertions": 68330,
+      "bytes": 23916942,
+      "counts": [
+        11508,
+        26460,
+        22680,
+        7560
+      ],
+      "phase": "independent_regeneration",
+      "smt_sha256": "f580d9fc8049e00c2b8ba3e605258c4c8bad8dd17a0a44211e815c34a4adcf39"
+    },
+    {
+      "parse_seconds": 1.646650905999195,
+      "phase": "parsed",
+      "proof_enabled": true,
+      "version": [
+        4,
+        13,
+        3,
+        0
+      ]
+    },
+    {
+      "check_seconds": 7.199852297000689,
+      "phase": "checked",
+      "reason": null,
+      "status": "UNSAT",
+      "total_solver_seconds": 8.846503202999884
+    },
+    {
+      "phase": "proof",
+      "proof_bytes": 1793,
+      "proof_independently_checked": false,
+      "proof_obtained": true,
+      "proof_retained": false,
+      "proof_sha256": "18118b3664b06ec30d31f9481e66cb47cf247b9304d9df263e10f47331ce90eb",
+      "retention_reason": "read-only execution profile; hash/size only"
+    }
+  ]
+}

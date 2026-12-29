@@ -1,0 +1,11 @@
+{
+  "scope": "positive alpha>0,gamma=second,beta<=alpha+2gamma,new region beta>2alpha+gamma,beta>2gamma; T1/common x mixed334 common singleton",
+  "source_sha": "cfa460102a645c5ede674c41658a115d57d7006758d9de4cfbc81bd5a87cadb7",
+  "result": -1,
+  "seconds": 11.150745864986675,
+  "sha": "663b1247de322d806c5d30c5aa3df48bc589ee944d752b219353e97975530765",
+  "bytes": 2170467,
+  "z3": "4.13.3.0",
+  "timeout_ms": 55000,
+  "exit_code": 0
+}

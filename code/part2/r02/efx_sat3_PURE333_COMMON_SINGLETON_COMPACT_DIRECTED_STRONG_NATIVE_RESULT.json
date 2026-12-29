@@ -1,0 +1,14 @@
+{
+  "shape": "333",
+  "pattern": 4,
+  "scope": "compact n-specific common singleton directed-strong rank",
+  "source_sha256": "08075e997dbb65bb266390a3db850782327571133eadff3d8e69977243ff7b48",
+  "smt_sha256": "61d13b8f9be48cdf64d5e71218d30c32923cd7d299be1ee55d6055164cff0cf8",
+  "bytes": 6645663,
+  "z3": "4.13.3.0",
+  "timeout_ms": 55000,
+  "outer_wall_limit_seconds": 60,
+  "result": "unsat",
+  "eval_elapsed_seconds": 41.02384353498928,
+  "process_exit": 0
+}

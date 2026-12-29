@@ -1,0 +1,12 @@
+{
+  "scope": "positive alpha=min,gamma=second,beta<=alpha+2gamma,new region beta>2alpha+gamma,beta>2gamma,selected fixed other arbitrary e+n score, envied bounded t U2/H1 min=l, p+l<v",
+  "transform_sha": "93de25ad61bcc1b428e629b5344e1492f5b08d6042117347d0fd95ba7111c5b8",
+  "generator_sha": "77a24455115d65e0541e65b312a70cb4d4105f3beb28cb57dbfbdc9506a28516",
+  "result": -1,
+  "seconds": 7.285849423002219,
+  "sha": "c39c636235024043da796fadc55019d6f07e05e16cbc074001fa7898cb26bcf6",
+  "bytes": 6438778,
+  "z3": "4.13.3.0",
+  "timeout_ms": 55000,
+  "exit_code": 0
+}

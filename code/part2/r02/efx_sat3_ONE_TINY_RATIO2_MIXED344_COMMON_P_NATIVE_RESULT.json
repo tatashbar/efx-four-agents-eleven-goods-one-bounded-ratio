@@ -1,0 +1,11 @@
+{
+  "scope": "one exceptional positive tiny; mixed344 common physical singleton, regular ratio<2",
+  "source_sha": "d5526d73e4d650c6a60b5f05cb21fa7f3571aa2ce1bfc1f6f97c3dbea3777ccf",
+  "result": -1,
+  "seconds": 33.1418663749937,
+  "sha": "aa7cc8e2db0d36cbdebc4a798f821a5f4cd7b165d9265c2566690e601e1ff39c",
+  "bytes": 3574944,
+  "z3": "4.13.3.0",
+  "timeout_ms": 55000,
+  "exit_code": 0
+}

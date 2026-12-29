@@ -1,0 +1,28 @@
+{
+  "scope": "m9 remaining T2 geometry union U2/H1/V2 extra-V, U2/H2/V1 extra-UH H, U3/H1/V1 extra-UH U, distinct selected maxima strict singleton floors arbitrary threshold seed",
+  "source_sha": "fcfd9cde81c9e1f5e2522eac2b4e42b3d5bbe6ca402af99ba7ad33dabf13dfb2",
+  "source_bytes": 6527,
+  "smt_sha": "09f700ef493dfb978c2c87748f08577702171ed1d19487a27860f5c9d2d772ee",
+  "smt_bytes": 24264605,
+  "assertions": 68370,
+  "base_assertions": 162,
+  "complete_blockers": 11508,
+  "partial_blockers": [
+    26460,
+    22680,
+    7560
+  ],
+  "num_checks": 1,
+  "external_timeout": "59s TERM, 1s KILL",
+  "version": "Z3 4.13.3.0",
+  "parse_elapsed_seconds": 2.7926341620004678,
+  "solver_timeout_ms": 51207,
+  "check_seconds": 16.04757344800055,
+  "total_seconds": 18.840766912000618,
+  "exit_code": 0,
+  "result": "UNSAT",
+  "proof": null,
+  "model": null,
+  "stdout": "VERIFIED_SOURCE 6527 fcfd9cde81c9e1f5e2522eac2b4e42b3d5bbe6ca402af99ba7ad33dabf13dfb2\nVERIFIED_SMT 24264605 09f700ef493dfb978c2c87748f08577702171ed1d19487a27860f5c9d2d772ee ASSERTIONS 68370 ELAPSED 1.5710456730002988\nZ3 4.13.3.0 LIB libz3.so.4\nPARSED ELAPSED 2.7926341620004678\nSOLVER_TIMEOUT_MS 51207\nRESULT -1 UNSAT CHECK_SECONDS 16.04757344800055 TOTAL_SECONDS 18.840766912000618\nPROOF_OBJECT_NOT_GENERATED\n",
+  "independent_native_replay": false
+}

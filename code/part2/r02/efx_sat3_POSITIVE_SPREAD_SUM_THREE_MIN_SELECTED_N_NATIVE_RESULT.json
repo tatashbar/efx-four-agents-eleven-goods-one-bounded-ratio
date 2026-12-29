@@ -1,0 +1,12 @@
+{
+  "result": -1,
+  "seconds": 42.31432341699838,
+  "sha": "aada803103013be1ffc802e5fc6b4208c3e5834f987f12a3ab7e5a90ee0e9663",
+  "bytes": 831796,
+  "z3": "4.13.3.0",
+  "timeout_ms": 55000,
+  "scope": "sum three smallest positive row, beta>alpha+2gamma, selected bounded n bystander S3/T2 exact old fixed e+t score",
+  "transform_sha": "95950f68342379299ca7cdd78e941b1741c35aeda707fb244f7c7dac7df22390",
+  "exit_code": 0,
+  "status": "UNSAT exact necessary relaxation"
+}

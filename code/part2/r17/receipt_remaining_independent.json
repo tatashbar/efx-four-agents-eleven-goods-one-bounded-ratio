@@ -1,0 +1,28 @@
+{
+  "scope": "three remaining T2 m9 native geometries, strict singleton-exceeding arbitrary threshold seed, generic positive distinct chosen top labels",
+  "original_source_sha": "fcfd9cde81c9e1f5e2522eac2b4e42b3d5bbe6ca402af99ba7ad33dabf13dfb2",
+  "independent_source_sha": "26a5e7e8fd340a38358504f76fefcb4b29bd8026a21b55bc3cef43c0bedb1309",
+  "independent_source_bytes": 5741,
+  "smt_sha": "09f700ef493dfb978c2c87748f08577702171ed1d19487a27860f5c9d2d772ee",
+  "smt_bytes": 24264605,
+  "assertions": 68370,
+  "counts": [
+    11508,
+    26460,
+    22680,
+    7560
+  ],
+  "version": "Z3 4.13.3.0",
+  "proof_enabled": true,
+  "parse_seconds": 1.7488989880002919,
+  "check_seconds": 27.902430944000116,
+  "total_solver_seconds": 29.651329932000408,
+  "flushed_solver_status": "UNSAT",
+  "exit_code": 124,
+  "termination": "external timeout during proof serialization, after UNSAT flushed",
+  "proof_retained": false,
+  "proof_checked": false,
+  "proof_hash": null,
+  "num_checks": 1,
+  "retry": false
+}

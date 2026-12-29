@@ -1,0 +1,11 @@
+{
+  "scope": "one exceptional positive tiny, other ten ratio<=2, selected S3/T2 fixed bounded n bystander",
+  "source_sha": "be92dc0d5c144ba97f552c499ad05f56def276bea5c37cf2747464a518894e85",
+  "result": -1,
+  "seconds": 22.70031199499499,
+  "sha": "25da6b618ca35ee7278b458fbf9931c4f56d63eb281e911eadf7c647ee9af136",
+  "bytes": 822595,
+  "z3": "4.13.3.0",
+  "timeout_ms": 55000,
+  "exit_code": 0
+}

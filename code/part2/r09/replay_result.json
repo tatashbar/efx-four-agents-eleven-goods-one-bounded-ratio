@@ -1,0 +1,28 @@
+{
+  "tested": 2097152,
+  "assigned": [
+    2095616,
+    1288,
+    212,
+    36
+  ],
+  "totalChecks": 255790,
+  "details": [
+    {
+      "t": 0,
+      "count": 864,
+      "blocks": 7200,
+      "flags": 110298
+    },
+    {
+      "t": 1,
+      "count": 1152,
+      "blocks": 12128,
+      "flags": 145492
+    }
+  ],
+  "integrity": "PASS",
+  "literalPhysicalCuts": "PASS",
+  "hall": "PASS",
+  "coverage": "PASS"
+}

@@ -1,16 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Complete EFX for Four Additive Agents and Eleven Goods under Partial Restrictions on Valuations"
+title: "Complete Envy-Freeness up to Any Good: Structural Existence, Seeded Completion, and Computational Boundaries"
 authors:
   - family-names: "Atashbar"
     given-names: "Tohid"
     orcid: "https://orcid.org/0009-0006-9907-2777"
-version: "1.2"
-date-released: "2026-12-27"
+version: "1.3"
+date-released: "2026-12-28"
 license: CC-BY-4.0
 doi: "10.5281/zenodo.25699327"
 repository-code: "https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio"
-abstract: "A complete allocation is envy-free up to any good (EFX) if no agent envies another agent's bundle once any single good, including one she values at zero, is removed. For an agent, let s_1 <= s_2 <= ... be her values of single goods and s_max the largest. For four additive agents and at most eleven indivisible goods, a complete EFX allocation exists if (i) one agent has s_max <= s_1 + s_2, or (ii) two agents have s_max <= 2 s_1 + s_2, or (iii) three agents have s_max <= s_1 + s_2 + s_3; the other agents are unrestricted. Condition (i) holds when the agent's values are within a factor of two. For eleven goods, Kumar and Roy (2025) give existence when two or three agents satisfy a condition that for additive agents implies the one in (i), with arbitrary monotone valuations for the others. Also, a partial EFX allocation of at most nine goods among three agents with nonempty bundles can be completed so that two agents chosen in advance keep their utilities; all three can keep prescribed levels when enough disjoint pairs of goods are worth more. Further results are necessary conditions on counterexamples with eleven goods, not existence results; one is computer-assisted, and another has its case proofs in a supplement. The existence theorems use structural results of Li (2026), an unrefereed preprint. Unrestricted four-agent EFX remains open. The paper is not yet peer reviewed."
+abstract: "This record has two parts and two supplements. Part I is 'Complete EFX for Four Additive Agents and Eleven Goods under Partial Restrictions on Valuations'. Part II has the title of the record. Version 1.3 adds Part II. Part I: A complete allocation is envy-free up to any good (EFX) if no agent envies another agent's bundle once any single good, including one she values at zero, is removed. For an agent, let s_1 <= s_2 <= ... be her values of single goods and s_max the largest. For four additive agents and at most eleven indivisible goods, a complete EFX allocation exists if (i) one agent has s_max <= s_1 + s_2, or (ii) two agents have s_max <= 2 s_1 + s_2, or (iii) three agents have s_max <= s_1 + s_2 + s_3; the other agents are unrestricted. Condition (i) holds when the agent's values are within a factor of two. For eleven goods, Kumar and Roy (2025) give existence when two or three agents satisfy a condition that for additive agents implies the one in (i), with arbitrary monotone valuations for the others. Also, a partial EFX allocation of at most nine goods among three agents with nonempty bundles can be completed so that two agents chosen in advance keep their utilities; all three can keep prescribed levels when enough disjoint pairs of goods are worth more. Further results are necessary conditions on counterexamples with eleven goods, not existence results; one is computer-assisted, and another has its case proofs in a supplement. These existence theorems use structural results of Li (2026), an unrefereed preprint. Part II: For four additive agents and at most eleven goods, a complete EFX allocation exists if the largest value of a single good to one agent is at most the sum of her three smallest values; the other three agents are unrestricted. This proof is computer-assisted: it rests on recorded solver answers. It contains the existence theorems of Part I, whose proofs use no solver. For any number of goods, existence is given when one or two agents have few low values, a few equal dominant goods, or comparisons that agree with those of another agent. A second group of results starts from a given partial EFX allocation and asks when it can be completed without loss of utility: sharp bounds on the number of goods, exact limits for retained utility, priorities, quotas and comparisons along a graph, and completion at the factor 1/sqrt(2) for three additive agents. The bound of nine goods for three agents with different favorite goods and a result on three binary valuations and one unknown valuation are computer-assisted. A third group concerns computation: it is strongly NP-complete to decide whether a partial allocation can be completed with its bundles left in place, and whether an EFX allocation with bundles of equal size exists. Unrestricted four-agent EFX remains open. The text is not yet peer reviewed."
 keywords:
   - "fair division"
   - "indivisible goods"
@@ -21,4 +21,6 @@ keywords:
   - "partial allocations"
   - "complete allocations"
   - "favorite offers"
+  - "seeded completion"
+  - "computational complexity"
   - "computer-assisted proof"
