@@ -4,7 +4,7 @@
 
 Tohid Atashbar. Version 1.4, 29 December 2026. Not yet peer reviewed.
 
-DOI: https://doi.org/10.5281/zenodo.25699327 (all versions); Version 1.4: DOI (to come); https://doi.org/10.5281/zenodo.25737609 (Version 1.3); https://doi.org/10.5281/zenodo.25705494 (Version 1.2); https://doi.org/10.5281/zenodo.25701748 (Version 1.1); https://doi.org/10.5281/zenodo.25699328 (Version 1.0)
+DOI: https://doi.org/10.5281/zenodo.25699327 (all versions); https://doi.org/10.5281/zenodo.25773413 (Version 1.4); https://doi.org/10.5281/zenodo.25737609 (Version 1.3); https://doi.org/10.5281/zenodo.25705494 (Version 1.2); https://doi.org/10.5281/zenodo.25701748 (Version 1.1); https://doi.org/10.5281/zenodo.25699328 (Version 1.0)
 
 This record has three parts and two supplements. Part I is "Complete EFX for Four Additive Agents and Eleven Goods under Partial Restrictions on Valuations". Part II is "Complete Envy-Freeness up to Any Good: Structural Existence, Seeded Completion, and Computational Boundaries". Part III has the title of the record. Version 1.4 adds Part III.
 
