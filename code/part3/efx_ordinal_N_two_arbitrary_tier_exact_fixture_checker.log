@@ -1,0 +1,6 @@
+two_arbitrary_no_regular_four_rows exact domain + literal EFX checks passed
+mixed_hall_closure_equal_pair_forward exact domain + literal EFX checks passed
+mixed_hall_closure_equal_pair_reverse exact domain + literal EFX checks passed
+singleton_failure_new_anchor_reservoir exact domain + literal EFX checks passed
+zero_levels_and_physical_multiplicity exact domain + literal EFX checks passed
+Physical multiplicity negative control passed

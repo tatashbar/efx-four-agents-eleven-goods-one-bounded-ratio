@@ -1,0 +1,8 @@
+A: 729 static partitions, none robust PASS
+B: exact Kneser reduction and submodularity control PASS
+D: divisible threshold and nondivisible explicit fPO obstructions PASS
+H: 4096 exact finite randomized mechanism manipulation checks PASS
+I: 32-subset strict cancelable non-additively representable KPS control PASS
+J: exact hidden-set coverage Möbius identity, cardinal priority, submodularity PASS
+L: exact two-type minimum dilation controls PASS
+Finite controls only; general assertions are proved in manuscript.

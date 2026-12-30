@@ -1,6 +1,6 @@
 # Exact computations
 
-Programs in Python 3, with their input data and saved outputs. The answers rest on exact integers, exact fractions or exact linear arithmetic, and no program uses the network. The programs in this folder corroborate two sub-branches of the proof in Appendix A of the paper, recompute the counts of Section 8 and give examples for Theorems 1, 3, 4 and 24. They are not premises of the proofs. The folder `ratio3_chamber/` is different: Theorem 14 of the paper rests on it. "The paper" is Part I in this file. The files for Part II are in the folder `part2/`, which has its own README.
+Programs in Python 3, with their input data and saved outputs. The answers rest on exact integers, exact fractions or exact linear arithmetic, and no program uses the network. The programs in this folder corroborate two sub-branches of the proof in Appendix A of the paper, recompute the counts of Section 8 and give examples for Theorems 1, 3, 4 and 24. They are not premises of the proofs. The folder `ratio3_chamber/` is different: Theorem 14 of the paper rests on it. "The paper" is Part I in this file. The files for Part II are in the folder `part2/` and those for Part III in the folder `part3/`; each has its own README.
 
 ## The programs in this folder
 

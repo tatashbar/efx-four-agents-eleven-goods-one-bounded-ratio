@@ -1,0 +1,7 @@
+C: exact YES/NO partition controls, one-exception EFX and two-exception EF PASS
+F: all 81 assignments per K; exactly four supports and strict dual PASS
+G: three-agent lower fixture, exact R6 support, selective epsilon and four-agent C=100 reserve PASS
+K: strict positive pair-demand seeded 1/2 upper controls at 3 alpha values; ordinary EFX witness PASS
+M: exact weak PO-dominator controls, positive half/zero, two-type sharp n2, nonnegative standard PASS
+O: exact finite lex marked-state selection for three separated-ratio profiles; EFX+PO PASS; fixed-common-MNW method limitation PASS
+All fixed exact replication controls PASS. General statements rest on analytic proofs.

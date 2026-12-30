@@ -1,0 +1,2 @@
+120 deterministic seeded profiles passed exact EFX and exhaustive integral PO tests; seed=20261229.
+{'exchanges': 5, 'quota_transitions': 181, 'Q_augments': 160, 'marked_expansions': 53}

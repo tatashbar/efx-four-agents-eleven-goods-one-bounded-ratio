@@ -1,0 +1,4 @@
+seed=1 N=200000 n<=4 m<=9 bad=0 exhaustivePO=200000 exchanges=13092 max=3 final=8510 max_tests=52 max_configs=11 ratios: exch/(m(n-1))=0.333 configs/(mn+1)=0.600 tests/(n2m2)=0.444
+seed=2 N=15000 n<=6 m<=16 bad=0 exhaustivePO=8970 exchanges=2693 max=5 final=634 max_tests=88 max_configs=18 ratios: exch/(m(n-1))=0.333 configs/(mn+1)=0.571 tests/(n2m2)=0.444
+seed=3 N=30000 n<=10 m<=40 bad=0 exhaustivePO=4161 exchanges=18715 max=12 final=1176 max_tests=219 max_configs=43 ratios: exch/(m(n-1))=0.333 configs/(mn+1)=0.571 tests/(n2m2)=0.444
+seed=4 N=500 n<=20 m<=150 bad=0 exhaustivePO=6 exchanges=1632 max=39 final=14 max_tests=816 max_configs=151 ratios: exch/(m(n-1))=0.128 configs/(mn+1)=0.538 tests/(n2m2)=0.052

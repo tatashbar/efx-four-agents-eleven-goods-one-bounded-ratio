@@ -36,14 +36,14 @@
 \title{\vspace{-3em}Complete Envy-Freeness up to Any Good:\\ Structural Existence, Seeded Completion,\\ and Computational Boundaries}
 \author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
 author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version 1.3, 28 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio}.}\\[1.2ex] {\normalsize Part II of the record; Part I is ``Complete EFX for Four Additive Agents and Eleven Goods\\ under Partial Restrictions on Valuations''.}}
+\date{Version 1.4, 29 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio}.}\\[1.2ex] {\normalsize Part II of the record; Part I is ``Complete EFX for Four Additive Agents and Eleven Goods\\ under Partial Restrictions on Valuations''.}}
 
 \begin{document}
 \lefthyphenmin=2 \righthyphenmin=3
 \maketitle
 
 \begin{abstract}
-\noindent A complete allocation of indivisible goods is envy-free up to any good (EFX) if no agent envies another agent's bundle once any single good is removed from it. This second part of the record collects twenty groups of results. For four additive agents we give complete EFX allocations for any number of goods when one or two agents have valuations with few low values, a few equal dominant goods, or comparisons that agree with those of another agent. For at most eleven goods one agent suffices whose largest value is at most the sum of her three smallest values; this proof is computer-assisted and rests on recorded solver answers. A second group of results starts from a given partial EFX allocation and asks when it can be completed without loss of utility: we give sharp bounds on the number of goods, exact limits for retained utility, conditions with priorities, quotas and attention graphs, and a completion at factor \(1/\sqrt2\) for three additive agents. The bound of nine goods for three agents with different favorite goods is computer-assisted too, as is a result on three binary valuations and one unknown valuation. A third group concerns computation: it is strongly NP-complete to decide whether a partial allocation can be completed with its bundles left in place, and whether an EFX allocation with bundles of equal size exists. The results have different hypotheses, and none of them settles EFX for four additive agents without a restriction. Unrestricted four-agent EFX remains open. The paper is not yet peer reviewed.
+\noindent A complete allocation of indivisible goods is envy-free up to any good (EFX) if no agent envies another agent's bundle once any single good is removed from it. This second part of the record collects twenty groups of results. For four additive agents we give complete EFX allocations for any number of goods when one or two agents have valuations with few low values, a few equal dominant goods, or comparisons that agree with those of another agent. For at most eleven goods one agent suffices whose largest value is at most the sum of her three smallest values; this proof is computer-assisted and rests on recorded solver answers. A second group of results starts from a given partial EFX allocation and asks when it can be completed without loss of utility: we give sharp bounds on the number of goods, exact limits for retained utility, conditions with priorities, quotas and attention graphs, and a completion at factor \(1/\sqrt2\) for three additive agents. The bound of nine goods for three agents with different favorite goods is computer-assisted too, as is a result on three binary valuations and one unknown valuation. A third group concerns computation: it is strongly NP-complete to decide whether a partial allocation can be completed with its bundles left in place, and whether an EFX allocation with bundles of equal size exists. The results have different hypotheses, and none of them settles EFX for four additive agents without a restriction. \citeauthor{bhjt} (arXiv:2612.45371, 28 December 2026) announce a proof of complete EFX for four additive agents and any number of goods. If it stands, the existence theorems for four additive agents in Parts I and II are special cases of it. The preprint is not refereed, and this text does not verify its proof. The paper is not yet peer reviewed.
 \end{abstract}
 
 \noindent\textbf{JEL:} C62, C63, D63. \quad \textbf{Keywords:} fair division, indivisible goods, envy-freeness up to any good, EFX, additive valuations, partial allocations, computational complexity.
@@ -1802,6 +1802,9 @@ For the ranked-stock case first use the initial allocation just constructed with
 
 If outside valuations are monotone rather than additive and normalized every contextual marginal is in $[1,M]$ (exceptionally $[0,M]$ for $b$), while currency is modular independently of the outside items, the real-subsidy bound $2(n-1)M$ of \citet[Theorem~1.4]{brustle} replaces $M$ in the stock bounds. The same loss-of-one comparison, longest-path and whole-bundle arguments apply.
 
+\paragraph{Relation to earlier work.}
+\citet{dugongueabundant} (6 December 2026) shows with the same method of integer potentials that enough copies of one type that is cheapest for all agents give a complete EFX allocation. The number required there depends on the sum of the values of the other types, and the number in the first theorem of this chapter depends on the largest single value. The one-good extension lemma in the proof above is not new: for additive values it is in \citet{narabottom} (15 December 2026) and \citet{dugonguepairs} (16 December 2026), who also treat two goods. Without an exceptional agent the lemma goes back to \citet{plaut}.
+
 \paragraph{Quantity and limitations.}
 The bound above is sufficient. We do not claim that it is sharp in general. For fixed intact base bundles, if all observers see them at comparable values, the same path idea supplies exact integer constraints on rematchable bases and a bound on the total augmentation; a stock of $K-2$ unit items can be insufficient for this restricted method even though a different complete allocation is EFX. Such a method failure is not a counterexample to ordinary EFX. The supplement to Part~II (``A sufficiently abundant common currency stock'' and ``Sharp uniform-currency augmentation for intact base bundles'') gives the refinement with rematching and one exception, the monotone marginal version (stock modular, outside marginal losses at least one), and the distinction between sublinear-stock augmentation and the original unrestricted existence problem.
 
@@ -2260,6 +2263,9 @@ is sufficient, with arbitrary within-pair disagreement, provided
 later-block atoms are weakly below every earlier-block atom in
 each known additive row. The two-item proof also applies a
 contextual joint bound without additivity.
+
+\paragraph{Relation to earlier work on small goods.}
+Suppose that a complete EFX allocation is given and that a few new goods are weakly below every old good for every agent. \citet{plaut} add one such good, and the \citet{aftdsmall} adds two. \citet{dugonguesmall} (14 December 2026) adds three, for any number of agents with additive values, and \citet{lismall} (29 December 2026) adds four. In the results for two, three and four goods the agents may rank the new goods differently, no agent loses utility, and the old bundles stay together. \citet{markakis} have complete EFX allocations for cancelable valuations when all agents share an order of tiers with at most three goods each. For one or two new goods, \citet{narabottom} and \citet{dugonguepairs} also allow one agent for whom the new goods need not be small. So the existence of a complete EFX allocation after two small goods are added is not a result of this chapter. Proposition~\ref{prop:secretive-pair-block} adds one property: the enlarged partition is fixed before the last valuation is known, and the known agents can be served whichever label is taken. It assumes that the old partition already has this property, it treats two goods and not three or four, and it does not say that each agent keeps the utility of a given allocation.
 
 \begin{proposition}[Exact check for one-destination extension]
 \label{prop:secretive-destination}
@@ -3556,7 +3562,7 @@ Give each owner its own marker and one bonus, leaving $g$ unallocated. Its utili
 
 \clearpage
 \section{What remains open, and limits}\label{sec:limits}
-\textbf{What remains open:} Whether four additive agents always have a complete EFX allocation, for any number of goods, when no valuation is restricted. For eleven goods we do not prove existence for four additive agents without one of the conditions stated in Part~I and in this part. For the preservation of floors with distinct unique favorite goods, the cases of four agents with ten goods and of five agents with twelve goods are not settled (Theorem~\ref{thm:distinct-classes}). The best constant for the approximate completion of three additive agents without loss of utility is not known (Theorem~\ref{thm:R19} and the upper bound after it).
+\textbf{What remains open:} \citeauthor{bhjt} (arXiv:2612.45371, 28 December 2026) announce a proof of complete EFX for four additive agents and any number of goods. If it stands, the existence theorems for four additive agents in Parts I and II are special cases of it. The preprint is not refereed, and this text does not verify its proof. For eleven goods we do not prove existence for four additive agents without one of the conditions stated in Part~I and in this part. For the preservation of floors with distinct unique favorite goods, the cases of four agents with ten goods and of five agents with twelve goods are not settled (Theorem~\ref{thm:distinct-classes}). The best constant for the approximate completion of three additive agents without loss of utility is not known (Theorem~\ref{thm:R19} and the upper bound after it).
 
 \textbf{Limits:} The proofs of Part II did not have the separate readings that the proofs of Part I had. All results on four agents, and several on three, use structural results of \citet{li}, a preprint that is not yet peer reviewed. A complete witness does not exist for every favorite offer of every chooser, even when three rows have the same strict ranking of the goods (Section~\ref{sec:prefix}), so the method of favorite offers has to compare the offers of several choosers. Several obstructions in this part concern a method, or a property stronger than EFX; none of them is a counterexample to EFX for additive agents.
 
@@ -3573,11 +3579,15 @@ statements, their proofs, the programs and the text were obtained with these sys
 There is no formal proof verification. The author is responsible for the content
 and for any errors. The results have not yet been peer reviewed.\par}
 
+\textbf{Changes from version 1.3:} Part~III, ``Envy-Freeness up to Any Good: Existence for Four Pair-Demand Agents, Sharp Fairness and Incentive Frontiers, and Complexity'', is added to the record, with its programs in the folder \prog{code/part3}. The sentence on four additive agents with any number of goods is replaced where it occurs, because of a preprint of 28 December 2026. Credits to earlier public work are added in Chapters~II.4 and~II.9. No statement or proof of Part~II has changed.
+
 \section{Data and code}\label{sec:code}
 The programs, the solver inputs and the recorded answers are in the folder \prog{code/part2} of the repository named on the first page; its file \prog{README.md} lists them. The files that belong to one chapter begin with \prog{r02}, \prog{r08}, \prog{r09}, \prog{r10}, \prog{r11}, \prog{r17} or \prog{r19}, the number of the chapter. The programs for the examples of Chapters~2, 8, 10, 11 and~19 are in Python~3, use exact arithmetic and call no solver. The folder \prog{code/part2/r02} holds the systems for Theorem~\ref{thm:min-triple}, the programs that generate them and the recorded answers of the solver Z3, version 4.13.3.0. The folder \prog{code/part2/r17} holds the same for the bound of nine goods in Chapter~17. The folder \prog{code/part2/r09} holds the table of Theorem~\ref{thm:secretive-binary4}, its generating program and the program that checks it; both need Node.js and were not rerun for this version. A system of linear conditions counts only if the recorded answer is that it is unsatisfiable; a run that ended without an answer shows nothing and is not used.
 
 {\sloppy\begin{thebibliography}{99}\small
 \setlength{\itemsep}{3pt}
+
+\bibitem[AFTD Project(2026)]{aftdsmall} AFTD Project (2026). Extension of complete {EFX} allocations by two universally small goods with arbitrary internal ranking while preserving bundles. 1 November 2026. \url{https://rainwangphy.github.io/aftd-platform/blog/2026-11-01-op-7/}.
 
 \bibitem[Akrami et~al.(2026)]{akrami} Akrami, H., Mackenzie, S., Mayorov, A., Mehlhorn, K., Srinivas, S., Suzuki, M. and Weidenbach, C. (2026). {EFX} need not exist. Preprint. \href{https://arxiv.org/abs/2604.18216}{\mbox{arXiv:2604.18216}}. The numbers of sections are those of version~4.
 
@@ -3592,6 +3602,8 @@ The programs, the solver inputs and the recorded answers are in the folder \prog
 \bibitem[Bouveret and Lema\^{\i}tre(2016)]{bl} Bouveret, S. and Lema\^{\i}tre, M. (2016). Characterizing conflicts in fair division of indivisible goods using a scale of criteria. \emph{Autonomous Agents and Multi-Agent Systems}, 30(2), 259--290. \href{https://doi.org/10.1007/s10458-015-9287-3}{doi:10.1007/s10458-015-9287-3}.
 
 \bibitem[Brustle et~al.(2019)]{brustle} Brustle, J., Dippel, J., Narayan, V. V., Suzuki, M. and Vetta, A. (2019). One dollar each eliminates envy. Preprint. \href{https://arxiv.org/abs/1912.02797}{\mbox{arXiv:1912.02797}}.
+
+\bibitem[Bu, He, Jin and Tao(2026)]{bhjt} Bu, X., He, W., Jin, J. and Tao, B. (2026). {EFX} allocations exist for four agents with additive goods. Preprint, 28 December 2026. \href{https://arxiv.org/abs/2612.45371v1}{\mbox{arXiv:2612.45371v1}}.
 
 \bibitem[Bu et~al.(2026)]{buprior} Bu, X., Li, Z., Liu, S., Song, J. and Tao, B. (2026). Fair division with prioritized agents. \href{https://doi.org/10.1016/j.ic.2026.105407}{doi:10.1016/j.ic.2026.105407}. Preprint of 2022: \href{https://arxiv.org/abs/2211.16143}{\mbox{arXiv:2211.16143}}.
 
@@ -3609,7 +3621,13 @@ The programs, the solver inputs and the recorded answers are in the folder \prog
 
 \bibitem[Deligkas et~al.(2026)]{delegated} Deligkas, A., Fasoulakis, M., Ioannidis, S. D., Mancho, A. and Markakis, E. (2026). Delegated fair division. Preprint. \href{https://arxiv.org/abs/2607.27743}{\mbox{arXiv:2607.27743}}.
 
-\bibitem[Dugongue(2026)]{dugongue} Dugongue (GitHub account) (2026). Complete {EFX} by reserving favorites and exchanging pairs. 16 December 2026. \url{https://github.com/Dugongue/MathProofs}, file \prog{EFXExchangeProofs/Triples.md}.
+\bibitem[Dugongue(2026a)]{dugongue} Dugongue (GitHub account) (2026a). Complete {EFX} by reserving favorites and exchanging pairs. 16 December 2026. \url{https://github.com/Dugongue/MathProofs}, file \prog{EFXExchangeProofs/Triples.md}.
+
+\bibitem[Dugongue(2026b)]{dugonguesmall} Dugongue (GitHub account) (2026b). Three additional goods with arbitrary internal rankings. 14 December 2026. \url{https://github.com/Dugongue/MathProofs}, file \prog{AdditiveEFX/structure/Proof.md}.
+
+\bibitem[Dugongue(2026c)]{dugonguepairs} Dugongue (GitHub account) (2026c). Appending a pair with an exceptional agent. 16 December 2026. \url{https://github.com/Dugongue/MathProofs}, file \prog{EFXExchangeProofs/Pairs.md}.
+
+\bibitem[Dugongue(2026d)]{dugongueabundant} Dugongue (GitHub account) (2026d). Strong {EFX} for abundant types of indivisible goods. 6 December 2026. \url{https://github.com/Dugongue/MathProofs}, file \prog{HexagonCrossoverTheoremsIII/AbundantTypesEFX.md}.
 
 \bibitem[Fakhry(2026)]{fakhry} Fakhry, M. (2026). Bundle caps and exceptional goods in envy-free allocation up to any good. Preprint, version 2, 17 December 2026. \href{https://hexagonmath.org/2612.03185v2}{\mbox{hexagon:2612.03185v2}}.
 
@@ -3629,11 +3647,17 @@ The programs, the solver inputs and the recorded answers are in the folder \prog
 
 \bibitem[Kumar and Roy(2025)]{kumarroy} Kumar, U. and Roy, S. (2025). On the existence of {EFX} allocations for goods. Preprint, 13 July 2025. \href{https://arxiv.org/abs/2507.09600v1}{\mbox{arXiv:2507.09600v1}}.
 
-\bibitem[Li(2026)]{li} Li, Y. (2026). {EFX} exists for four agents along a cycle or at most ten goods. Preprint, 22 December 2026. \href{https://arxiv.org/abs/2612.36871v1}{\mbox{arXiv:2612.36871v1}}.
+\bibitem[Li(2026a)]{li} Li, Y. (2026a). {EFX} exists for four agents along a cycle or at most ten goods. Preprint, 22 December 2026. \href{https://arxiv.org/abs/2612.36871v1}{\mbox{arXiv:2612.36871v1}}.
+
+\bibitem[Li(2026b)]{lismall} Li, Y. (2026b). Extending {EFX} allocations by four universally small goods. Preprint, 29 December 2026. \href{https://hexagonmath.org/2612.11073v1}{\mbox{hexagon:2612.11073v1}}.
 
 \bibitem[Mahara(2020)]{maharatwo} Mahara, R. (2020). Existence of {EFX} for two additive valuations. Preprint. \href{https://arxiv.org/abs/2008.08798}{\mbox{arXiv:2008.08798}}.
 
 \bibitem[Mahara(2021)]{mahara} Mahara, R. (2021). Extension of additive valuations to general valuations on the existence of {EFX}. Preprint. \href{https://arxiv.org/abs/2107.09901}{\mbox{arXiv:2107.09901}}.
+
+\bibitem[Markakis and Santorinaios(2023)]{markakis} Markakis, E. and Santorinaios, C. (2023). Improved {EFX} approximation guarantees under ordinal-based assumptions. In \emph{Proceedings of the 22nd International Conference on Autonomous Agents and Multiagent Systems}, 591--599. \href{https://arxiv.org/abs/2308.04860}{\mbox{arXiv:2308.04860}}.
+
+\bibitem[Nara3544(2026)]{narabottom} Nara3544 (GitHub account) (2026). Four-agent {EFX$_0$}: a weak-order bottom layer with one free observer. 15 December 2026. \url{https://github.com/Nara3544/efx-four-agents-ten-goods}, file \prog{bottom-layer/README.md}.
 
 \bibitem[Payan, Sengupta and Viswanathan(2023)]{payan} Payan, J., Sengupta, R. and Viswanathan, V. (2023). Relaxations of envy-freeness over graphs. In \emph{Proceedings of the 22nd International Conference on Autonomous Agents and Multiagent Systems}. \href{https://arxiv.org/abs/2202.10946v2}{\mbox{arXiv:2202.10946v2}}.
 

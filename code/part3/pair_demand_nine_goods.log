@@ -1,0 +1,6 @@
+complete allocations: 262144
+complete EFX allocations: 76 with 11 value vectors
+complete EFX allocations that keep all four values: 0
+value vectors: 2699 Pareto maximal: 16 of these with an EFX allocation: 2
+their values: [(12.0, 12.0, 9.0, 11.0), (12.0, 12.0, 11.0, 9.0)]
+PASS

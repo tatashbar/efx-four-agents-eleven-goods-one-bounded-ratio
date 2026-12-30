@@ -1,0 +1,6 @@
+ratios 21/10 11/5 29/10 valid marked states 37 lex maximizers 2 winner masks (17, 6, 40) P 7 effective ('21/5', '21/5', '21/5') PASS
+ratios 101/100 11/10 19/10 valid marked states 49 lex maximizers 2 winner masks (3, 36, 24) P 7 effective ('101/50', '101/50', '101/50') PASS
+ratios 31/10 16/5 33/10 39/10 valid marked states 106 lex maximizers 10 winner masks (1, 34, 24, 68) P 15 effective ('31/10', '31/5', '31/5', '31/5') PASS
+ratios 6/5 13/10 27/10 14/5 valid marked states 106 lex maximizers 10 winner masks (1, 10, 48, 68) P 15 effective ('6/5', '12/5', '12/5', '12/5') PASS
+ratios 11/10 6/5 13/10 valid marked states 83 lex maximizers 7 winner masks (3, 12, 48) P 7 effective ('11/5', '11/5', '11/5') PASS
+All unrestricted same-interval fixed controls PASS; these are not the universal proof.

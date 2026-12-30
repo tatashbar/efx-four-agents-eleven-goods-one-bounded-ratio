@@ -2,6 +2,38 @@
 
 The numbers in the entry of each version are those of that version.
 
+## Version 1.4, 29 December 2026
+
+Added:
+
+- Part III, `paper/efx_part3_pair_demand_frontiers_complexity.pdf`, with the title of the record. Its chapters:
+  - Chapter 1: Known agents and agents whose values are unknown: one division into bundles that stays EFX for the n known agents whichever k bundles the others take. Status: proved. The case k = 1 was public before (Dugongue, 14 December 2026; Nara3544, 15 December 2026).
+  - Chapter 2: One agent envy-free, the other EFX. Status: proved.
+  - Chapter 3: Deciding whether a fair allocation is Pareto optimal. Status: proved.
+  - Chapter 4: EFX together with fractional Pareto optimality. Status: proved.
+  - Chapter 5: Allocations that are EFX for every valuation with given rankings. Status: proved.
+  - Chapter 6: Lotteries over complete EFX allocations. Status: proved.
+  - Chapter 7: Loss of value when a partial EFX allocation is completed. Status: (a) conditional on Theorem 9(i) and Lemma A.8(i) of Bu, He, Jin and Tao; (b) and (c) rest on a verified computation; (d) proved.
+  - Chapter 8: Two agents: incentives. Status: proved.
+  - Chapter 9: Three additive agents and one agent with a monotone valuation. Status: (a), (b) proved, given results of the preprint of Li (2026); (c) conditional on the lemmas of Bu, He, Jin and Tao that are listed in the chapter.
+  - Chapter 10: EFX and Pareto optimality at once. Status: proved.
+  - Chapter 11: Four pair-demand agents. Status: proved.
+  - Chapter 12: Copies of the goods. Status: proved.
+  - Chapter 13: Improving an EFX allocation to a Pareto optimal one. Status: proved.
+  - Chapter 14: Pair-demand agents, any number. Status: proved.
+  - Chapter 15: At most two positive values for each agent. Status: proved; an independent proof of a result made public earlier the same day by Davidiuk and Ignatiev.
+- For Chapter 15: existence of an EFX and Pareto optimal allocation when every agent has at most two positive values, and a polynomial-time algorithm that finds it (for m >= n: O(n^3 m^2 + n^2 m^2 log m) exact operations on numbers of O(b + log m) bits, where b is the largest bit length of a value). This is an independent proof of a result made public earlier the same day by Davidiuk and Ignatiev (https://github.com/VladimirDav/efx-po-personalized), whose paper also gives a polynomial-time algorithm.
+- The folder `code/part3/` with the programs and saved outputs of Part III.
+
+Changed:
+
+- The title of the record is now that of Part III. Parts I and II keep their titles, and the repository keeps its name.
+- In Parts I and II, the supplement to Part II, the README and the description of the record, the sentence that existence for four additive agents without a restriction is open is replaced by a statement on the preprint of Bu, He, Jin and Tao (arXiv:2612.45371) of 28 December 2026. The preprint is added to the reference lists of Parts I and II.
+- Part II, Chapters II.4 and II.9, and the supplement to Part II: credits to earlier public work were added, on small goods (AFTD Project; Markakis and Santorinaios 2023; Nara3544; Dugongue; Li, hexagon:2612.11073v1) and on a common cheapest type (Dugongue), with no statement or proof changed.
+- Parts I and II have a paragraph "Changes from version 1.3". The supplement to Part I has a new version line only.
+
+No statement, proof or number of Part I or Part II changed.
+
 ## Version 1.3, 28 December 2026
 
 Added:
