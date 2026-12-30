@@ -4,7 +4,7 @@
 
 Tohid Atashbar. Version 1.6, 30 December 2026. Not yet peer reviewed.
 
-DOI: https://doi.org/10.5281/zenodo.25699327 (all versions); Version 1.6: DOI (to come); https://doi.org/10.5281/zenodo.25793561 (Version 1.5); https://doi.org/10.5281/zenodo.25773413 (Version 1.4); https://doi.org/10.5281/zenodo.25737609 (Version 1.3); https://doi.org/10.5281/zenodo.25705494 (Version 1.2); https://doi.org/10.5281/zenodo.25701748 (Version 1.1); https://doi.org/10.5281/zenodo.25699328 (Version 1.0)
+DOI: https://doi.org/10.5281/zenodo.25699327 (all versions); https://doi.org/10.5281/zenodo.25806419 (Version 1.6); https://doi.org/10.5281/zenodo.25793561 (Version 1.5); https://doi.org/10.5281/zenodo.25773413 (Version 1.4); https://doi.org/10.5281/zenodo.25737609 (Version 1.3); https://doi.org/10.5281/zenodo.25705494 (Version 1.2); https://doi.org/10.5281/zenodo.25701748 (Version 1.1); https://doi.org/10.5281/zenodo.25699328 (Version 1.0)
 
 This record has five parts and four supplements. Part I is "Complete EFX for Four Additive Agents and Eleven Goods under Partial Restrictions on Valuations". Part II is "Complete Envy-Freeness up to Any Good: Structural Existence, Seeded Completion, and Computational Boundaries". Part III is "Envy-Freeness up to Any Good: Existence for Four Pair-Demand Agents, Sharp Fairness and Incentive Frontiers, and Complexity". Part IV has the title of the record. Part V is "Envy-Freeness up to Any Good for Five Pair-Demand Agents, Maximin Shares, and Complexity". Version 1.5 added Part IV and its supplement. Version 1.6 replaces supporting arguments in Chapter 42 of Part IV; no statement changed. Version 1.6 also adds Part V and its supplement.
 
