@@ -61,7 +61,7 @@
 \title{\vspace{-3em}Envy-Freeness up to Any Good:\\ Existence for Four Pair-Demand Agents,\\ Sharp Fairness and Incentive Frontiers, and Complexity}
 \author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
 author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version 1.5, 30 December 2026\\[1.2ex] {\normalsize Not yet peer reviewed}\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio}.}\\[1.2ex] {\normalsize Part III of the record. Part I is ``Complete EFX for Four Additive Agents and Eleven Goods\\ under Partial Restrictions on Valuations''; Part II is ``Complete Envy-Freeness up to Any Good:\\ Structural Existence, Seeded Completion, and Computational Boundaries''.}}
+\date{Version 1.6, 30 December 2026\\[1.2ex] {\normalsize Not yet peer reviewed}\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio}.}\\[1.2ex] {\normalsize Part III of the record. Part I is ``Complete EFX for Four Additive Agents and Eleven Goods\\ under Partial Restrictions on Valuations''; Part II is ``Complete Envy-Freeness up to Any Good:\\ Structural Existence, Seeded Completion, and Computational Boundaries'';\\ Part IV is ``Envy-Freeness up to Any Good\\ with Pareto Efficiency: Sharp Thresholds, Capped Demand, and Complexity'';\\ Part V is ``Envy-Freeness up to Any Good for Five\\ Pair-Demand Agents, Maximin Shares, and Complexity''.}}
 
 \begin{document}
 \lefthyphenmin=2 \righthyphenmin=3
@@ -80,7 +80,7 @@ author and do not necessarily represent the views of the IMF, its Executive Boar
 \section*{Introduction}\addcontentsline{toc}{section}{Introduction}
 Part~I of this record treats four additive agents and eleven goods under conditions on some of the valuations. Part~II collects results on existence, on the completion of partial allocations and on complexity. This third part adds fifteen chapters. They are about the edges of the notion: classes of valuations for which complete EFX allocations always exist, further requirements that can or cannot be added to EFX, and tasks that are easy or hard to compute. The three parts can be read separately. Section~\ref{sec:terms} collects the terms; they agree with Section~II.0 of Part~II.
 
-The title result is in Chapter~11. An agent has \emph{pair demand} if she values a bundle at the sum of its two best goods. Four agents with such valuations always have a complete EFX allocation, for every number of goods and all nonnegative values. The question for pair-demand agents is part of an open problem of \citet{ByrkaEtAl2025}. For five agents without further conditions it remains open; Chapter~14 gives a partial answer.
+The title result is in Chapter~11. An agent has \emph{pair demand} if she values a bundle at the sum of its two best goods. Four agents with such valuations always have a complete EFX allocation, for every number of goods and all nonnegative values. The question for pair-demand agents is part of an open problem of \citet{ByrkaEtAl2025}. The case of five agents is treated in Chapter~72 of Part~V (Theorem~V.72.1). For six or more agents without further conditions it remains open; Chapter~14 gives a partial answer.
 
 We call Sections~III.1 to~III.15 Chapters~1 to~15. A negative result in one of them concerns the stronger requirement studied there. None of them says that an EFX allocation as such does not exist.
 
@@ -1870,7 +1870,7 @@ The program \BprogOne{} in \prog{code/part3} checks the formula for $v_H^{1}$ an
 
 \section{Four agents who value their two best goods}\label{sec:ch11}
 
-An agent has a \emph{pair-demand} valuation if the value of a bundle is the sum of the two largest weights in it. We show that four agents with such valuations always have a complete EFX allocation, for any finite number of goods and any nonnegative weights. The proof improves a partial allocation as long as possible, and then makes one exchange in which at most one agent loses, and no agent loses more than half of her value. We also show that a loss of this size cannot be avoided if one starts from a given partial allocation: with up to three agents a partial EFX allocation can be completed without loss, and with four agents the best guaranteed fraction is exactly $1/2$. The case of five or more agents with unrestricted weights is open. Chapter~\hyperref[sec:ch14]{14} treats any number of agents under a restriction on the weights.
+An agent has a \emph{pair-demand} valuation if the value of a bundle is the sum of the two largest weights in it. We show that four agents with such valuations always have a complete EFX allocation, for any finite number of goods and any nonnegative weights. The proof improves a partial allocation as long as possible, and then makes one exchange in which at most one agent loses, and no agent loses more than half of her value. We also show that a loss of this size cannot be avoided if one starts from a given partial allocation: with up to three agents a partial EFX allocation can be completed without loss, and with four agents the best guaranteed fraction is exactly $1/2$. The case of five agents with unrestricted weights is treated in Chapter~72 of Part~V (Theorem~V.72.1); the case of six or more is open. Chapter~\hyperref[sec:ch14]{14} treats any number of agents under a restriction on the weights.
 
 Let $w_i(g)\ge0$ be the weight of the good $g$ for agent $i$, and let $v_i(S)$ be the sum of the two largest numbers $w_i(g)$ with $g\in S$, where missing entries count as zero. EFX means that every deletion is tested, also of a good of weight zero.
 
@@ -1893,7 +1893,7 @@ Theorem~\ref{c11:four} follows from Theorem~\ref{c11:extend}(b), applied to the 
 
 \subsection{Relation to earlier work}
 
-\citet{ByrkaEtAl2025} define additive pair-demand valuations and show that a fairness notion based on pairs of agents, the pairwise maximin share, can be satisfied exactly for them. Their Open Problem~6 asks whether complete EFX allocations exist for these valuations. This is the source of the question treated here. Theorem~\ref{c11:four} answers it for four agents, and the general question remains open. A pair-demand valuation is not additive, and it is not cancelable either: with weights $5$, $3$, $3$ and $10$ the good of weight $5$ is worth less than the two goods of weight $3$ together, and after the good of weight $10$ is added to both sides it is worth more. So results for additive or cancelable valuations do not cover this case.
+\citet{ByrkaEtAl2025} define additive pair-demand valuations and show that a fairness notion based on pairs of agents, the pairwise maximin share, can be satisfied exactly for them. Their Open Problem~6 asks whether complete EFX allocations exist for these valuations. This is the source of the question treated here. Theorem~\ref{c11:four} answers it for four agents, and Theorem~V.72.1 in Chapter~72 of Part~V for five; for six or more the question remains open. A pair-demand valuation is not additive, and it is not cancelable either: with weights $5$, $3$, $3$ and $10$ the good of weight $5$ is worth less than the two goods of weight $3$ together, and after the good of weight $10$ is added to both sides it is worth more. So results for additive or cancelable valuations do not cover this case.
 
 \subsection{Maximal states}
 
@@ -2399,7 +2399,7 @@ The program \BprogTwo{} in \prog{code/part3} checks examples of these theorems b
 
 \section{Any number of agents who value their two best goods}\label{sec:ch14}
 
-We return to pair-demand valuations: the value of a bundle is the sum of its two largest weights. For any number of agents and goods we show that a complete EFX allocation exists if all agents except at most two satisfy a condition on their weights, which we call \emph{tiered}. The other two agents may have arbitrary nonnegative weights. The proof gives a polynomial-time algorithm for rational weights. The tier condition says that every large weight is at least the sum of the two largest weights below it. It contains the case in which every agent has only two different weights, which may depend on the agent. It is a sufficient condition that the method uses. We do not know an example in which EFX fails without it. For up to four agents Theorem~\ref{c11:four} needs no condition on the weights, so the existence result of this chapter adds the case of five or more agents.
+We return to pair-demand valuations: the value of a bundle is the sum of its two largest weights. For any number of agents and goods we show that a complete EFX allocation exists if all agents except at most two satisfy a condition on their weights, which we call \emph{tiered}. The other two agents may have arbitrary nonnegative weights. The proof gives a polynomial-time algorithm for rational weights. The tier condition says that every large weight is at least the sum of the two largest weights below it. It contains the case in which every agent has only two different weights, which may depend on the agent. It is a sufficient condition that the method uses. We do not know an example in which EFX fails without it. For up to four agents Theorem~\ref{c11:four} needs no condition on the weights, and for five agents Chapter~72 of Part~V (Theorem~V.72.1) needs none, so the existence result of this chapter adds the case of six or more agents.
 
 \subsection{Statements}
 
@@ -2425,7 +2425,7 @@ The corollary concerns two weights under the \emph{pair-demand} valuation. It is
 
 \subsection{Relation to earlier work}
 
-The question comes from Open Problem~6 of \citet{ByrkaEtAl2025}, who ask for complete EFX allocations for additive pair-demand agents. Theorem~\ref{c14:pair} answers it for the class above, and the question for five or more agents with unrestricted weights remains open. They also show that EFX allocations exist for additive valuations with two values for each agent, which may depend on the agent \citep[Theorem~2]{ByrkaEtAl2025}. The tools below are standard: maximum bipartite matchings, alternating paths and serial choice.
+The question comes from Open Problem~6 of \citet{ByrkaEtAl2025}, who ask for complete EFX allocations for additive pair-demand agents. Theorem~\ref{c14:pair} answers it for the class above. The case of five agents with unrestricted weights is treated in Chapter~72 of Part~V (Theorem~V.72.1), and for six or more agents the question remains open. They also show that EFX allocations exist for additive valuations with two values for each agent, which may depend on the agent \citep[Theorem~2]{ByrkaEtAl2025}. The tools below are standard: maximum bipartite matchings, alternating paths and serial choice.
 
 \subsection{Preparations}\label{c14:prep}
 
@@ -2988,7 +2988,7 @@ Two programs in \prog{code/part3} carry out the algorithm in exact arithmetic: \
 The following questions are, to our knowledge, open.
 \begin{itemize}
 \item Do complete EFX allocations always exist for five or more agents with additive valuations and any number of goods? For four additive agents the preprint of \citet{BuEtAl2026} announces a proof. The preprint is not refereed, and this text does not verify its proof.
-\item Do they always exist for five or more pair-demand agents with unrestricted weights? This is what remains of Open Problem~6 of \citet{ByrkaEtAl2025} after Chapter~\hyperref[sec:ch11]{11}. Chapter~\hyperref[sec:ch14]{14} answers it when all but two of the agents are tiered. For five or more agents we also do not know whether some positive fraction of the values in a given partial allocation can always be kept.
+\item Do they always exist for six or more pair-demand agents with unrestricted weights? This is what remains of Open Problem~6 of \citet{ByrkaEtAl2025} after Chapter~\hyperref[sec:ch11]{11} and after Chapter~72 of Part~V, which treats five agents (Theorem~V.72.1). Chapter~\hyperref[sec:ch14]{14} answers it when all but two of the agents are tiered. For five or more agents we also do not know whether some positive fraction of the values in a given partial allocation can always be kept.
 \item Can the factor $(1+\sqrt{13})/6$ in Theorem~\ref{c09:approx} be replaced by $1$, for three additive agents and one agent with an arbitrary monotone valuation?
 \item What is the exact guarantee $\Gamma_2(n)$ of Theorem~\ref{c13:two} for $n\ge3$? It lies between $1/n$ and $1/(n-1)$.
 \end{itemize}
@@ -3013,6 +3013,8 @@ There is no formal proof verification. The author is responsible for the content
 and for any errors. The results have not yet been peer reviewed.\par}
 
 \textbf{Changes from version 1.4:} Part~IV, ``Envy-Freeness up to Any Good with Pareto Efficiency: Sharp Thresholds, Capped Demand, and Complexity'', and its supplement are added to the record, with the programs of Part~IV in the folder \prog{code/part4}. No statement or proof of Parts~I to~III has changed.
+
+\textbf{Changes from version 1.5:} Part~V, ``Envy-Freeness up to Any Good for Five Pair-Demand Agents, Maximin Shares, and Complexity'', with Chapters~51 to~72, and its supplement are new in this version. In Part~IV supporting arguments in Chapter~42 are replaced, with changes in the supplement to Part~IV; the statements of the chapter are the same. No statement or proof of Parts~I to~III has changed; the sentences of Part~III that named five pair-demand agents as an open case now point to Chapter~72 of Part~V.
 
 {\sloppy\begin{thebibliography}{99}\small
 

@@ -4,7 +4,7 @@ This folder holds the programs that belong to Part IV of the paper (`paper/efx_p
 
 The outputs and the names in the programs refer to the chapters by a letter and a number: O21 is Chapter 21, O46 is Chapter 46, and so on.
 
-| Program | Chapter | What it checks | Expected output | Rerun for this version |
+| Program | Chapter | What it checks | Expected output | Rerun for Version 1.5 |
 | --- | --- | --- | --- | --- |
 | `finite_controls.py` | 21, 22, 29, 33, 43, 44 | 21 and 22: one example with identical capped demand, where the best total value of an EFX allocation is 12 against 14 and no allocation is EFX and Pareto optimal. 29: the given partial allocation of the example and one complete EFX allocation; that the partial one cannot be completed without loss is proved in the text. 33: fifteen small instances with two types of goods, all allocations and all trades between two agents. 43: the arithmetic of the formula. 44: one instance, the truthful report and two false reports. | `finite_controls.log` | yes, identical |
 | `o46_k_demand_exact.py` | 46 | The algorithm that counts EFX allocations, on ten instances with a known count and forty random small ones with fixed seeds, compared with full enumeration. The version for few types of weights and the listing of allocations are not implemented. | `o46_k_demand_exact.log` | yes, identical |
@@ -21,4 +21,4 @@ sh verify_all.sh
 
 Each run takes less than ten seconds. The programs were run with Python 3.11 on Windows; "identical" means equal to the saved output apart from the line ends. `replicate_O47_first_surplus.py` also has the options `--alpha` and `--beta` for approximate factors; no run with them is recorded here.
 
-The JavaScript program was not run again: Node is not installed on the computer used for this version, and the program writes its result with a function `text()` of the environment in which it was run. The recorded result with the seed 0x91e10da5: all 20000 instances were treated, 73319 EFX allocations and 9402217 comparisons were tested, and every instance had an EFX and Pareto optimal allocation. This is a check of these instances only. The general statement is proved in Chapter 17.
+The JavaScript program was not run again: Node is not installed on the computer used for Version 1.5, and the program writes its result with a function `text()` of the environment in which it was run. The recorded result with the seed 0x91e10da5: all 20000 instances were treated, 73319 EFX allocations and 9402217 comparisons were tested, and every instance had an EFX and Pareto optimal allocation. This is a check of these instances only. The general statement is proved in Chapter 17.

@@ -2,6 +2,46 @@
 
 The numbers in the entry of each version are those of that version.
 
+## Version 1.6, 30 December 2026
+
+Added:
+
+- Part V, `paper/efx_part5_pair_demand_maximin_shares_complexity.pdf`, "Envy-Freeness up to Any Good for Five Pair-Demand Agents, Maximin Shares, and Complexity". Its chapters are numbered 51 to 72:
+  - Chapter 51: Unanimous fairness for groups and two divisible types. Status: proved.
+  - Chapter 52: EFX and Pareto optimality with one ordinal outlier. Status: proved.
+  - Chapter 53: Mixed goods: two agents, efficiency and supports. Status: proved.
+  - Chapter 54: Two additive types: a sharp factor and the hardness of the exact question. Status: proved.
+  - Chapter 55: One personal exception for each agent: EFX and fractional efficiency. Status: proved.
+  - Chapter 56: Three agents: EFL and Pareto optimality above feasible maximin floors. Status: proved.
+  - Chapter 57: Exact maximin shares and EFX can be incompatible. Status: proved; one example with small integers is a verified computation.
+  - Chapter 58: The complexity of combining exact maximin shares with EFX. Status: proved; the last result is conditional on Gupta and Seetharaman (arXiv:2609.15841).
+  - Chapter 59: Exact MMS can preclude any positive approximate deletion fairness. Status: conditional on Hosseini and Shah or on Farhat (arXiv:2612.21395); the second statement is proved.
+  - Chapter 60: Hereditary rank: structural and approximation frontiers. Status: proved.
+  - Chapter 61: Sharp fractional-efficiency share bounds. Status: proved.
+  - Chapter 62: Common uniform rank: EF1 and fractional efficiency; partition obstruction. Status: conditional on Cookson, Shah and Verma (arXiv:2608.06325); the failure is proved, with two instances by a verified computation.
+  - Chapter 63: Exact complexity of joint MMS and fractional efficiency. Status: proved.
+  - Chapter 64: Sharp three-agent all-but-one MMS. Status: conditional on Li, Zhang and He (arXiv:2612.32199); that 38/39 is best possible is a verified computation.
+  - Chapter 65: Logarithmically many unavoidable exact MMS failures. Status: conditional on Hosseini and Shah.
+  - Chapter 66: Sharp asymptotic all-but-one MMS for chores. Status: conditional on Hosseini and Shah.
+  - Chapter 67: Weighted dubious chores and exact copy frontier. Status: proved.
+  - Chapter 68: Sharp conditional epistemic and groupwise fairness. Status: proved; that the factor is exact for large n is conditional on Hosseini and Shah or on Farhat.
+  - Chapter 69: Strong EEFX share: sharp 10/17 and exact complexity. Status: the constant 10/17 is conditional on Qin (arXiv:2608.30267), and the binary case for three or more agents on Gruene and Wulf (arXiv:2502.05348); the rest is proved.
+  - Chapter 70: Exact residual maximin share complexity. Status: the binary case is conditional on Gruene and Wulf (arXiv:2502.05348), and an approximation result on Akrami, Ashuri and Mehlhorn (arXiv:2610.15437); the rest is proved.
+  - Chapter 71: Pareto optimality together with exact EGMMS for bivalued agents. Status: the results for three and four agents, for two ratios and for a common real ratio are conditional on Jin and Tao (arXiv:2507.18251) or on Cohen and coauthors (arXiv:2612.28336); the rest is proved.
+  - Chapter 72: Complete EFX for five additive pair-demand agents. Status: proved.
+- The supplement to Part V, `paper/supplement_part5_proof_notes.pdf`, with the proof notes of all chapters of Part V.
+- The folder `code/part5/` with the programs and saved outputs of Part V.
+
+Changed:
+
+- Part IV, Chapter 42 (five-agent structured pair demand): two supporting arguments are replaced. One concerns agents who all have the same good of largest weight, the other two groups of agents with different such goods. The earlier arguments fixed a pair with one or both of these goods for one agent and then used a completion for the four other agents that does not keep the lower bounds on their values that were needed. The new arguments are Lemmas IV.42.5 to IV.42.7 and Proposition IV.42.8 (one such good), and Lemma IV.42.9 and Proposition IV.42.10 (two such goods).
+- The earlier completion was also used at one place for groups of two, two and one. This place now rests on Lemma IV.42.11, whose proof was already in the chapter as a step of the proof of Theorem IV.42.1.
+- The supplement to Part IV: Notes 42.6 to 42.9 have the new proofs, Notes 42.3, 42.4 and 42.10 are shortened accordingly, and Note 42.11 (at most three pair-demand agents: completion of a seed without loss) is added.
+- Parts I to IV have a paragraph "Changes from version 1.5", and the first pages of Parts II to IV name the parts up to Part V. The supplements to Parts I and II have a new version line only.
+- Sentences that named five pair-demand agents without a condition as an open case now point to Chapter 72 of Part V, where this case is treated, and name six or more agents as the open case. They are in Part III (introduction, Chapters 11 and 14, open questions), in Part IV (Chapter 42, open questions), in `README.md` and in `PROOF_MAP.md`.
+
+Theorems IV.42.1 to IV.42.3 and Proposition IV.42.4 are unchanged and keep their numbers; the remark at the end of the chapter was IV.42.5 and is now IV.42.12. Chapter 42 itself does not decide whether five pair-demand agents always have a complete EFX allocation. Chapter 72 of Part V shows that they do. No statement or proof of Parts I to III and of the other chapters of Part IV changed.
+
 ## Version 1.5, 30 December 2026
 
 Added:

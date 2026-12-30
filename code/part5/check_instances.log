@@ -1,0 +1,4 @@
+57: assignments 177147 | maximin shares [153, 153, 153] | allocations with all shares 1 own values [153, 158, 153] | EFX allocations 353 | both 0 | best smallest value under EFX 152
+62, three agents: assignments 540 | EF1 178 | without a loss against the common values 4 | both 0 | EF1 and dominated 178
+62, four agents: assignments 576 | EF1 96 | without a loss 4 | both 0 | EF1 and dominated 96 | sum of the four [80, 80, 80, 80]
+64: assignments 59049 | all three at 39 before the change of the values 11 | two agents with their full share 24674 | best smallest value among these 6120 against 6279 | at least 39/40 of the share for the third 0
