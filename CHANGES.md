@@ -2,6 +2,57 @@
 
 The numbers in the entry of each version are those of that version.
 
+## Version 1.5, 30 December 2026
+
+Added:
+
+- Part IV, `paper/efx_part4_pareto_efficiency_capped_demand_complexity.pdf`, with the title of the record. Its chapters are numbered 16 to 50:
+  - Chapter 16: Fixed-type positive approximation with integral efficiency. Status: proved.
+  - Chapter 17: Sharp two-surplus EFX and Pareto efficiency. Status: proved.
+  - Chapter 18: Polynomial construction for Song's three-type theorem. Status: conditional: existence and fairness are the theorem of Song (arXiv:2612.43424), an unrefereed preprint.
+  - Chapter 19: Ordinal types in pair-demand and seeded charity. Status: proved.
+  - Chapter 20: Responsive two-tier pair-max valuations. Status: proved.
+  - Chapter 21: Sharp welfare frontiers under identical capped demand. Status: proved.
+  - Chapter 22: Complexity of fair and efficient capped-demand allocations. Status: proved.
+  - Chapter 23: Two physical types and the golden-ratio fPO bound. Status: proved.
+  - Chapter 24: Common maximum goods with arbitrary low stock. Status: proved.
+  - Chapter 25: Total-search hardness with two additive agents. Status: proved.
+  - Chapter 26: Two weighted rays and fractional efficiency. Status: proved.
+  - Chapter 27: Weighted small ray and unit high type. Status: proved.
+  - Chapter 28: Exact finite-quota EF1 and Pareto efficiency. Status: proved.
+  - Chapter 29: Sharp seeded utility retention for pair demand. Status: proved.
+  - Chapter 30: Common primary order and arbitrary secondary refinements. Status: proved.
+  - Chapter 31: Four additive agents, seven goods and global efficiency. Status: proved.
+  - Chapter 32: Monotone two-level compound valuations. Status: proved.
+  - Chapter 33: Bilateral Pareto characterization and complexity. Status: proved.
+  - Chapter 34: One pair-dominant host with arbitrary companions. Status: proved.
+  - Chapter 35: Population-dependent efficiency approximation. Status: proved.
+  - Chapter 36: Giant-rich random markets. Status: proved.
+  - Chapter 37: Sharp weighted-welfare-optimal fairness. Status: proved.
+  - Chapter 38: Three surplus goods and favorite-matching deficiency. Status: proved.
+  - Chapter 39: Fixed exceptional goods and diffuse regular stock. Status: proved.
+  - Chapter 40: Near-common regular values with personal exceptions. Status: proved.
+  - Chapter 41: Disjoint-level separation and pairwise disagreement. Status: proved.
+  - Chapter 42: Five-agent structured pair demand. Status: proved.
+  - Chapter 43: Sharp atom-size fractional-efficiency frontier. Status: proved.
+  - Chapter 44: Sharp incentive frontier under EFX and Pareto efficiency. Status: proved.
+  - Chapter 45: Market versus subjective fairness and efficiency. Status: proved.
+  - Chapter 46: Exact capped-demand decision and counting. Status: proved.
+  - Chapter 47: Sharp simultaneous EF1 stock frontier. Status: proved.
+  - Chapter 48: Strong simultaneous proportionality with efficiency. Status: proved.
+  - Chapter 49: One arbitrary monotone outlier and cutoff recognition. Status: proved.
+  - Chapter 50: Uniform capped demand with personalized bivalued weights. Status: proved.
+- The supplement to Part IV, `paper/supplement_part4_proof_notes.pdf`, with the longer proof notes of Chapters 17, 19, 29, 30, 31, 38, 42 and 49.
+- The folder `code/part4/` with the programs and saved outputs of Part IV.
+
+Changed:
+
+- The title of the record is now that of Part IV. Parts I to III keep their titles, and the repository keeps its name.
+- Parts I to III have a paragraph "Changes from version 1.4". The supplements to Parts I and II have a new version line only.
+- In `code/part2/README.md` and `code/part3/README.md`, "this version" is replaced by "Version 1.3" and "Version 1.4", the versions for which those programs were run.
+
+No statement, proof or number of Parts I to III changed.
+
 ## Version 1.4, 29 December 2026
 
 Added:

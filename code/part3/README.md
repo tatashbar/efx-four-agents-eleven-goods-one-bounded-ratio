@@ -6,12 +6,12 @@ Theorems of Chapter 7 on four or more agents and on two protected agents rest on
 
 Some outputs name the chapters by letters: A to O are Chapters 1 to 15.
 
-| Program | Chapter | What it checks | Expected output | Rerun for this version |
+| Program | Chapter | What it checks | Expected output | Rerun for Version 1.4 |
 | --- | --- | --- | --- | --- |
 | `remaining_A_B_D_H_I_J_L_controls.py` | 1, 2, 4, 8, 9, 10, 12 | A: none of the 729 divisions of the six-good example is robust. B: for five goods, the correspondence between fair allocations and local maxima, and submodularity. D: examples without an EFX and fractionally Pareto optimal allocation. H: 4096 profiles of true values, false reports and values of the other agent, all values 1 or 2, four goods: no gain above 4/3. I: an order on the 32 subsets of five goods that is cancelable and not given by an additive valuation. J: the coverage valuations with one hidden set, six goods. L: the least number of copies in the example with two agents and two types. | `remaining_A_B_D_H_I_J_L_controls.log` | yes, identical |
 | `efx_RETAINED_C_F_G_K_M_O_REPLICATION.py` | 3, 6, 7, 11, 13, 15 | C: small yes and no cases of the reductions. F: all 81 allocations for three members of the family; exactly four are EFX, and the certificate against a lottery holds. G: the seven-good instance for the lower bound; the enumeration of the nine-good instance; the four-agent instance for the constant 100. K: the instances for the factor 1/2 at three values. M: the examples for the factors 1/2, 0 and k/(2k-1), and one with zero values. O: three instances with two values for each agent, by enumeration of all states. | `efx_RETAINED_C_F_G_K_M_O_REPLICATION.log` | yes, identical |
 | `efx_ordinal_exact_prefix_factor_checker.py` | 5 | Computes the EFX factor that a given allocation has for every valuation with given rankings, in two ways, and compares them on small cases. It does not decide whether an allocation exists. | `efx_ordinal_exact_prefix_factor_checker.log` | yes, identical |
-| `pair_demand_nine_goods.py` | 11 | The example with four pair-demand agents and nine goods: enumerates all 262144 complete allocations. 76 are EFX, and none of them keeps the four values of the given partial allocation. | `pair_demand_nine_goods.log` | written for this version, run twice, identical |
+| `pair_demand_nine_goods.py` | 11 | The example with four pair-demand agents and nine goods: enumerates all 262144 complete allocations. 76 are EFX, and none of them keeps the four values of the given partial allocation. | `pair_demand_nine_goods.log` | written for Version 1.4, run twice, identical |
 | `efx_ordinal_N_two_arbitrary_tier_exact_fixture_checker.py` | 14 | Five instances with a given allocation each: the condition on the weights and EFX. It does not run the construction of the proof. | `efx_ordinal_N_two_arbitrary_tier_exact_fixture_checker.log` | yes, identical |
 | `O_unrestricted_same_interval_controls.py` | 15, existence | Five instances: enumerates all allocations and markings, takes a maximal state of the proof and checks that it is EFX and Pareto optimal. It imports `efx_RETAINED_C_F_G_K_M_O_REPLICATION.py`. | `O_unrestricted_same_interval_controls.log` | yes, identical |
 | `efx_O_UNRESTRICTED_EXACT_FINITE_CHECKER.py` | 15, existence | Five further instances, with every maximal state checked. | `efx_O_UNRESTRICTED_EXACT_FINITE_CHECKER.log` | yes, identical |
@@ -47,4 +47,4 @@ g++ -O3 -march=native -o stress stress.cpp
 ./stress 200000 4 9 1
 ```
 
-Rerun for this version: all lines of `grid.log` except n = 4 with m = 5 and m = 6, and the first two lines of `stress.log`; identical. The remaining lines are recorded from the original run.
+Rerun for Version 1.4: all lines of `grid.log` except n = 4 with m = 5 and m = 6, and the first two lines of `stress.log`; identical. The remaining lines are recorded from the original run.

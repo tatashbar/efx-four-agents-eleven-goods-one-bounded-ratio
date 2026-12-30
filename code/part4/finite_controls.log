@@ -1,0 +1,5 @@
+O21/O22: identical capped high/low fixture, EFX welfare=12 vs optimum=14; no EFX+PO PASS
+O29: all-H partial seed and explicit ordinary complete witness PASS (nonexistence proof analytic)
+O33: 15 two-type integer profiles, all assignments and bilateral reallocations PASS
+O43: finite-n algebra controls PASS (not a construction proof)
+O44: truth and two deviations, all eight allocations/profile; exact fixture PASS

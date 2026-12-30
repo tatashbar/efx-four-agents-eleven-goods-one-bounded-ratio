@@ -1,0 +1,2 @@
+10 analytic expected-count fixtures: PASS (XP and exhaustive oracle)
+40 deterministic random tiny exact cross-checks: PASS

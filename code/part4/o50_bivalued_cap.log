@@ -1,0 +1,3 @@
+360 deterministic exact-rational O50 instances: PASS; EFX and one-bulky property checked.
+100 deterministic exact-rational unrestricted-ratio ample-stock O50 instances: PASS.
+180 deterministic exact-rational arbitrary-stock, arbitrary nonnegative bivalued O50 instances: PASS.

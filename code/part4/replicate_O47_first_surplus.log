@@ -1,0 +1,7 @@
+alpha=1, beta=1, H=None
+n=4 m=5: checked=240, A_ok=64, B_ok=68, simultaneous=0
+  pair types checked=10, pair types with simultaneous witness=0
+n=5 m=6: checked=1800, A_ok=368, B_ok=376, simultaneous=0
+  pair types checked=15, pair types with simultaneous witness=0
+n=6 m=7: checked=15120, A_ok=1448, B_ok=1448, simultaneous=0
+  pair types checked=21, pair types with simultaneous witness=0

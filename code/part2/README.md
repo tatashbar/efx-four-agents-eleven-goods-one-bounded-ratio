@@ -6,8 +6,8 @@ Every program computes and writes files or prints; none uses the network. All ar
 
 Two kinds of files must be kept apart.
 
-- **Run here.** The programs marked so in the tables below were run once more for this version with Python 3 on Windows. The saved output is the output of that run. Each run gave the output that had been recorded before.
-- **Recorded solver answers.** The files `*_NATIVE_RESULT.json`, the file `*_RESULT.json` and the four files `r17/receipt_*.json` record answers of the solver Z3 (version 4.13.3.0). The solver was not run again for this version. The value `-1` or `unsat` means that the system has no solution. No proof object is supplied for these answers.
+- **Run here.** The programs marked so in the tables below were run once more for Version 1.3 with Python 3 on Windows. The saved output is the output of that run. Each run gave the output that had been recorded before.
+- **Recorded solver answers.** The files `*_NATIVE_RESULT.json`, the file `*_RESULT.json` and the four files `r17/receipt_*.json` record answers of the solver Z3 (version 4.13.3.0). The solver was not run again for Version 1.3. The value `-1` or `unsat` means that the system has no solution. No proof object is supplied for these answers.
 
 The computer-assisted statements of Chapters 2 and 17 rest on recorded answers of one solver, Z3 4.13.3.0. For the fifteen systems of Theorem II.2.12 no proof object and no answer of a second solver exists. For the two systems of Chapter 17 there is no second solver either: a second program wrote the same system and the same solver was run again with proofs enabled. For the larger system (`case_remaining_t2.py`) that run printed its answer, no solution, and then reached the time limit while it was writing the proof, so no proof object exists; for the smaller one a proof was written but neither kept nor verified.
 
@@ -68,7 +68,7 @@ The configuration "favorite offer of three goods, envied bundle of two goods" is
 
 ### The folder `r02/provenance/`
 
-This folder holds six programs as source only. They were not run for this version, and no run of them is recorded in this folder.
+This folder holds six programs as source only. They were not run for Version 1.3, and no run of them is recorded in this folder.
 
 Three of them write systems for offers of four goods and can give them to the solver. No theorem needs them, because Note N18 and Notes N13 to N17 of the supplement to Part II, with the first system of the table above, cover their cases.
 
@@ -84,7 +84,7 @@ The other three belong to the condition "largest value at most the smallest plus
 
 The finite certificate for three known zero-one rows and one unknown row. `generator.js` made it, the 35 files `STAR_chunk*.txt` and `PATH_chunk*.txt` with the index `certificate_index.json` contain it, and `verify.js` with `independent_verify_core.js` checks it with a second program. `replay_result.json` is the recorded result of that check: 2097152 classes, all covered, 255790 cases checked by removing every good in turn.
 
-These two programs need Node, which is not installed on the computer used for this version, so they were not run here. To check the certificate:
+These two programs need Node, which is not installed on the computer used for Version 1.3, so they were not run here. To check the certificate:
 
 ```
 cd r09
