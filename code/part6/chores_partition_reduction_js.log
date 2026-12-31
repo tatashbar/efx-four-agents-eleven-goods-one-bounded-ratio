@@ -1,0 +1,4 @@
+{
+  yes: { visits: 3185000, accepted: 6, weighted: '199584' },
+  no: { visits: 5096000, accepted: 0, weighted: '0' }
+}

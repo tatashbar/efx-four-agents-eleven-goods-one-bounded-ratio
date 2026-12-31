@@ -2,6 +2,22 @@
 
 The numbers in the entry of each version are those of that version.
 
+## Version 1.7, 31 December 2026
+
+Added:
+
+- Part VI, `paper/efx_part6_pair_demand_threshold_three_valued_goods_chores.pdf`, "Envy-Freeness up to Any Good: A Sharp Six-Agent Threshold for Pair Demand, Three-Valued Goods, and Chores". Its chapters are numbered 73 to 78:
+  - Chapter 73: Complexity of EFX for additive chores. Status: proved.
+  - Chapter 74: EFX with Pareto optimality for two personal values: a second proof by prices. Status: proved; the theorem is known (Davidiuk and Ignatiev 2026).
+  - Chapter 75: Hidden choices among piles of chores: the exact threshold. Status: proved.
+  - Chapter 76: Three-valued goods for any number of agents. Status: proved.
+  - Chapter 77: EFX for chores with a low cost and a high band. Status: proved.
+  - Chapter 78: A six-agent threshold for keeping utility lower bounds under pair demand. Status: proved.
+- The supplement to Part VI, `paper/supplement_part6_proof_notes.pdf`, with the proof notes of all chapters of Part VI.
+- The folder `code/part6/` with the programs and saved outputs of Part VI.
+
+No statement or proof of Parts I to V changed.
+
 ## Version 1.6, 30 December 2026
 
 Added:
