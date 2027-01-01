@@ -1,0 +1,6 @@
+cyclic 4 {'status': 'EFX', 'allocation': [[2, 5], [0, 4], [1, 7], [3, 6]], 'swaps': 0}
+cyclic 5 {'status': 'EFX', 'allocation': [[2, 6], [0, 5], [1, 8], [4, 9], [3, 7]], 'swaps': 0}
+cyclic 6 {'status': 'EFX', 'allocation': [[2, 7], [0, 6], [1, 9], [5, 8], [3, 11], [4, 10]], 'swaps': 0}
+cyclic 7 {'status': 'EFX', 'allocation': [[2, 8], [0, 7], [1, 10], [5, 9], [3, 12], [6, 13], [4, 11]], 'swaps': 0}
+cyclic 8 {'status': 'EFX', 'allocation': [[2, 9], [0, 8], [1, 11], [5, 10], [3, 13], [4, 12], [6, 15], [7, 14]], 'swaps': 0}
+two-special premise witness {'status': 'universal_premise_fails', 'rows': [1, 0], 'transversal': [1, 5, 9]}

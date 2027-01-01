@@ -2,7 +2,7 @@
 
 This folder holds the programs that belong to Part VI of the paper (`paper/efx_part6_pair_demand_threshold_three_valued_goods_chores.tex`) and their saved outputs. They check examples and small cases with exact integers or fractions. They are not proofs, and no theorem of Part VI rests on them. The programs use no network and no solver, and none writes a file. The Python programs need only the standard library of Python 3.
 
-| Program | Chapter | What it checks | Saved output | Run for this version |
+| Program | Chapter | What it checks | Saved output | Run for Version 1.7 |
 | --- | --- | --- | --- | --- |
 | `chores_partition_reduction.py` | 73 | Two examples of the construction with four agents, for the data 2,2 and 2,4 of the partition problem. The allocations are listed by the numbers of chores of each type: 3185000 and 5096000 cases. In the first example 6 cases are EFX, which stand for 199584 allocations of labeled chores; in the second example, which cannot be halved, none is. | `chores_partition_reduction.log` | no, it is slow |
 | `chores_partition_reduction.js` | 73 | The same two examples, written in JavaScript for Node. | `chores_partition_reduction_js.log` | no |
@@ -31,6 +31,6 @@ echo '{"M":"5/2","H":"3","values":[["1","5/2","3"],["3","1","5/2"]]}' | python3 
 
 It prints `{"bundles": [[2, 1], [0]], "efx": true}`; the goods are numbered from 0.
 
-The programs marked "yes" were run for this version with Python 3.11, and every check passed with the same numbers as before. The outputs of the two programs for Chapter 73 are those of an earlier run.
+The programs marked "yes" were run for Version 1.7 with Python 3.11, and every check passed with the same numbers as before. The outputs of the two programs for Chapter 73 are those of an earlier run.
 
 An enumeration of one example says nothing about other examples. The proofs are in Part VI and in its supplement.

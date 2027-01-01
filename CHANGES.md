@@ -2,6 +2,53 @@
 
 The numbers in the entry of each version are those of that version.
 
+## Version 1.8, 31 December 2026
+
+Added:
+
+- Part VII, `paper/efx_part7_chore_hardness_truthful_mechanisms_secretive_agents.pdf`, "Envy-Freeness up to Any Item: Hardness for Chores, Truthful Mechanisms, Secretive Agents, and Seeded Completion". Its chapters are numbered 79 to 99:
+  - Chapter 79: Strong hardness of EFX for additive chores. Status: proved.
+  - Chapter 80: Additions to Chapters 75 to 78. Status: proved.
+  - Chapter 81: A common strict ranking of bundles: completing a partial allocation without loss. Status: proved.
+  - Chapter 82: Strict rankings of menus: how many states a representation needs. Status: proved.
+  - Chapter 83: Truthful mechanisms with EFX for two values with a common public ratio. Status: proved; one theorem on three agents conditional on two lemmas that are not in the record.
+  - Chapter 84: Unequal public ratios: truthfulness, fairness and Pareto optimality exclude each other. Status: proved.
+  - Chapter 85: Completing a partial EFX allocation without loss. Status: proved; the positive case of a common favorite good for three agents is conditional on two statements of a preprint (arXiv:2612.45371).
+  - Chapter 86: Keeping the best value of one designated agent. Status: proved; two theorems conditional, one on a preprint (arXiv:2612.45371), one on a statement whose proof is not in the record.
+  - Chapter 87: Chores with private groups of cheap chores. Status: proved.
+  - Chapter 88: Agents who count their k best goods, and lower bounds that almost every selection meets. Status: proved.
+  - Chapter 89: One hidden choice among piles of chores: a common order of the chores. Status: proved; the lower bound is conditional on a lemma of a preprint that uses a count by computer.
+  - Chapter 90: Several hidden choices among bundles of goods: no approximation factor. Status: proved.
+  - Chapter 91: Chores with prescribed bundle sizes: EFX and Pareto optimality. Status: proved.
+  - Chapter 92: Hidden choices among piles of chores: a factor for any number of chores. Status: proved.
+  - Chapter 93: Hidden choices among piles of chores: deciding, counting and approximating. Status: proved.
+  - Chapter 94: Adding small chores to an EFX allocation, and layers of chores. Status: proved; one remark on layers of eight chores uses a preprint with a calculation by computer (arXiv:2609.10585).
+  - Chapter 95: Prescribed bundle sizes and two values: fairness, fractional efficiency and truthful rules. Status: proved.
+  - Chapter 96: Truthfulness and fractional efficiency with prescribed sizes: a condition on ratios of values. Status: proved.
+  - Chapter 97: How many small equal chores restore EFX and fractional efficiency. Status: proved.
+  - Chapter 98: Two agents with private preferences among any number: truthful, fair and efficient lotteries. Status: proved.
+  - Chapter 99: Chores in bundles of equal size: hardness begins at cost ratio two. Status: proved.
+- The supplement to Part VII, `paper/supplement_part7_proof_notes.pdf`, with the proof notes of Part VII.
+- The folder `code/part7/` with the programs and saved outputs of Part VII.
+
+A separate text, "The Computational Limits of EFX for Goods and Chores: No FPTAS Unless P = NP" (https://github.com/tatashbar/computational-limits-of-efx-goods-and-chores), gives the theorem of Chapter 79 with its corollary, and further complexity results for goods and for identical valuations.
+
+Corrected:
+
+- Part VI, Chapter 73: the theorem on counting uses that counting the solutions of SUBSET SUM is #P-complete. The chapter now gives the short proof, by a one-to-one reduction from #3SAT, and its source; before, this was used without either. Two references are added. The theorem and its reduction are the same.
+- Supplements to Parts II, V and VI: misprints in formulas, which arose when the notes were converted to LaTeX. The notes themselves had the right formulas.
+  - Supplement to Part VI, 31 places: in 24 places a value plus one was printed as an index, for example "K_{i+1}" in place of "K_i + 1"; in 3 places a range was printed with one point, for example "2.n-2" in place of "2..n-2"; in 4 places points or a comma were missing in a list or a chain.
+  - Supplement to Part V, 67 places: 5 with an index in place of a value plus one, 8 ranges with one point, and 54 lists or chains in which a point or a comma was missing.
+  - Supplement to Part II, 2 places with an index in place of a value plus one.
+  - In the supplements to Part I and Part IV no such place was found.
+
+Pointers to Part VII:
+
+- Part VI: the sentences that left strong NP-hardness open for a variable number of agents (introduction, Chapter 73, open questions, limits) now name Theorem VII.79.1; for a fixed number of agents nothing changes. Chapters 75 to 78 name the additions of Chapter 80, among them Theorem VII.80.5, which covers the personal values that Chapter 76 left open. Chapter 75 also names Chapters 89, 92 and 93.
+- Part III, Chapter 1 names Chapters 89, 90, 92 and 93.
+
+No statement or proof of Parts I to VI changed otherwise.
+
 ## Version 1.7, 31 December 2026
 
 Added:
