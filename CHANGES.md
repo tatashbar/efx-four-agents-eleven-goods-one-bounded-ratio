@@ -2,6 +2,10 @@
 
 The numbers in the entry of each version are those of that version.
 
+## Title of the record, 2 January 2027
+
+After the release of Version 1.9 the title of the record was changed from "Envy-Freeness up to Any Good with Pareto Efficiency: Sharp Thresholds, Capped Demand, and Complexity", which is the title of Part IV, to "Envy-Freeness up to Any Good (EFX) for Indivisible Goods and Chores: Existence, Maximin Shares, Pareto Efficiency, and Complexity". The new title names what the nine parts treat. No PDF and no program changed. The files of the release v1.9 carry the earlier title in `README.md`, `CITATION.cff` and `.zenodo.json`. The parts keep their titles, and the repository keeps its name.
+
 ## Version 1.9, 2 January 2027
 
 Added:
