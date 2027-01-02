@@ -1,0 +1,6 @@
+{"kind":"additive","n":3,"m":5,"alpha":"7/10","allocations":243,"allH":1,"allHEFX":1,"efx":9,"joint":5,"alphaCountJoint":[0,1,4,0]}
+{"kind":"additive","n":4,"m":7,"alpha":"7/10","allocations":16384,"allH":1,"allHEFX":1,"efx":96,"joint":20,"alphaCountJoint":[0,2,18,0,0]}
+{"kind":"additive","n":5,"m":9,"alpha":"7/10","allocations":1953125,"allH":1,"allHEFX":1,"efx":1630,"joint":99,"alphaCountJoint":[0,6,93,0,0,0]}
+{"kind":"nonlinear","n":3,"m":5,"alpha":"1/100","allocations":243,"allH":1,"allHEFX":1,"efx":13,"joint":5,"alphaCountJoint":[0,1,4,0]}
+{"kind":"nonlinear","n":4,"m":7,"alpha":"1/100","allocations":16384,"allH":2,"allHEFX":2,"efx":198,"joint":20,"alphaCountJoint":[0,2,18,0,0]}
+{"kind":"nonlinear","n":5,"m":9,"alpha":"1/100","allocations":1953125,"allH":6,"allHEFX":6,"efx":5472,"joint":102,"alphaCountJoint":[0,6,96,0,0,0]}

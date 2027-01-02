@@ -1,0 +1,41 @@
+Python 3.11.0 ; exact fractions; no external dependencies.
+Chapter 148, all 16 complete labelled assignments: A;B; utilities; EFX; globally PO; seed-floor feasible
+{} {p,a,b,c} 0,6 False True False
+{p} {a,b,c} 3/5,7/2 False False False
+{a} {p,b,c} 1/2,9/2 False False False
+{p,a} {b,c} 2,3 True False True
+{b} {p,a,c} 2,4 False True True
+{p,b} {a,c} 5,3/2 False False False
+{a,b} {p,c} 5/2,3/2 False False False
+{p,a,b} {c} 6,1 False False False
+{c} {p,a,b} 1,9/2 False True False
+{p,c} {a,b} 5,5/2 True True False
+{a,c} {p,b} 3/2,3 False False False
+{p,a,c} {b} 6,2 True True False
+{b,c} {p,a} 3,1 False False False
+{p,b,c} {a} 6,1/2 False False False
+{a,b,c} {p} 7/2,2/5 False False False
+{p,a,b,c} {} 7,0 False True False
+Chapter 148 passed: exactly X and Y meet floors; only X EFX; Y dominates X; W EFX and globally PO.
+Chapter 149, goods 5 MMS {'L': '16', 'H': '17', 'D': '17'}
+LL fair assignments 2 head outcomes [((0, 3), (1, 2)), ((1, 2), (0, 3))]
+LH fair assignments 2 head outcomes [((1, 2), (0, 3))]
+LD fair assignments 4 head outcomes [((1, 2), (0,)), ((1, 2), (0, 3)), ((1, 2), (0, 4))]
+HL fair assignments 2 head outcomes [((0, 3), (1, 2))]
+HH fair assignments 2 head outcomes [((0, 3), (1, 2)), ((1, 2), (0, 3))]
+HD fair assignments 3 head outcomes [((1, 2), (0,)), ((1, 2), (0, 3)), ((1, 2), (0, 4))]
+DL fair assignments 4 head outcomes [((0,), (1, 2)), ((0, 3), (1, 2)), ((0, 4), (1, 2))]
+DH fair assignments 3 head outcomes [((0,), (1, 2)), ((0, 3), (1, 2)), ((0, 4), (1, 2))]
+DD fair assignments 2 head outcomes [((0,), (1, 2)), ((1, 2), (0,))]
+Chapter 149 passed: forced mixed orientations and strict weak-coalition benefit for every DD fair outcome.
+Chapter 149, goods 6 MMS {'L': '16', 'H': '17', 'D': '17'}
+LL fair assignments 2 head outcomes [((0, 3), (1, 2)), ((1, 2), (0, 3))]
+LH fair assignments 4 head outcomes [((1, 2), (0, 3))]
+LD fair assignments 8 head outcomes [((1, 2), (0,)), ((1, 2), (0, 3)), ((1, 2), (0, 4)), ((1, 2), (0, 5))]
+HL fair assignments 4 head outcomes [((0, 3), (1, 2))]
+HH fair assignments 2 head outcomes [((0, 3), (1, 2)), ((1, 2), (0, 3))]
+HD fair assignments 5 head outcomes [((1, 2), (0,)), ((1, 2), (0, 3)), ((1, 2), (0, 4)), ((1, 2), (0, 5))]
+DL fair assignments 8 head outcomes [((0,), (1, 2)), ((0, 3), (1, 2)), ((0, 4), (1, 2)), ((0, 5), (1, 2))]
+DH fair assignments 5 head outcomes [((0,), (1, 2)), ((0, 3), (1, 2)), ((0, 4), (1, 2)), ((0, 5), (1, 2))]
+DD fair assignments 2 head outcomes [((0,), (1, 2)), ((1, 2), (0,))]
+Chapter 149 passed: forced mixed orientations and strict weak-coalition benefit for every DD fair outcome.

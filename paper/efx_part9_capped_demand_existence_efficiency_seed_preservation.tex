@@ -1,0 +1,1204 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{array}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks,hypertexnames=false,hyperfootnotes=false,pdftitle={Fair Division with Capped Demand: Existence, Efficiency, and Sharp Seed-Preservation Frontiers (Part IX)},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+% The AI systems named in the section "How this work was carried out": change them only here (and in Parts I to VIII, README.md and .zenodo.json).
+\newcommand{\AIsystems}{three AI systems, \mbox{Astra~6.3} (OpenAI), and \mbox{Claude Fable~5.2} and \mbox{Claude Opus~5.6} (Anthropic)}
+% Sections IX.0 (terms), IX.150 to IX.157 (the chapters); statements IX.<section>.<n>, one counter in each section.
+\renewcommand{\thesection}{IX.\arabic{section}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{construction}[theorem]{Construction}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}  % program paths
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}  % headings inside a proof
+\newcommand{\efx}{\mathrm{EFX}_0}
+\renewcommand{\labelitemi}{$\bullet$}
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+% wider number boxes in the contents list, for numbers such as IX.150.3
+\renewcommand*\l@section[2]{\ifnum\c@tocdepth>\z@\addpenalty\@secpenalty\addvspace{0.35em}\setlength\@tempdima{4.4em}%
+  \begingroup\parindent\z@\rightskip\@pnumwidth\parfillskip-\@pnumwidth\leavevmode\advance\leftskip\@tempdima\hskip-\leftskip #1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss #2}\par\endgroup\fi}
+\makeatother
+\setcounter{tocdepth}{1}
+
+% macros of front matter and Chapters 150 to 153 (names prefixed \K)
+\newcommand{\Kn}[1]{Note~#1 of the supplement to Part~IX}
+\DeclareTextCommand{\k}{OT1}[1]{{\fontencoding{T1}\fontfamily{lmr}\selectfont\k{#1}}}  % ogonek in a name of the references
+
+% macros of Chapters 154 to 157 and of the back matter (names prefixed \L)
+\newcommand{\Lsupp}[1]{Note~#1 of the supplement to Part~IX}
+
+\title{\vspace{-3em}Fair Division with Capped Demand:\\ Existence, Efficiency,\\ and Sharp Seed-Preservation Frontiers}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
+author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.9, 2 January 2027\\[1.2ex] {\normalsize Not yet peer reviewed}\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check}\\ {\normalsize\url{https://github.com/tatashbar/efx-four-agents-eleven-goods-one-bounded-ratio}.}\\[1.2ex] {\small Part IX of the record. Part I is ``Complete EFX for Four Additive Agents and Eleven Goods under\\ Partial Restrictions on Valuations''; Part II is ``Complete Envy-Freeness up to Any Good:\\ Structural Existence, Seeded Completion, and Computational Boundaries''; Part III is\\ ``Envy-Freeness up to Any Good: Existence for Four Pair-Demand Agents, Sharp Fairness\\ and Incentive Frontiers, and Complexity''; Part IV is ``Envy-Freeness up to Any Good\\ with Pareto Efficiency: Sharp Thresholds, Capped Demand, and Complexity''; Part V is\\ ``Envy-Freeness up to Any Good for Five Pair-Demand Agents, Maximin Shares, and Complexity'';\\ Part VI is ``Envy-Freeness up to Any Good: A Sharp Six-Agent Threshold for Pair Demand,\\ Three-Valued Goods, and Chores''; Part VII is ``Envy-Freeness up to Any Item: Hardness for Chores,\\ Truthful Mechanisms, Secretive Agents, and Seeded Completion''; Part VIII is ``Fair Division\\ with Indivisible Goods and Chores: Existence, Sharp Frontiers, and Strategic\\ and Computational Limits''.}}
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent Agents divide indivisible goods, and each values a bundle by its best good or pair. We study envy-freeness up to any item (EFX) with groupwise maximin shares, which compare an agent with what she could secure in every group. Suppose that all agents have the same favorite good and each sorts the other goods into two classes of her own. Then a complete allocation satisfies both conditions exactly, for every number of agents and goods, even if pair values are not additive. For additive pair values, every Pareto optimal allocation that is fair for pairs of agents is fair for all groups, and we give the exact factor if the pairwise condition holds approximately. Making a fair allocation efficient without loss to anyone can destroy the groupwise guarantee: one half survives for three agents, nothing for more. If all agents share a strict ranking, groupwise maximin shares and Pareto optimality are always compatible, and a matching test decides whether EFX can be added. For preferences by blocks of goods we find the largest blocks for which every partial EFX allocation can be completed without loss. EFX for five additive agents, and EFX with efficiency for unrestricted pair values, remain open.
+\end{abstract}
+
+\noindent\textbf{JEL:} C62, C63, D61, D63. \quad \textbf{Keywords:} fair division, indivisible goods, envy-freeness up to any item, EFX, groupwise maximin shares, pairwise maximin shares, pair demand, Pareto optimality, partial allocations, lexicographic preferences.
+
+\clearpage
+{\small\tableofcontents}
+
+\section*{Introduction}\addcontentsline{toc}{section}{Introduction}
+Most chapters of this part are about agents with \emph{capped demand}: an agent values a bundle by its best good or its best pair. Additional goods do no harm, but they do not help her either. The parts before this one show that complete EFX allocations exist for up to five such agents with additive pair values (Part~III, Chapter~11; Part~V, Chapter~72) and, under further conditions, for more. Here we ask for more than EFX: groupwise maximin shares, Pareto optimality, or the preservation of values that the agents already have. Groupwise maximin fairness was introduced by \citet{BarmanEtAlGMMS2018}. The last two chapters leave capped demand. They treat preferences for which one comparison or one block of goods decides, and five agents with additive values.
+
+\subsection*{The main result}
+\textbf{Chapter~\hyperref[sec:ch150]{150}: a common favorite and two personal classes.} All agents have the same favorite good, and each agent sorts the other goods into a better and a worse class of her own. The values of pairs depend on the classes only and need not be additive. We prove that a complete allocation exists that is EFX and satisfies groupwise maximin shares, for every number of agents and goods. The chapter extends this to certain hierarchies with more classes. Earlier parts have EFX alone under related assumptions, or both properties under a common ranking, for two personal classes without a common favorite, or for three agents.
+
+\subsection*{Fairness, groups and efficiency}
+\textbf{Chapter~\hyperref[sec:ch151]{151}: marker goods.} If all agents agree which $n-1$ goods are the best ones, a bound on the pairs of the other goods for all agents except one suffices for EFX with groupwise maximin shares. Four agents with the same two best goods are covered if one of them values the best good at least as much as every pair without these two. If additive pair-demand agents have different favorites, Pareto optimality can be added.
+
+\textbf{Chapter~\hyperref[sec:ch152]{152}: from pairs to groups.} For additive pair demand a Pareto optimal allocation that satisfies pairwise maximin shares also satisfies groupwise ones. With the factor $\alpha$ for pairs the exact factor for groups is $\alpha/(2-\alpha)$, and the chapter gives the exact factor if the allocation is also EFX up to a factor. For additive values the same expressions are known from \citet{AmanatidisEtAl2018} for other pairs of conditions. The implication fails for agents who count three or more goods.
+
+\textbf{Chapter~\hyperref[sec:ch153]{153}: efficient improvements.} A fair allocation that is not efficient can be replaced by a Pareto optimal one in which nobody has less. For two agents this keeps groupwise maximin shares. For three agents one half of them can be kept in general, and for four or more agents no positive factor.
+
+\textbf{Chapter~\hyperref[sec:ch154]{154}: a common strict ranking.} If all agents rank the goods in the same strict order and have positive additive pair demand, pairwise and groupwise maximin shares are compatible with Pareto optimality for every number of agents and goods. A matching between the agents and $n$ fixed bundles decides in polynomial time whether EFX can be added.
+
+\textbf{Chapter~\hyperref[sec:ch155]{155}: two classes and efficiency.} For agents with two personal values, and for agents with a common favorite and two personal classes, maximin shares for pairs and groups are combined with Pareto optimality. The cases differ in the number of goods, and EFX is claimed only where it is stated.
+
+\subsection*{Completing partial allocations}
+\textbf{Chapter~\hyperref[sec:ch156]{156}: disagreement and blocks.} Part~IV, Chapter~41, has a condition on the differences between the agents, disjoint-level separation (Definition~IV.41.1), and shows that it gives EFX with Pareto optimality for strictly monotone valuations when one starts from nothing (Theorem~IV.41.2; Corollary~IV.41.3 is the case of intersecting disagreements). Here we show that it also allows every partial EFX allocation to be completed without loss. For agents who compare bundles block by block, the chapter determines the largest block size for which completion without loss is always possible, for monotone and for additive values within blocks, with and without Pareto optimality. For strict lexicographic preferences the completion is found in polynomial time, and a single tie can prevent it.
+
+\subsection*{Five additive agents}
+\textbf{Chapter~\hyperref[sec:ch157]{157}: partial results.} The chapter collects statements on five agents with additive values that hold under additional assumptions; Theorem~\ref{c157:twinthm}, on five agents of whom two are identical, is conditional on a reduction by other authors that is not refereed. They do not decide whether five additive agents always have a complete EFX allocation.
+
+\subsection*{How the part is organized}
+The chapters can be read separately, and so can the parts. Section~\ref{sec:terms} collects the terms and two short lemmas on groups that several chapters use. The numbering of the chapters continues that of Part~VIII: we call Sections~IX.150 to~IX.157 Chapters~150 to~157. Each chapter names the earlier work to which it is related, and Section~\ref{sec:limits} says for each chapter what is proved and what is not. Further proofs are printed in the Supplement to Part~IX, and the chapters give the number of the note. The theorems do not depend on programs of ours; the programs in the folder \prog{code/part9} of the repository named on the first page check examples.
+
+\subsection*{Separate readings and changes}
+
+Except for Chapters 150 and 151, whose printed proofs were compared with the notes they shorten, the proofs of Part IX did not have the separate readings that the proofs of Parts I and III had.
+
+\textbf{Changes:} Part~IX is new in Version~1.9.
+
+\setcounter{section}{-1}
+\section{Terms}\label{sec:terms}
+There is a finite set $M$ of $m$ indivisible \emph{goods} and a set $\{1,\dots,n\}$ of \emph{agents}. Agent $i$ has a \emph{valuation} $v_i:2^M\to\mathbb R_{\ge0}$ with $v_i(\varnothing)=0$ and $v_i(S)\le v_i(T)$ for $S\subseteq T$. We write $v_i(g)$ for $v_i(\{g\})$ and $v_i(g,h)$ for $v_i(\{g,h\})$. An \emph{allocation} $A=(A_1,\dots,A_n)$ consists of pairwise disjoint bundles. It is \emph{complete} if every good is allocated, and otherwise \emph{partial}. Empty bundles are allowed. A \emph{pair} is a bundle of exactly two goods, and a \emph{large} bundle has at least three. A \emph{cut} of a bundle $B$ is a set $B\setminus\{g\}$ with $g\in B$.
+
+\textbf{Valuations:}
+\begin{itemize}
+\item \emph{Additive}: $v_i(S)=\sum_{g\in S}v_i(g)$.
+\item \emph{Additive pair demand}: there are weights $w_i(g)\ge0$, and $v_i(S)$ is the sum of the two largest weights of goods in $S$, or the only one if $|S|=1$. Such valuations are also called \emph{top-two} valuations. The valuation is \emph{positive} if all weights are positive.
+\item \emph{Pair-max}: $v_i(S)$ is the largest value of a single good or a pair contained in $S$. Additive pair demand is the case $v_i(g,h)=w_i(g)+w_i(h)$.
+\item A pair-max valuation is \emph{ranked} if the agent has a ranking of the goods, ties allowed, such that replacing a good by one that ranks at least as high never lowers the value of a single good or of a pair. Part~VIII calls such valuations coordinate-monotone. A valuation is \emph{strictly ranked} if replacing a good by one that ranks higher raises these values, and if a second good raises the value of a single one.
+\end{itemize}
+Additive pair demand is ranked by the weights, and it is strictly ranked if all weights are positive. In a ranked valuation a pair is worth at least as much as another pair or single good if its better good and its other good rank at least as high as those of the other one. A \emph{favorite} of an agent is a good of highest rank. Chapters~\hyperref[sec:ch156]{156} and~\hyperref[sec:ch157]{157} use other valuations, which they define.
+
+\textbf{Fairness:} Agent $i$ \emph{envies} agent $j$ if $v_i(A_j)>v_i(A_i)$, and she \emph{accepts a bundle in full} if it is worth at most $v_i(A_i)$ to her.
+\begin{itemize}
+\item $A$ is \emph{EFX} if $v_i(A_i)\ge v_i(A_j\setminus\{g\})$ for all $i\ne j$ and all $g\in A_j$. EFX always means this strong form, also written $\efx$: every single deletion counts, also the deletion of a good of value zero. For $0<\beta\le1$ it is \emph{$\beta$-EFX} if $v_i(A_i)\ge\beta\,v_i(A_j\setminus\{g\})$ for these $i,j,g$.
+\item For a group $S$ of $k$ agents with $i\in S$ let
+\[
+\mu_i(S)=\max_{(X_1,\dots,X_k)}\ \min_{1\le r\le k}v_i(X_r),
+\]
+where $(X_1,\dots,X_k)$ runs through the divisions of $\bigcup_{j\in S}A_j$ into $k$ bundles. This is what agent $i$ can secure if she divides the goods of the group and receives the worst bundle. $A$ satisfies \emph{groupwise maximin shares} (GMMS) if $v_i(A_i)\ge\mu_i(S)$ for all $i$ and all groups $S\ni i$. It satisfies \emph{pairwise maximin shares} (PMMS) if this holds for all groups of two agents. With a factor $\alpha\,\mu_i(S)$ on the right-hand side, $0<\alpha\le1$, we speak of \emph{$\alpha$-GMMS} and \emph{$\alpha$-PMMS}.
+\end{itemize}
+
+\textbf{Efficiency:} An allocation $B$ \emph{dominates} $A$ if $v_i(B_i)\ge v_i(A_i)$ for all $i$ and one inequality is strict. A complete allocation is \emph{Pareto optimal} if no allocation of the indivisible goods dominates it. The comparison is always with all allocations.
+
+\textbf{Seeds:} A \emph{seed} is an allocation that is given in advance; in Chapter~\hyperref[sec:ch156]{156} it is a partial EFX allocation. A complete allocation \emph{keeps} the seed, or is obtained from it \emph{without loss}, if every agent has at least her value in the seed. She need not keep her goods.
+
+Numbers in inputs are rational and written in binary, and the goods are listed one by one.
+
+\subsection{Two lemmas on groups}\label{t:groups}
+Almost all proofs of GMMS below count goods. Fix an agent $i$ with a ranked pair-max valuation and an allocation $A$. Let $x$ be the best and $y$ the second-best good of $A_i$ in her ranking. The \emph{score} of a good is $2$ if it ranks above $x$, $1$ if it ranks above $y$ but not above $x$, and $0$ otherwise. If $A_i$ has only one good, there is no $y$, and every good that does not rank above $x$ has score $1$. If $A_i$ is empty, every good has score $2$. The score of a bundle is the sum of the scores of its goods.
+
+\begin{lemma}[Counting]\label{t:count}
+Let $S$ be a group with $i\in S$. If every bundle $A_j$ with $j\in S$, $j\ne i$, has a score of at most $2$ for $i$, then $v_i(A_i)\ge\mu_i(S)$.
+\end{lemma}
+\begin{proof}
+Call a bundle \emph{better} if it is worth more than $v_i(A_i)$ to $i$. A better bundle contains a better single good or pair $H$. If the score of $H$ were at most $1$, the best good of $H$ would not rank above $x$, and $H$ would have no second good or one that does not rank above $y$. Then $H$ would not be better. So every better bundle has a score of at least $2$. The bundle $A_i$ has a score of at most $1$. So a group of $k$ agents has goods with a total score of at most $2k-1$, and they cannot be divided into $k$ better bundles.
+\end{proof}
+
+\begin{lemma}[Single goods]\label{t:single}
+Let $v_i$ be any valuation, and let $S$ be a group with $i\in S$. Let $S'$ be obtained from $S$ by leaving out some agents $j\ne i$ whose bundles have exactly one good.
+\begin{enumerate}
+\item[(a)] $\mu_i(S)\le\mu_i(S')$.
+\item[(b)] Suppose that $v_i$ is pair-max, that $A_i$ has one good, that all bundles of agents in $S'$ have at most two goods, and that none of these goods alone is worth more than $v_i(A_i)$ to $i$. Then $v_i(A_i)\ge\mu_i(S')$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Divide the goods of $S$ into $|S|$ bundles that are all worth at least $\mu_i(S)$. At most $|S|-|S'|$ of them contain a good of an agent who was left out. At least $|S'|$ bundles remain, and they consist of goods of $S'$. So $\mu_i(S')\ge\mu_i(S)$. (b) With $k=|S'|$ there are at most $2k-1$ goods, and a bundle that is worth more than $v_i(A_i)$ needs two of them.
+\end{proof}
+
+So for GMMS we may always leave out the agents other than $i$ who hold a single good.
+
+\setcounter{section}{149}
+
+\section{A common favorite and two personal classes: EFX with groupwise maximin shares}\label{sec:ch150}
+
+Every agent values a bundle by its best good or pair, all agents have the same favorite good $p$, and each agent divides the other goods into a better and a worse class of her own. We show that a complete allocation exists that is EFX and satisfies groupwise maximin shares, both exactly, for every number of agents and goods. The two classes of different agents need not be related in any way. Pairs may have arbitrary values, as long as a better good never lowers the value of a pair. The proof is constructive.
+
+Earlier chapters have EFX without maximin shares, or other assumptions. Part~III, Chapter~14 (Theorem~III.14.2) gives EFX alone for any number of agents with tiered weights, which includes two personal weights without a common favorite. Part~V, Chapter~72 (Theorem~V.72.1) gives EFX alone for five agents without further conditions, and Part~VI, Chapter~78 keeps the value of a common favorite for at most six agents under an extra assumption. Part~VIII has EFX together with GMMS if all agents rank the goods in the same way, if each agent has two personal classes of goods and there is no common favorite above them (both in Chapter~140), and for three agents (Chapter~142), and EFX together with PMMS for four agents with a common favorite under a condition (Chapter~124). This chapter adds the common favorite with an arbitrary value: the agents then have three classes of goods, and the two lower ones differ between agents.
+
+\subsection{Statements}
+
+The goods other than $p$ are called \emph{tails}. Agent $i$ divides them into \emph{high} and \emph{low} ones. She is a \emph{two-class agent} if her valuation is ranked with $p$ above all high tails and all high tails above all low ones, and if the value of a single good or pair depends only on the classes of its goods. We write
+\[
+h_i\ge b_i\ge c_i
+\]
+for her values of $p$, of a high tail and of a low tail alone, and
+\[
+L_i\le M_i\le U_i
+\]
+for her values of two low tails, of a high and a low one, and of two high ones. Then $L_i\ge c_i$ and $M_i\ge b_i$, and a pair that contains $p$ is worth at least as much as the pair with $p$ replaced by any tail. If an agent has too few goods of a class for one of these pairs, we choose any value that respects the inequalities; nothing depends on it. All values may be zero, and ties are allowed.
+
+\begin{theorem}[Two personal classes]\label{c150:main}
+Let $n\ge1$ agents have pair-max valuations on a finite set of goods. Suppose that they are two-class agents with the same favorite good $p$. Then there is a complete allocation that is EFX and satisfies GMMS.
+\end{theorem}
+
+\begin{corollary}[Additive weights]\label{c150:additive}
+Let $n$ agents have additive pair demand, let $p$ be a favorite of every agent, and let the weights of agent $i$ for all other goods take at most two values $b_i\ge c_i\ge0$. Then there is a complete allocation that is EFX and satisfies GMMS.
+\end{corollary}
+
+The theorem assumes nothing about the position of $h_i$ relative to $M_i$ or $L_i$, and it does not assume that the agents can be matched to high goods. What it uses is that everybody has the same favorite and only two classes below it. It does not cover three classes in general, and it says nothing about Pareto optimality. Chapter~\hyperref[sec:ch155]{155} treats efficiency for two classes.
+
+For more classes we have a sufficient condition. Let the valuation of agent $i$ be ranked with $p$ on top, and let the tails fall into any finite number of classes, again with values that depend only on the classes. Let $a_i$, $b_i$ and $c_i$ now be a tail of her highest, second-highest and lowest class; if there are fewer classes, some of them coincide.
+
+\begin{theorem}[Hierarchies of classes]\label{c150:hier}
+Let all agents have pair-max valuations of this kind with the same favorite $p$. For each agent $i$ suppose that every class with at least two lower classes has the following property: one good of this class is worth at least as much as any pair of goods from lower classes.
+\begin{enumerate}
+\item[(a)] There is a complete EFX allocation.
+\item[(b)] If, in addition, each agent satisfies
+\[
+v_i(p)\le v_i(a_i,c_i)\qquad\text{or}\qquad v_i(p)\ge v_i(a_i,b_i)
+\]
+or has only one good in her highest class, there is a complete allocation that is EFX and satisfies GMMS.
+\end{enumerate}
+\end{theorem}
+
+The condition on the classes says nothing about the two lowest ones. So part~(b) contains Theorem~\ref{c150:main}: for two classes $b_i$ and $c_i$ coincide and the extra condition always holds. If each class has one good, the ranking is strict, and the extra condition also holds. For agents whose value of $p$ lies strictly between the two bounds and who have several best tails, GMMS is open in general (\Kn{150.3}, Section~6, has further cases under a matching condition); EFX holds by~(a). The proof follows the one below, with the matching to goods of the highest class that is still present. It is in \Kn{150.3}. Two steps are described at the end of this chapter.
+
+\subsection{Relation to earlier work}
+
+\citet{ByrkaEtAl2025}, Probing EFX via PMMS: (Non-)Existence Results in Discrete Fair Division, prove that PMMS allocations exist for additive pair-demand valuations (Theorem~4) and leave the existence of EFX allocations for them open (Open Problem~6). GMMS was introduced by \citet{BarmanEtAlGMMS2018}. The tools of the proof are standard: matchings with alternating paths, serial choice, envy cycles, and giving all remaining goods to an agent whom nobody envies.
+
+\subsection{Agents without a common favorite}\label{c150:pure}
+
+We begin with a market that has tails only. Let $T$ be a finite set of tails and $R$ a nonempty set of two-class agents. An agent can be \emph{matched} to a good that is high for her. Among the goods that are present, call an agent \emph{dominant} if at least one good is high for her and $b_i>L_i$; otherwise she is \emph{regular}. A regular agent values every pair at least as much as every single good: if a high good is present, a pair is worth at least $L_i\ge b_i$, and if not, it is worth at least $c_i$ and all single goods are worth $c_i$.
+
+\begin{proposition}\label{c150:tails}
+There is a complete allocation of $T$ to $R$ that is EFX and satisfies GMMS. Given any matching of largest size, the construction has the following properties.
+\begin{enumerate}
+\item[(a)] Some agents, the \emph{removed} ones, receive a single matched good that is high for them; they accept in full every bundle that contains no good of another removed agent. If all dominant agents are matched, no agent is removed.
+\item[(b)] If $k$ agents remain and more than $2k$ goods are left for them, there is an allocation of $2k$ of these goods to them in pairs, with a nonempty rest $W$, such that each matched good lies in one of the pairs and no pair contains two of them, or it belongs to a removed agent. No agent prefers a good of $W$ to the worse good of her own pair, in terms of classes. There is no cycle of envy among the remaining agents. If nobody envies the owner of the pair $Q$, all other remaining agents accept $Q\cup W$ in full.
+\item[(c)] If at most $2k$ goods are left for them, all bundles have at most two goods.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\step{Removing agents.} Take a matching of largest size. Suppose that a dominant agent $u$ is not matched. Follow the alternating paths from $u$: from an agent to all goods that are high for her, and from a good to the agent matched to it. All goods reached are matched, since otherwise the matching could be enlarged. If a regular agent is reached, we change the matching along the path. Then $u$ is matched and the regular agent is not; the set of matched goods is the same, and one more dominant agent is matched. If all matched agents that are reached are dominant, each of them receives her matched good and is removed together with it. All goods that are high for a removed agent were reached and are removed as well. So every pair of goods that are still present is worth at most $L_i<b_i$ to her, and she accepts all later bundles in full. The rest of the matching is still of largest size: an enlarging path in it would have been one before. We repeat this until all dominant agents are matched. The agent $u$ herself is not removed, so at least one agent remains. If no dominant agent is unmatched at the start, nobody is removed.
+
+\step{Pairs and single goods.} Let $k$ agents and $\ell$ goods remain. If $\ell\le k$, every agent receives at most one good. If $k<\ell<2k$, then $s=2k-\ell$ agents shall receive one good and the others two. The matched agents are taken first and receive their matched goods. If there are fewer than $s$ of them, further agents choose a best remaining good one after another. For the agents who shall receive pairs (all $k$ agents if $\ell\ge2k$) we reserve the matched goods as their \emph{roots}. Put the matched ones of them first in an order, and let the others choose, in this order, a best good that is not reserved as their root. Then the \emph{mates} are chosen in the reverse order: the last agent chooses a best remaining good, then the one before her, and so on. Let $W$ be the set of goods that are left; it is empty if $\ell\le2k$.
+
+\step{EFX.} All bundles have at most two goods, so we have to compare single goods only. A matched agent has a high good. An unmatched agent is regular. If she has a pair, it is worth at least as much as every single good. If she has one good, she chose it before all goods outside the single bundles, apart from the reserved ones; but in this case all matched agents have single bundles and nothing is reserved. Removed agents accept everything.
+
+\step{GMMS.} If $\ell\le k$, no bundle has more than one good, and Lemma~\ref{t:single}(a) is enough. Let $\ell>k$. By Lemma~\ref{t:single}(a) we leave out the other agents with single goods. For a remaining agent with one good we use Lemma~\ref{t:single}(b). After that, for a removed agent every bundle without her own good is worth at most $v_i(A_i)$, so a group of two or more has no division into better bundles. Let $i$ have the root $x$ and the mate $y$, and consider the pair of an agent $j$ who was placed before $i$. Her mate was chosen after $y$, so it is not better than $y$ and has score $0$. Her pair has a score of at most $2$. If $j$ was placed after $i$, neither good of $j$ ranks above $x$: either $x$ is high, or $i$ is not matched, and then $x$ was chosen when both goods of $j$ were available. The score is again at most $2$. All goods of $W$ were available when $y$ was chosen and have score $0$. Lemma~\ref{t:count} applies.
+
+\step{Cycles and the rest.} Let $\ell>2k$. Suppose that there is a cycle of agents each of whom prefers the pair of the next one. Each receives the pair that she prefers. An agent prefers another pair of tails only if it has more high goods for her. So no good of her new pair is worse than the corresponding good of her old one, and the number of high goods has grown. After finitely many steps there is no cycle. The set of pairs is the same, and for every agent the scores of all goods can only have fallen. So each pair still has a score of at most $2$, each good of $W$ has score $0$, and all single goods are still accepted. Now somebody, say with the pair $Q$, is envied by nobody. We add $W$ to $Q$. Let $i$ be another agent. If some good of $W$ is high for her, the mate that she chose at the start was high, so her pair had two high goods, and still has; then she accepts all tails in full. Otherwise every good of $W$ is low for her, and no pair in $Q\cup W$ is worth more than $Q$. So the allocation is EFX, and since the added goods have score $0$, it satisfies GMMS.
+
+Changing the matching along a path does not change the set of matched goods, and the matched goods of removed agents are their bundles. This proves the remaining statements in (a), (b) and (c).
+\end{proof}
+
+The first sentence of the proposition is contained in the theorem on mixtures in Part~VIII, Chapter~140. The properties (a) to (c) are what we need below.
+
+\subsection{Who can hold the favorite alone}
+
+Let $p$ now be present again, and let agent $P$ hold $p$ alone. If $h_P\ge U_P$, she accepts all tails in full, and a bundle is better for her only if it contains $p$. So GMMS holds for her. For smaller $h_P$ we use the following lemma.
+
+\begin{lemma}\label{c150:holder}
+Let agent $P$ hold $\{p\}$ with $h_P<U_P$. Suppose that at most one other bundle $G$ is large, and that $P$ accepts it in full. Then GMMS holds for $P$ in each of the following cases.
+\begin{enumerate}
+\item[(a)] $h_P\ge M_P$.
+\item[(b)] $h_P>L_P$, and every bundle with at least two goods contains at most one good that is high for $P$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Leave out the other agents with single goods, and let $k\ge2$ agents remain. If $G$ is not among their bundles, Lemma~\ref{t:single}(b) applies, since $p$ is the favorite. Suppose that $G$ is among them and that their goods can be divided into $k$ better bundles. At least $k-1$ of these do not contain $p$.
+
+If $h_P\ge M_P$, each of these $k-1$ bundles contains two high tails. The bundle $G$ contains at most one, since $U_P>h_P$, and the other $k-2$ bundles contain at most two each. That is at most $2k-3$ high tails, which is too few.
+
+If $h_P<M_P$ and (b) holds, then $G$ contains no high tail, because a high tail together with another good of $G$ would be worth at least $M_P$. Each of the $k-1$ better bundles contains a high tail, since $h_P>L_P$. There are at most $k-2$ of them.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{c150:main}}
+
+For $n=1$ the agent receives all goods. Let $n\ge2$. For $m\le n$ we give each agent at most one good; then EFX is clear, and GMMS follows from Lemma~\ref{t:single}(a). Let $T=M\setminus\{p\}$.
+
+If $h_i\ge U_i$ for some agent $i$, she receives $p$, and Proposition~\ref{c150:tails} divides $T$ among the others. For them $\{p\}$ is a single good and can be left out. So from now on let
+\[
+h_i<U_i\qquad\text{for all }i .
+\]
+An agent is \emph{demanding} if $h_i>L_i$. An agent who is not demanding values every pair of tails at least as much as $p$. We shall use again and again that in Proposition~\ref{c150:tails} the agents accept every single tail that is not the bundle of a removed agent. If $p$ is a single bundle, this is enough for EFX, since $\{p\}$ has only the empty cut. If $p$ lies in a pair or in a large bundle, the others must also accept $p$ alone.
+
+Let $\delta$ be the smallest number of demanding agents who stay unmatched if we match as many demanding agents as possible to different goods that are high for them.
+
+\step{Case 1: $\delta\ge2$.} Take a matching of largest size among all agents. At least two demanding agents are not matched; let $P$ be one of them. All goods that are high for $P$ are matched, since the matching cannot be enlarged. We give $p$ to $P$ and apply Proposition~\ref{c150:tails} to the other agents and $T$, with the same matching, which is of largest size for them too.
+
+If all bundles have at most two goods, GMMS holds for $P$ by Lemma~\ref{t:single}, and we are done. Otherwise there are $k$ remaining agents with pairs and a rest $W\ne\varnothing$. By Proposition~\ref{c150:tails}(b) each pair contains at most one good that is high for $P$, and $W$ contains none.
+
+Some demanding agent $V$ among the remaining ones has two low goods. Otherwise every remaining demanding agent has a high good in her pair. Together with the goods of the removed agents this would match all demanding agents except $P$ to different high goods, against $\delta\ge2$. The number of high goods of an agent never falls in the construction. So $V$ also had two low goods before envy cycles were removed, and she was not matched. Therefore all goods that are high for $V$ are matched: each pair contains at most one of them, and $W$ contains none.
+
+Starting from $V$ we go to an agent who envies her, then to one who envies this agent, and so on. Since there is no cycle, we come to an agent whom nobody envies. This gives a path
+\[
+a_0,a_1,\dots,a_r=V ,
+\]
+in which nobody envies $a_0$ and each $a_s$ with $s<r$ envies $a_{s+1}$. Let $Q$ be the pair of $a_0$ and $G=Q\cup W$.
+
+If $P$ accepts $G$ in full, we add $W$ to the bundle of $a_0$. By Lemma~\ref{c150:holder} GMMS holds for $P$, and all else follows from Proposition~\ref{c150:tails}.
+
+If $P$ does not accept $G$, we shift: each $a_s$ with $s<r$ receives the pair of $a_{s+1}$, agent $V$ receives $p$, and $P$ receives $G$. We check the agents.
+\begin{itemize}
+\item \emph{Agent $V$} had the value $L_V$ and now has $h_V>L_V$. She accepted $Q$ with the value $L_V$, and the goods of $W$ are low for her. So she accepts $G$ in full. By Lemma~\ref{c150:holder}, (a) or (b), GMMS holds for her.
+\item \emph{Agent $P$} has more than $h_P>L_P$. So $G$ contains exactly one high good for her, and she has the value $M_P$ with a high and a low good. She accepts all single goods. For GMMS we leave $\{p\}$ and the bundles of removed agents out. A high good has score $1$ and a low one score $0$, and each pair contains at most one high good. Lemma~\ref{t:count} applies.
+\item \emph{The other remaining agents} have their old pairs or better ones. They accept $G$ by Proposition~\ref{c150:tails}(b); for $a_0$, if $r\ge1$, the bundle $G$ is worth as much as $Q$, since no good of $W$ is better for her than the worse good of $Q$, and she prefers her new pair to $Q$. The goods of $W$ have score $0$, and $\{p\}$ can be left out.
+\item \emph{Removed agents} accept all tails that are not held by other removed agents, and $\{p\}$ can be left out for them.
+\end{itemize}
+
+\step{Case 2: $\delta\le1$.} If $\delta=1$, take a matching that covers all demanding agents except one, $P$, and enlarge it to a matching of largest size. Enlarging along alternating paths keeps all matched agents matched, so $P$ stays unmatched, and all goods that are high for $P$ are matched. If $\delta=0$, let $P$ be an agent with $h_P\ge M_P$ if there is one, and any agent otherwise. Then take a matching of the other agents that covers all demanding ones among them, and enlarge it to one of largest size for the agents other than $P$. In both cases every demanding agent other than $P$ is matched. A dominant agent is demanding, because $h_i\ge b_i>L_i$. So no agent is removed when Proposition~\ref{c150:tails} is applied to $T$ and the $n-1$ agents other than $P$.
+
+If $|T|\le2(n-1)$, we give $p$ to $P$. All bundles have at most two goods, and we are done as before. Otherwise all other agents have pairs, and there is a rest $W\ne\varnothing$. If $\delta=1$, each pair contains at most one good that is high for $P$, and $W$ contains none. Demanding agents other than $P$ have at least one high good in their pairs.
+
+\step{Case 2a: every agent $i\ne P$ has a pair worth at least $h_i$.} Then these agents accept $p$ alone. Let $u$ be a best good of $W$ for $P$. In all allocations below $p$ lies in a bundle with goods of $W$ only. For an agent who keeps a pair of tails, $p$ has a score of at most $2$ and the goods of $W$ have score $0$, so this bundle has a score of at most $2$.
+\begin{itemize}
+\item Suppose that $P$, holding $\{p,u\}$, accepts the pair $Q$ of some agent whom nobody envies. Then $P$ receives $\{p,u\}$, and $W\setminus\{u\}$ is added to $Q$. If $u$ is high for $P$, she has a best possible pair and accepts everything, and no bundle is better. If $u$ is low for her, all goods of $W$ are low for her, and she accepts $Q\cup W\setminus\{u\}$. High tails have score $1$ and low ones score $0$, so Lemma~\ref{t:count} gives GMMS for $P$.
+\item Otherwise $u$ is low for $P$, and each pair $Q$ that belongs to an agent whom nobody envies consists of two goods that are high for $P$, because every other pair of tails is worth at most as much as $p$ with a low tail. Consider the allocation in which $P$ receives $\{p\}\cup W$ and the others keep their pairs. If all other agents accept $\{p\}\cup W$ in full, we are done: $P$ has the best good and a low tail, and her scores are as before.
+\item If not, some agent $V$ prefers $\{p\}\cup W$ to her pair. Let $u'$ be a best good of $W$ for $V$; then she prefers $\{p,u'\}$. Take a path $a_0,\dots,a_r=V$ as in Case~1, and let $Q$ be the pair of $a_0$. Each $a_s$ with $s<r$ receives the pair of $a_{s+1}$, agent $V$ receives $\{p,u'\}$, and $P$ receives $G=Q\cup W\setminus\{u'\}$. Now $P$ has two high goods and the value $U_P>h_P$. Only bundles with $p$ are better for her, so she is content with every group. Agent $V$ accepted $Q$ before and has gained. A pair in $G$ with a good of $W$ is worth at most $v_V(p,u')$ to her. So she accepts $G$ in full. In her new scores only goods above $u'$ count, and each of them has score $1$, since $p$ is a favorite; so pairs have a score of at most $2$ and $G$ as well. The other agents have their old pairs or better ones and accept $G$, for $a_0$ with the same reason as in Case~1, and $\{p,u'\}$ has a score of at most $2$ for them.
+\end{itemize}
+
+\step{Case 2b: some agent $V\ne P$ has a pair worth less than $h_V$.} Then $V$ is demanding, so she has a high good. She does not have two, since $U_V>h_V$. Her pair is worth $M_V$, and $h_V>M_V$. Her worse good is low, so all goods of $W$ are low for her. If $\delta=0$, the existence of $V$ implies $h_P\ge M_P$ by the choice of $P$. If $\delta=1$, then $P$ is demanding and every pair contains at most one good that is high for her. So Lemma~\ref{c150:holder} applies to $P$ as holder of $\{p\}$ whenever she accepts the large bundle.
+
+Take a path $a_0,\dots,a_r=V$ as above, let $Q$ be the pair of $a_0$ and $G=Q\cup W$. If $P$ accepts $G$ with the value $h_P$, she receives $p$ and $W$ is added to $Q$. Otherwise each $a_s$ with $s<r$ receives the pair of $a_{s+1}$, agent $V$ receives $p$, and $P$ receives $G$.
+\begin{itemize}
+\item \emph{Agent $V$} gains. She accepted $Q$ with the value $M_V$, and $W$ is low for her, so she accepts $G$. Lemma~\ref{c150:holder}(a) gives GMMS.
+\item \emph{Agent $P$} has more than $h_P$. If $h_P\ge M_P$, she has two high goods and the value $U_P$; only bundles with $p$ are better for her. If $h_P<M_P$, then $\delta=1$, and $G$ contains exactly one high good for her. She is treated as in Case~1.
+\item \emph{The other agents} are treated as in Case~1.
+\end{itemize}
+This completes the proof. \qed
+
+All steps, including the comparisons, take polynomial time if the values of single goods and pairs are given: there are matchings, paths and at most two strict improvements for each agent.
+
+\subsection{More classes}
+
+In the proof of Theorem~\ref{c150:hier} an agent with three or more classes counts as demanding in any case, and agents are matched to goods of the highest class that is still present. Two points need care. When agents are removed, the highest class of another agent can disappear, and new pairs of agents and goods become possible for the matching; it is then enlarged without giving up matched goods. And an agent who is removed with a good below her original highest class is treated differently: she receives $p$ instead, and the earlier choice of $P$ is undone. The rest of the proof has the cases of the proof above.
+
+The extra condition in part (b) is used only for an agent who holds $p$ alone. The next example shows why.
+
+\begin{example}\label{c150:gap}
+An agent with additive pair demand has the weight $10$ for $p$ and the weights $8$, $4$, $1$ for the goods of three classes. Here $8\ge4+1$, and $8+1<10<8+4$. She holds $p$. Two others hold two goods of weight $8$ and the three goods of weights $4,4,1$, respectively. She accepts the large bundle in full, all cuts, and both groups of two. But the goods of all three can be divided into $\{p,1\}$, $\{8,4\}$ and $\{8,4\}$, which are worth $11$, $12$ and $12$. So GMMS fails although she accepts the large bundle. This concerns the method only; the example has other allocations.
+\end{example}
+
+\subsection{Further results in the notes}
+
+The matching conditions in \Kn{150.3}, Sections~6 and~7, replace the condition on $v_i(p)$ or the hierarchy of classes by the existence of a suitable matching. \Kn{150.5} is the additive case with its own proof. \Kn{150.2} and \Kn{150.4} prove Corollary~\ref{c150:additive} under matching conditions; the allocations there have a simpler form.
+
+\section{Matching agents to marker goods}\label{sec:ch151}
+
+Let $n-1$ or $n$ of the goods serve as \emph{markers}, and let almost every agent receive one of them. We show when this leads to a complete allocation with EFX and groupwise maximin shares. First, if all agents rank the same $n-1$ markers above all other goods, in any order among themselves, it suffices that all agents except at most one value their second-lowest marker at least as much as any pair of the other goods. Second, four agents with the same two best goods always have such an allocation if one of them values the best good at least as much as every pair without the two best. Third, if the agents have different favorite goods, EFX and groupwise maximin shares can be combined with Pareto optimality for additive pair demand.
+
+Part~VIII uses markers in Chapters~118, 123 and~126, for EFX alone. Its Chapter~140 gives EFX with GMMS if all agents rank all goods in the same way, which is not needed here. Its Chapter~142 on three agents is used below for four. None of these results includes Pareto optimality. For ordinary positive additive valuations, \citet{MahabadiEtAl2026} show that it can happen that no EFX allocation is Pareto optimal; the theorem here is for top-two valuations under a matching hypothesis.
+
+\subsection{Statements}
+
+\begin{theorem}[Common markers]\label{c151:common}
+Let $n\ge3$ agents have ranked pair-max valuations on a finite set $M$, and let $C$ be a set of $n-1$ goods each of which every agent ranks at least as high as every good of $T=M\setminus C$. The order within $C$ may differ between agents. Suppose that for all agents except at most one the following holds: every pair of goods of $T$ is worth at most as much as her second-lowest good of $C$. Then there is a complete allocation that is EFX and satisfies GMMS.
+\end{theorem}
+
+So the agents may disagree about everything except which goods are the best $n-1$, and the number of goods is arbitrary. For the one exceptional agent nothing is assumed about pairs of goods of $T$. With two or more exceptional agents the method can fail; Proposition~\ref{c151:hall} gives a sufficient condition for that case.
+
+\begin{theorem}[Four agents with two common best goods]\label{c151:four}
+Let four agents have ranked pair-max valuations on a finite set of goods, and let all of them rank the good $p$ first and the good $q$ second, ties allowed. Suppose that at least one agent values $p$ at least as much as every pair without $p$ and $q$. Then there is a complete allocation that is EFX and satisfies GMMS.
+\end{theorem}
+
+Nothing is assumed about the other three agents and the other goods. If all four agents value some pair without $p$ and $q$ more than $p$, the question is open in general; Theorem~\ref{c151:common} covers some of these cases. Without $q$ and the extra condition, EFX for four agents is known for additive pair demand (Part~III, Chapter~11).
+
+\begin{theorem}[Different favorites and Pareto optimality]\label{c151:po}
+Let $n$ agents have positive additive pair demand on a finite set of goods. Suppose that there is a set $P=\{p_1,\dots,p_n\}$ of $n$ goods such that $p_i$ is a favorite of agent $i$ and every good outside $P$ has a smaller weight for $i$ than $p_i$, for each $i$. Then there is a complete allocation that is EFX, satisfies PMMS and GMMS, and is Pareto optimal. It can be found in polynomial time.
+\end{theorem}
+
+The theorem applies whenever all agents have strict rankings and different favorites; the rankings of the other goods are arbitrary. It does not extend to common favorites: if all agents have the same, very valuable favorite, EFX and Pareto optimality can exclude each other when there are at least $n+2$ goods. It also leaves open the case in which a good outside $P$ ties with $p_i$. The allocation is not claimed to be the outcome of a truthful mechanism.
+
+\subsection{Proof of Theorem~\ref{c151:common}}
+
+If $|T|\le1$, there are at most $n$ goods, and we give each agent at most one. Let $|T|\ge2$. Choose for each agent $i$ a best pair $B_i\subseteq T$. An agent is \emph{covered} if $v_i(B_i)$ is at most the value of her second-lowest good of $C$. Let $E$ be the agent who is not covered; if all are covered, let $E$ be any agent. Let $X$ be another agent, chosen such that $B_X\ne B_E$ if this is possible.
+
+The $n-2$ other agents choose, one after another, their best remaining good of $C$. Let $m_i$ be the choice of agent $i$, and let $r$ be the good of $C$ that remains. When $i$ chose, at least two goods of $C$ were left. So $v_i(m_i)$ is at least the value of her second-lowest good of $C$, and
+\begin{equation}\label{c151:safe}
+v_i(m_i)\ge v_i(r),\qquad v_i(m_i)\ge v_i(B_i).
+\end{equation}
+Such an agent keeps $\{m_i\}$. She accepts every single good outside $C$, the good $r$, and every bundle in $T$. The goods of $T\cup\{r\}$ are divided between $E$ and $X$ as follows.
+
+\step{Step 1.} If $v_j(r)\ge v_j(B_j)$ for $j=E$ or $j=X$, this agent receives $\{r\}$ and the other one $T$.
+
+\step{Step 2.} Otherwise $v_j(B_j)>v_j(r)$ for both. If $B_E\ne B_X$, let $z\in B_X\setminus B_E$. Agent $X$ receives $\{r,z\}$ and $E$ receives $T\setminus\{z\}$, which contains $B_E$.
+
+\step{Step 3.} Otherwise $E$ and $X$ have the same best pair, which we call $B$. Suppose that
+\begin{equation}\label{c151:comp}
+v_F(r,z)\ge v_F(B_F)\qquad\text{for some agent $F$ and some }z\in T\setminus B .
+\end{equation}
+Agent $X$ is covered and $v_X(B)>v_X(r)$, so all goods of $C$ except $r$ are worth at least $v_X(B)$ to her. If $F$ is neither $E$ nor $X$, then $X$ takes the good $m_F$, and \eqref{c151:safe} holds for her there. In each case $F$ receives $\{r,z\}$, and the other one of $E$ and $X$ who has no good of $C$ receives $T\setminus\{z\}$, which contains $B$.
+
+\step{Step 4.} If \eqref{c151:comp} holds for nobody, $X$ receives $B$ and $E$ receives $\{r\}\cup(T\setminus B)$.
+
+\step{EFX.} The agents with a good $m_i$ accept everything in $T$ and the good $r$. In Step~4 they also accept $\{r\}\cup(T\setminus B)$ in full, since $v_i(r,z)<v_i(B_i)\le v_i(m_i)$. In Steps~1 to~3 an owner of $\{r\}$ or $\{r,z\}$ values her bundle at least as much as her best pair in $T$; in Step~2 this is so because $r$ ranks at least as high as the other good of $B_X$. An owner of a bundle that contains her best pair in $T$ values it above $r$. In Step~4, $X$ accepts $\{r\}\cup(T\setminus B)$ in full by the failure of \eqref{c151:comp}, and for $E$ the good $r$ is worth at least as much as each good of $B$.
+
+\step{GMMS.} A bundle is \emph{better} for an agent if it is worth more than her own. Every agent except $E$ in Step~4 values her bundle at least as much as her best pair in $T$. So every better bundle contains a good of $C$. No agent holds more than one good of $C$. If some member of the group, possibly the agent herself, holds none, a group of $k$ agents has at most $k-1$ better bundles, as required. Otherwise leave out the other agents with single goods (Lemma~\ref{t:single}(a)). Then the agent is alone, or she holds $\{m_i\}$ and the one other member holds $r$ and further goods. If this is $\{r,z\}$, Lemma~\ref{t:single}(b) applies. If it is $\{r\}\cup(T\setminus B)$, she accepts it in full, and every better bundle contains $m_i$; so there is at most one.
+
+It remains to consider $E$ in Step~4. Her scores are $0$ for all goods of $T\setminus B$, since her second-best good is a best one among them, and at most $1$ for each good of $B$, because no good of $T$ ranks above $r$. Lemma~\ref{t:count} applies after the single goods are left out; if $T=B$, she has one good and Lemma~\ref{t:single}(b) applies. \qed
+
+The proof uses the condition on the second-lowest marker only for \eqref{c151:safe} and for the exchange in Step~3, where it is needed for $X$ alone. It does not use that the agents with markers have the same best pair as $E$ and $X$. So it also gives the following version.
+
+\begin{proposition}[A matching condition]\label{c151:hall}
+Let $C$ and $T$ be as in Theorem~\ref{c151:common}. Suppose that there are a good $r\in C$, two agents $X$ and $E$, and a one-to-one assignment of the other $n-2$ agents to the goods $m_i$ of $C\setminus\{r\}$ with \eqref{c151:safe}. If $X$ is covered, there is a complete allocation that is EFX and satisfies GMMS, whatever the other agents think about pairs in $T$.
+\end{proposition}
+
+The condition can be tested in polynomial time by trying all $r$, $X$ and $E$. \Kn{151.3}, Sections~14 to~17, has this version and cases with two agents who are not covered.
+
+\subsection{Markers that are not the best goods}
+
+In the next result the markers need not be the same for all agents in rank. Only the assigned marker matters.
+
+\begin{theorem}[A certificate]\label{c151:cert}
+Let $n\ge3$ agents have ranked pair-max valuations. Let $C$ be any set of $n-1$ goods, $r\in C$, and let $T=M\setminus C$ have at least two goods. Let $A$ and $G$ be two agents, and let $B$ be a best pair of $A$ in $T$. Suppose:
+\begin{enumerate}
+\item[(i)] $v_A(B)\ge v_A(g)$ for every good $g$, and $A$ with $B$ accepts $\{r\}\cup(T\setminus B)$ in full;
+\item[(ii)] $r$ is a favorite of $G$;
+\item[(iii)] the other $n-2$ agents can be matched to the goods of $C\setminus\{r\}$ such that the marker $m_i$ of agent $i$ ranks at least as high for her as $r$ and every good of $T$, and $v_i(m_i,z)\ge v_i(g)$ for every $z\in T\setminus B$ and every good $g$.
+\end{enumerate}
+Then there is a complete allocation that is EFX and satisfies GMMS.
+\end{theorem}
+\begin{proof}
+Agent $A$ receives $B$. Number the ranks in the ranking of each agent, higher ranks having higher numbers. Among the matchings in (iii) choose one with the largest sum of the rank numbers of the $m_i$. If there were a cycle of matched agents for each of whom the marker of the next one ranks above her own, all of them could move to that marker; the conditions in (iii) still hold for a marker of higher rank, and the sum grows. So there is no such cycle, and we can order the matched agents such that the marker of a later agent never ranks above the marker of an earlier one in the ranking of the earlier one.
+
+Let $R=T\setminus B$. If $|R|\le n-2$, the last $|R|$ matched agents choose a best remaining good of $R$ as a mate, in the reverse order; the others keep a single marker, and $G$ receives $\{r\}$. If $|R|\ge n-1$, all matched agents choose mates in the reverse order, and $G$ receives $r$ and the rest of $R$.
+
+\step{EFX.} For agent $A$ this is condition (i), and $G$ has a favorite. A matched agent with a mate accepts every single good by (iii). She accepts the bundle of $G$: $r$ does not rank above $m_i$, and the other goods there were available when she chose her mate. A matched agent without a mate occurs only if all bundles have at most two goods; she accepts $r$, all goods of $T$ and the markers of later agents, and earlier agents have single goods.
+
+\step{GMMS.} For $A$ each better bundle contains a good of $C$, and each other agent has exactly one of these. So a group of $k$ agents has at most $k-1$. For the others leave out the agents with single goods. An agent with one good is then covered by Lemma~\ref{t:single}(b). Consider a matched agent $i$ with a mate. The pair $B$ and the pairs of later agents have no good above $m_i$, and hence a score of at most $2$. Mates of earlier agents were chosen after the mate of $i$ and have score $0$. In the bundle of $G$ only $r$ can have a positive score. Lemma~\ref{t:count} applies. For $G$ with at least two goods no good ranks above $r$, and the goods of $R$ that she holds beyond the best one have score $0$; the lemma applies again.
+\end{proof}
+
+The conditions can be tested by weighted matching for given $C$, $r$, $A$, $G$ and $B$. We do not claim that such markers always exist. \Kn{151.1} also has a version in which $G$ chooses first.
+
+\subsection{Four agents with two common best goods}
+
+Theorem~\ref{c151:four} is proved in \Kn{151.4}, Section~9, with the last cases in \Kn{151.5}. The plan is as follows. Let $P$ be the agent for whom $p$ is worth at least as much as every pair without $p$ and $q$.
+\begin{enumerate}
+\item One may assume that all rankings are strict and that every further good raises the value of a single one. The valuations are changed slightly so that $p$, $q$ and the condition on $P$ are kept. There are finitely many allocations, so one of them works for arbitrarily small changes, and the inequalities of EFX and GMMS carry over to the limit.
+\item Agent $P$ receives $\{p\}$. By Part~VIII, Chapter~142, the other three agents divide the remaining goods such that EFX and GMMS hold among them and at most one bundle is large. For them $\{p\}$ is a single good and can be left out.
+\item If the large bundle does not contain $q$, or if $P$ accepts it in full, we are done. Otherwise it is $\{q\}\cup U$, and its owner is called $Q$. The two others have pairs and accept it in full.
+\item If one of the two pairs is accepted in full by the other two agents, goods of $U$ can be moved to its owner. Otherwise $Q$ envies one or both of the owners of pairs. In each of these cases an exchange among the four agents gives the allocation. The cases depend on whether the owners of the pairs value them at least as much as $p$.
+\end{enumerate}
+The proof also uses Part~VIII, Chapter~138: for these valuations an allocation without envy satisfies GMMS.
+
+\subsection{Proof of Theorem~\ref{c151:po}}
+
+If there are fewer than $n$ goods, the assumption is void. Let $L=M\setminus P$, $\ell=|L|$, and write $w_i$ for the weights and $h_i=w_i(p_i)$.
+
+\step{Construction.} Agent $i$ receives $p_i$. Add \emph{mates} from $L$ by a matching with $\min\{n,\ell\}$ edges and the largest total weight. Let $y_i$ be the weight of the mate of $i$ for her, and $y_i=0$ if she has none. If $\ell>n$, every good of $L$ that is left has $w_i(g)\le y_i$ for all $i$, since otherwise a mate could be exchanged for it. If $i$ envies $j$ now, she prefers the mate of $j$ to her own, because $w_i(p_j)\le h_i$. So a cycle of envy would give a matching with a larger weight, and there is none. All goods that are left go to an agent whom nobody envies.
+
+\step{Fairness.} No good is worth more than $h_i$ to $i$. A pair that contains one of the added goods is worth at most $h_i+y_i$. So the allocation is EFX. Goods with a weight above $y_i$ have score $1$ and all others score $0$. The added goods have score $0$, and every other bundle has at most two goods with score $1$. Lemma~\ref{t:count} gives GMMS, which includes PMMS. If $i$ has one good, the count is the same with $y_i=0$; then all bundles have at most two goods and Lemma~\ref{t:single} applies.
+
+\step{Pareto optimality, in outline.} Suppose that the allocation is dominated, and let $Y$ be a Pareto optimal allocation that dominates it. In $Y$ we look at the two best goods of each agent, or at her only one. By exchanges that do not change any value one can assume that all goods of $P$ are among them. Then, among the agents with two goods, those with two goods of $P$ are as many as those with none. An agent with exactly one good of $P$ has a mate in $L$ of weight at least $y_i$. An agent with none has two goods of $L$, each of weight greater than $y_i$; otherwise she would have less than $h_i+y_i$. Draw an arrow from the old owner of a mate to its new owner. At most one arrow leaves each agent. If some agent has two goods of $L$, a count of arrows shows that there is a cycle through such an agent, or a path from an unused good to her, along which the mates can be passed on. This gives a matching of the same size with a larger weight, a contradiction. So every agent with two goods has exactly one good of $P$ and a mate at least as good as her old one. Since somebody gains, the new mates form a matching with a larger weight, again a contradiction. The complete argument, with ties among the goods of $P$, is in \Kn{151.2}. \qed
+
+\section{Pareto optimality and the step from pairs to groups}\label{sec:ch152}
+
+Pairwise maximin shares compare an agent with one other agent at a time, and groupwise maximin shares with every group. The second condition is stronger in general. We show that for additive pair demand the two coincide for every Pareto optimal allocation. If the pairwise condition holds only with a factor, the theorem gives the exact factor for groups. It also shows how much an approximate form of EFX adds. The result is about a given allocation; it does not say that one exists.
+
+Part~VIII has neighboring results without efficiency. Its Chapter~119 compares envy-freeness and EFX with PMMS, and its Chapter~138 derives GMMS from envy-freeness, and GMMS with the factor $2/3$ from EFX, for agents who count two goods. Here the assumption is PMMS, and the new ingredient is efficiency.
+
+\subsection{Statement}
+
+Let all agents have additive pair demand with weights $w_i(g)\ge0$. An allocation is \emph{locally efficient} if no good that lies outside a choice of two best goods of its owner can be given to another agent so that she gains strictly. A Pareto optimal allocation is locally efficient, since such a transfer costs the owner nothing.
+
+\begin{theorem}[From pairs to groups]\label{c152:main}
+Let $n\ge1$, $0<\alpha,\beta\le1$, and let $A$ be a complete allocation that is locally efficient.
+\begin{enumerate}
+\item[(a)] If $A$ is $\alpha$-PMMS, it is $\dfrac{\alpha}{2-\alpha}$-GMMS.
+\item[(b)] If $A$ is also $\beta$-EFX, it is $\gamma$-GMMS with
+\[
+\gamma=\max\Bigl\{\frac{\alpha}{2-\alpha},\ \frac{2\beta}{2+\beta}\Bigr\}.
+\]
+\item[(c)] For every fixed $n\ge3$ and all $\alpha$ and $\beta$ the factors in (a) and (b) cannot be improved. This is so even if all weights are positive, all bundles have two goods, all agents have a common favorite, and the allocation is the only one with the largest sum of values.
+\end{enumerate}
+For $n=2$ the best factors are $\alpha$ in (a) and $\max\{\alpha,2\beta/(2+\beta)\}$ in (b).
+\end{theorem}
+
+\begin{corollary}\label{c152:exact}
+For additive pair demand every Pareto optimal allocation with PMMS satisfies GMMS.
+\end{corollary}
+
+So in this class an efficient allocation has to be tested for pairs of agents only. For $\alpha<1$ something is lost: with $\alpha=1/2$ the factor for groups is $1/3$. The upper bounds in (a) and (b) remain true if some of the agents count only their best good; for such mixed markets we do not claim that the factors are best possible.
+
+\subsection{Relation to earlier work}
+
+For additive valuations, \citet{AmanatidisEtAl2018} (Comparing Approximate Relaxations of Envy-Freeness) prove the tight bounds that an $\alpha$-PMMS allocation is $\alpha/(2-\alpha)$-EF1 (Proposition~4.6) and that a $\beta$-EFX allocation is $2\beta/(2+\beta)$-PMMS (Proposition~3.7). The same two expressions appear here; the theorem of this chapter is for top-two valuations and bounds GMMS under local efficiency. Here EF1 means that no agent envies another one after some good is removed from the other bundle. The short argument for the second bound also works for top-two valuations. So for two agents the part of Theorem~\ref{c152:main} on EFX is not new.
+
+For additive valuations the passage from exact EFX or exact PMMS to the maximin share loses a factor of $10/17$ \citep{Qin2026Tight}; the exact implication at $\alpha=1$ is therefore special to demand of at most two goods. Example~4.4 of \citet{CaragiannisEtAl2019} is for additive valuations; the demand caps and the padding are added here.
+
+GMMS was introduced by \citet{BarmanEtAlGMMS2018}. \citet{ByrkaEtAl2025} prove that PMMS allocations exist for additive pair demand.
+
+\subsection{Proof of the bounds}
+
+Fix agent $i$. Let $x\ge y$ be the weights of her two best goods, with $y=0$ if she has one good and $x=y=0$ if she has none, and let $u=x+y$. By local efficiency every good of another agent outside the two best of its owner has a weight of at most $y$ for $i$. The same holds for the goods of $i$ other than her two best.
+
+\step{(a)} Let $M=u/\alpha\ge u$. Then $\mu_i(\{i,j\})\le M$ for all $j$. Put
+\[
+X=M-y,\qquad Y=M-x ,
+\]
+so $X\ge x$, $Y\ge y$ and $X\ge Y$. Give a good the number $2$ if its weight is above $X$, $1$ if it is in $(Y,X]$, and $0$ otherwise. The bundle of $i$ has a total of at most $1$. Let $a\ge b$ be the weights of the two best goods of agent $j$. If their numbers had a sum above $2$, then $a>X$ and $b>Y$. The good of weight $a$ together with the one of weight $y$, and the good of weight $b$ together with the one of weight $x$, would be worth more than $M$ each, against $\mu_i(\{i,j\})\le M$. So each other bundle has a total of at most $2$, and a group of $k$ agents has at most $2k-1$.
+
+A bundle that is worth more than $X+Y$ contains a single good or a pair with a total of at least $2$. So the goods of the group cannot be divided into $k$ such bundles, and
+\[
+\mu_i(S)\le X+Y=2M-u=\frac{2-\alpha}{\alpha}\,u .
+\]
+
+\step{(b)} By Lemma~\ref{t:single}(a) we may leave out the other agents with a single good. Let $k$ agents remain. Each good of an agent $j\ne i$ with at least two goods remains after some deletion, so its weight is at most $u/\beta$. A bundle worth more than $u/\beta+y$ therefore contains two goods with a weight above $y$. Agent $i$ has at most one such good, and each other agent has at most two. These are at most $2k-1$ goods, so
+\[
+\mu_i(S)\le\frac u\beta+y\le u\Bigl(\frac1\beta+\frac12\Bigr).
+\]
+Together with (a) this proves (b). For $n=2$ the factor $\alpha$ is the definition, and the last bound holds as well. \qed
+
+\subsection{The factors are best possible}
+
+Let first $n=3$. Let $M\ge1$ and $\;Y=M-\frac12$, $h=2M-\frac32$. For the first agent let the bundles have the weights
+\[
+A_1:\ \tfrac12,\tfrac12;\qquad A_2:\ h,\,Y;\qquad A_3:\ h,\,Y .
+\]
+She has the value $1$. With one other agent the best division is $\{h,\frac12\}$ and $\{Y,\frac12\}$, and it gives $\min\{2M-1,M\}=M$; the division $\{h,Y\},\{\frac12,\frac12\}$ gives $1$. The goods of all three can be divided into $\{h,\frac12\}$, $\{h,\frac12\}$ and $\{Y,Y\}$, each worth $2M-1$. So the allocation is exactly $1/M$-PMMS, and with $M=1/\alpha$ the factor for groups is at most $1/(2M-1)=\alpha/(2-\alpha)$.
+
+The largest good of another agent is $h$ or $Y$, and $h\ge Y$ for $M\ge1$. So the allocation is $\beta$-EFX for the first agent exactly if $2/\alpha-\frac32\le1/\beta$, that is, if
+\[
+\alpha\ge\alpha_0=\frac{4\beta}{3\beta+2}.
+\]
+Since $\alpha_0/(2-\alpha_0)=2\beta/(2+\beta)$, the example has the factor $\gamma$ for all $\alpha\ge\alpha_0$. For $\alpha<\alpha_0$ we use the example for $\alpha_0$, which is also $\alpha$-PMMS and has the factor $2\beta/(2+\beta)=\gamma$.
+
+The other agents get weights that make the allocation efficient: each gives the weight $B$ to her own two goods and $1$ to all others, except that one of the goods of weight $h$ has the weight $B+\delta$ for both, with $0<\delta<1$. If $B$ is large, the given allocation is the only one with the largest sum of values, and this good is a favorite of all agents. For $n>3$ we add agents with two goods each that have a small positive weight for all others and the weight $B$ for their owners. For $n=2$ let the other agent have two goods of the weight $M-\frac12$, with $M=1/\alpha$ for (a) and $M=\min\{1/\alpha,\,1/\beta+1/2\}$ for (b). \qed
+
+\subsection{Where the implication ends}
+
+\begin{proposition}[Agents who count more goods]\label{c152:three}
+For every $K\ge3$ there are three agents with positive weights, each of whom values a bundle by the sum of its $K$ largest weights, and a Pareto optimal allocation with EFX and PMMS that does not satisfy GMMS.
+\end{proposition}
+\begin{proof}
+The weights $6,2,3,3,1,2,4$ for the first agent are those of Example~4.4 of \citet{CaragiannisEtAl2019}. Let her bundle have the weight $6$, and let the two others have the weights $2,3,3$ and $1,2,4$. She has the value $6$. She cannot do better with one other agent, but the goods of all three can be divided into $\{6,1\}$, $\{4,3\}$ and $\{3,2,2\}$, which are worth $7$ each. Now fill each bundle up to $K$ goods with goods of weight $0$ and add a constant $C\ge2$ to all weights. Divisions in which all bundles have $K$ goods keep their comparison, and a bundle with fewer than $K$ goods does not help. With private weights as above the allocation is Pareto optimal.
+\end{proof}
+
+\begin{proposition}[Pairs that are not additive]\label{c152:weak}
+There are three agents with positive ranked pair-max valuations and a Pareto optimal allocation with EFX and PMMS that is only $1/2$-GMMS. If pairs may have arbitrary values that respect the ranking, no positive factor holds.
+\end{proposition}
+\begin{proof}
+Let the goods $y,\ell,x,a,a',t$ have the ranks $1,2,3,4,4,5$ for the first agent. A single good is worth a tenth of its rank. A pair is worth $2$ if it contains $t$, or if it contains $a$ or $a'$ and not $y$. All other pairs are worth $1$. This respects the ranking. The bundles are $\{x,y\}$, $\{a,a'\}$ and $\{t,\ell\}$. The first agent has the value $1$. With $\{a,a'\}$ she cannot form two pairs worth $2$, because $y$ would lie in one of them. With $\{t,\ell\}$ she cannot either, because one pair does not contain $t$. But $\{x,a\}$, $\{y,t\}$ and $\{a',\ell\}$ are worth $2$ each. The others have additive weights with a private value for their own two goods. Replacing $2$ by a large number gives the last statement.
+\end{proof}
+
+If a better good always raises the value of a pair strictly, PMMS and Pareto optimality again imply GMMS. This is proved in \Kn{152.2}, which also shows that the factor $1/2$ is best possible for a class of subadditive valuations. The two statements are compatible: the implication cannot be carried over to the limit when strict rankings approach rankings with ties, because the allocations that are Pareto optimal near the limit need not be so in the limit.
+
+Without efficiency the gap between pairs and groups can appear only at large groups.
+
+\begin{proposition}\label{c152:witness}
+For every $n\ge4$ there are $n$ agents with additive pair demand, $2n+1$ goods and a complete allocation with one bundle of three goods and all others of two that is EFX, satisfies PMMS and gives every agent her maximin share with respect to all $n$ agents, but violates GMMS; the smallest group for which it is violated has $n-1$ agents.
+\end{proposition}
+
+So no check of small groups replaces the full condition, even if all bundles but one are pairs. The instances are in \Kn{152.1}. They have other allocations that satisfy GMMS, and they are not counterexamples to existence.
+
+\section{Pareto improvements that keep every agent's value}\label{sec:ch153}
+
+Suppose that an allocation is fair but not efficient. It can be replaced by a Pareto optimal one in which nobody has less. Does this keep the maximin shares? For two agents yes. For three agents, half of the groupwise maximin share can always be kept, and no more. For four or more agents nothing can be guaranteed. All this holds for positive additive pair demand, even if the allocation at the start satisfies EFX and GMMS exactly.
+
+The reason is that an improvement gives other agents better goods, and the share of an agent is measured by the goods that the others hold. The chapter concerns the repair of a given allocation. In all examples below there is another complete allocation with EFX, GMMS and Pareto optimality; it gives less to somebody. Parts~II and~VII (Chapters~81 and~85) ask a different question, the completion of partial allocations, and Part~VIII shows in Chapters~121 and~148 that EFX completions of a partial allocation may fail to be efficient. For additive valuations, \citet[Section~5]{ChaudhuryEtAl2024} give a partial EFX allocation that no complete EFX allocation dominates; the question here is different, since the starting allocation is complete and Pareto optimality is required at the end.
+
+\subsection{Statement}
+
+We consider allocations $B$ that are Pareto optimal and satisfy $v_i(B_i)\ge v_i(A_i)$ for all $i$, where $A$ is given. We call them \emph{efficient improvements} of $A$. There is always one, since there are finitely many allocations. If $A$ is itself Pareto optimal, $B=A$ is allowed.
+
+\begin{theorem}[What an efficient improvement can keep]\label{c153:main}
+Let $n\ge2$ agents have positive additive pair demand, let $m>n$, and let $A$ be a complete allocation that is EFX and satisfies GMMS. The largest factor $\lambda$ such that each such $A$ has an efficient improvement that is $\lambda$-GMMS is
+\[
+\lambda=1\ \text{ for } n=2,\qquad \lambda=\tfrac12\ \text{ for } n=3,\qquad \lambda=0\ \text{ for } n\ge4,
+\]
+for every fixed number $m>n$ of goods. For $n\ge4$ this means that there are examples with arbitrarily small factors. If $m\le n$, every efficient improvement of $A$ is EFX and satisfies GMMS.
+\end{theorem}
+
+For $n=3$ the theorem says that some efficient improvement is $\frac12$-GMMS. Not every one needs to be, and it need not be EFX. The proof uses only that $A$ is EFX.
+
+\subsection{Two agents, and few goods}
+
+For two agents the share $\mu_i(\{1,2\})$ depends on the set of all goods only, and the values do not fall. So every complete improvement satisfies GMMS.
+
+Let $m\le n$, and let $A$ be complete and EFX. If some agent has nothing, no bundle has two goods, because all weights are positive. Otherwise all bundles have at least one good and hence exactly one. In both cases each agent has at most one good. An agent with a positive value keeps at least one good in an improvement, and there are as many such agents as goods. So all bundles have at most one good again, and EFX and GMMS hold.
+
+\subsection{Three agents: one half can be kept}
+
+\begin{proposition}\label{c153:half}
+Let three agents have positive additive pair demand, and let $A$ be a complete EFX allocation. Then $A$ has an efficient improvement that is $\frac12$-GMMS.
+\end{proposition}
+\begin{proof}
+For $m\le3$ this was shown above. Let $m\ge4$, and let $u_i=v_i(A_i)$. A good of agent $i$ is worth at most $u_i$ to her. A good of an agent with at least two goods remains after some deletion, so it is worth at most $u_i$ to $i$ as well. So only the good of another agent with a single good can be worth more than $u_i$ to $i$. If two such goods exist for agent $i$, both others have single goods. This can happen for one agent only, since otherwise all three would have single goods and $m=3$.
+
+Let $B$ be an efficient improvement with values $u_i'\ge u_i$. If $2u_i'<\mu_i(S)$ for a group $S$ of $k\ge2$ agents, the goods of the group can be divided into $k$ bundles worth more than $2u_i'$. Each of them contains a good worth more than $u_i'$ to $i$. So there are two such goods, and $i$ is the one exceptional agent; if there is no such agent, we are done. Call her $a$, and let $g$ and $h$ be the two goods. They are the bundles of the two others in $A$. Since there are only two, $k=2$.
+
+Now choose $B$ such that $u_a'$ is as large as possible. Suppose that $2u_a'<\mu_a(\{a,j\})$. Agent $a$ holds neither $g$ nor $h$, since they are worth more than $u'_a$. So both are in the bundle of $j$. One of them, say $g$, was the bundle of $j$ in $A$. Give $h$ to $a$ and leave all else unchanged. Agent $j$ still has $g$ and at least the value $u_j$, the third agent keeps her bundle, and $a$ has more than $u_a'$. An efficient improvement of this allocation is one of $A$ with a larger value for $a$, a contradiction.
+\end{proof}
+
+\begin{example}[One half is the limit]\label{c153:three}
+Let $0<\varepsilon<1$ and $H>2$, and let three agents have the weights
+\[
+\begin{array}{c|cccc}
+&g_1&g_2&g_3&g_4\\\hline
+\text{agent }1&1&1&\varepsilon&H\\
+\text{agent }2&1&10&5&10\\
+\text{agent }3&1&1&10&10
+\end{array}
+\]
+The allocation $\{g_1\},\{g_2,g_3\},\{g_4\}$ is EFX and satisfies GMMS. The values are $1$, $15$ and $10$. In an improvement agent~3 needs $g_3$ or $g_4$, and agent~2 needs two of $g_2,g_3,g_4$. So agent~1 has $g_1$ only. The only efficient improvement is
+\[
+\{g_1\},\quad\{g_2,g_4\},\quad\{g_3\},
+\]
+with the values $1$, $20$ and $10$. For agent~1 the goods of the first two agents can be divided into $\{g_4\}$ and $\{g_1,g_2\}$, so her share is $2$ and the factor is $\frac12$. The same allocation is only $1/H$-EFX. The allocation $\{g_4\},\{g_2\},\{g_1,g_3\}$ is EFX, satisfies GMMS and is Pareto optimal, but it gives less to agent~2.
+\end{example}
+
+For each larger number of goods further goods of small weight are added and given to agent~1, and the weights are changed slightly; the factor is again at most $\frac12$ (\Kn{153.1}, Section~3).
+
+\subsection{Four or more agents: nothing can be kept}
+
+\begin{proposition}\label{c153:zero}
+Let $n\ge4$ and $H>2$. There are $n$ agents with positive additive pair demand, $n+1$ goods and a complete allocation with EFX and GMMS such that each efficient improvement is at most $1/H$-GMMS.
+\end{proposition}
+\begin{proof}
+Let the goods be $g$, $x$, $\ell$, $h_1$, $h_2$ and $z_5,\dots,z_n$. Agent~1 gives the weight $H$ to $h_1$ and $h_2$, and $1$ to all others. Agent~2 gives $10$ to $h_1$ and $h_2$, $1$ to $g$, and $6$ to all others. Agents $3,\dots,n$ give $1$ to $g$ and $10$ to all others. At the start agent~1 has $\{g\}$, agent~2 has $\{x,\ell\}$, and agents $3,\dots,n$ have $\{h_1\}$, $\{h_2\}$, $\{z_5\},\dots,\{z_n\}$.
+
+The only bundle with two goods is $\{x,\ell\}$, and its goods are worth $1$ to agent~1 and $10$ to agents $3,\dots,n$. So the allocation is EFX. Leave out the other agents with single goods. Then agents $1,3,\dots,n$ are covered by Lemma~\ref{t:single}(b), and for agent~2 nobody else remains. So GMMS holds.
+
+In an improvement each of the agents $3,\dots,n$ needs one of the $n$ goods other than $g$, and agent~2 needs two of them, since she has to keep the value $12$. These are $n$ goods, so agent~1 has exactly $g$. Agents $3,\dots,n$ value all other goods equally. So agent~2 has $\{h_1,h_2\}$ in every efficient improvement. The goods of the first two agents can then be divided into $\{h_1\}$ and $\{h_2,g\}$. They are worth at least $H$ to agent~1, who has the value $1$.
+\end{proof}
+
+Here $\{h_1\}$ for agent~1, $\{h_2\}$ for agent~2, $\{g,x\}$ for agent~3 and single goods for the others is a Pareto optimal allocation with EFX and GMMS. Agent~2 has less there than at the start. The version with any number of goods above $n+1$ is in \Kn{153.1}, Section~5. With Proposition~\ref{c153:half} and Example~\ref{c153:three} this proves Theorem~\ref{c153:main}.
+
+\subsection{Values that are not additive}
+
+The bound $\frac12$ for three agents uses only that a pair is worth at most the sum of its two goods. So it holds for all positive pair-max valuations with $v_i(g,h)\le v_i(g)+v_i(h)$. Without this condition nothing can be kept for three agents either: in Example~\ref{c153:three} let all pairs with $g_4$ and the pair $\{g_1,g_2\}$ be worth $H$ to agent~1, and let every other pair be worth as much as its better good. Then her share after the improvement is $H$ and her value is $1$. The details, and examples for every $m\ge4$, are in \Kn{153.1}.
+
+\section{A common strict ranking of the goods: fairness, Pareto optimality, and a matching test for EFX}\label{sec:ch154}
+
+All agents rank the single goods in the same strict order, and all valuations are positive and \emph{additive top-two}: each agent values a bundle at the sum of her two best goods. Nothing here concerns additive valuations, for which all goods of a bundle count. The sizes of the values may differ from agent to agent. For every number of agents and goods we show that there is an allocation that is PMMS, GMMS and Pareto optimal. EFX cannot always be added. We show that it can be added exactly if a certain bipartite graph has a perfect matching, and this is tested in polynomial time. Ties in the common ranking are not treated, and nothing is said about agents who rank the goods differently.
+
+Part~VIII, Chapter~140, shows that under a common ranking, with ties allowed, an EFX and GMMS allocation always exists, without efficiency. Part~IV, Corollary~IV.19.2, contains the existence of EFX alone. Part~VIII, Chapter~145, treats truthful rules for a public ranking. This chapter adds Pareto optimality, and it says when the three properties hold together.
+
+\subsection{Statements}
+Let the valuations be additive top-two. Let $w_i(g)>0$ be the value of good $g$ to agent $i$. The goods are $g_1,\dots,g_m$, and $w_i(g_1)>w_i(g_2)>\dots>w_i(g_m)$ for every $i$. The value $v_i(S)$ is the sum of the two largest weights in $S$, or the only one if $|S|=1$. These are the additive top-two valuations, which Section~\ref{sec:terms} calls additive pair demand.
+
+Let $m\ge n$ and $t=\max\{0,2n-m\}$. The \emph{slots} are $n$ bundles that are formed from the best $\min\{m,2n\}$ goods:
+\begin{equation}\label{c154:slots}
+\{g_1\},\dots,\{g_t\}\qquad\text{and}\qquad \{g_j,\,g_{2n+1-j}\}\quad(t<j\le n).
+\end{equation}
+So the best of the remaining goods is joined with the worst, the second best with the second worst, and so on. In the \emph{slot graph} an agent $i$ is joined to every slot with one good, and to a slot with two goods if this pair is worth at least $w_i(g_{t+1})$ to her. The good $g_{t+1}$ is the best good that lies in a pair.
+
+\begin{theorem}[Fairness and efficiency under a common strict ranking]\label{c154:main}
+\begin{itemize}
+\item[(a)] For positive additive top-two valuations with a common strict ranking, and for all $n$ and $m$, there is a complete allocation that is PMMS, GMMS and PO.
+\item[(b)] Let $m\ge n$. The following are equivalent: there is a complete allocation that is EFX, PMMS and PO; there is one that is EFX, GMMS and PO; the slot graph has a perfect matching.
+\item[(c)] If $m\le n+1$, there is a complete allocation that is EFX, GMMS and PO.
+\end{itemize}
+For rational weights the test in (b) and both allocations are computed in polynomial time.
+\end{theorem}
+
+Part (a) says that for additive top-two valuations with a common strict ranking the two maximin share conditions never conflict with efficiency. Part (b) says that EFX is the only obstacle, and it reduces this obstacle to a matching between agents and $n$ fixed bundles.
+
+\begin{example}[The test can fail]\label{c154:fail}
+Let all agents have the same additive top-two valuation with different weights, $n\ge2$ and $m=n+2$. Let each of $n-1$ goods be worth more than twice as much as each of the other three goods. In an EFX allocation every one of the $n-1$ large goods is the only good of its owner, since an agent without a large good has at most the two best of the three small ones. So the last agent has all three small goods. Giving the worst of them to somebody else improves the allocation, and hence no allocation is EFX and PO. In the slot graph the good $g_{t+1}$ is large, and a pair of two small goods is worth less to everybody.
+\end{example}
+
+For positive additive top-two valuations, even identical ones, EFX and Pareto optimality can be incompatible at $m=n+2$. This does not contradict \citet{PlautRoughgarden2020}, whose positive result for identical valuations requires nonzero marginal values; a third good has marginal value zero here when it is not among the best two.
+
+The result is special to top-two valuations: \citet{FeldmanNissan2026} give three agents with additive valuations and the same strict ranking for whom no PMMS allocation exists. The opposite pairs used here appear in their Lemma~4.1. \citet[Section~6]{ByrkaEtAl2025} show that agents with additive top-two valuations always have a PMMS allocation. GMMS is due to \citet{BarmanEtAlGMMS2018}.
+
+\subsection{Every assignment of the slots is GMMS}
+\begin{lemma}\label{c154:gmms}
+Let $m\ge n$. Give the slots to the agents in any way, and the goods $g_{2n+1},\dots,g_m$, if there are any, to arbitrary agents. The allocation is GMMS, and therefore PMMS.
+\end{lemma}
+\begin{proof}
+We use the following fact. If $2k$ goods are divided into $k$ pairs, the smallest value of a pair to agent $i$ is largest for the opposite pairing. To see this, take the best good $a$ and the worst good $z$. If they are paired with $a'$ and $z'$, form $\{a,z\}$ and $\{a',z'\}$ instead. Both new pairs are worth at least as much as $\{z,z'\}$. Repeat this with the remaining goods.
+
+Consider a set of $k$ agents that contains $i$, and suppose that their goods can be divided into $k$ bundles each of which is worth more to $i$ than her own bundle.
+
+\step{No slots with one good ($m\ge2n$).} The goods of the $k$ slots are the best $2k$ goods of the $k$ agents. Choose at most two best goods from each of the $k$ bundles, fill up to $k$ disjoint pairs, and replace the $j$th best of the chosen goods by the $j$th best good of the slots. No pair loses value. The $k$ slots themselves are the opposite pairing of their goods. Hence one of the new pairs is worth at most as much as the worst slot, and so at most as much as the own slot of $i$. This is a contradiction.
+
+\step{Agent $i$ has a slot with two goods, and $m<2n$.} Let $e$ of the $k$ slots have one good. Leave out every bundle that contains one of these $e$ goods. At least $k-e$ bundles remain, and they are formed from the $2(k-e)$ goods of the other slots. The argument of the first step applies to them.
+
+\step{Agent $i$ has a slot with one good.} Let $e$ of the other $k-1$ agents have a single good that is better. Leave out the bundles with these goods. At least $k-e$ bundles remain. All their goods are worth at most the good of $i$, so each bundle needs two goods. But only $1+2(k-e-1)=2(k-e)-1$ goods are left at most.
+\end{proof}
+
+\subsection{An efficient assignment of the slots is Pareto optimal}
+\begin{proposition}\label{c154:po}
+Let $m\ge n$. If an assignment of the slots is Pareto optimal among all assignments of the slots, then it is, with any distribution of the goods $g_{2n+1},\dots,g_m$, Pareto optimal among all complete allocations.
+\end{proposition}
+This is the main step. It allows us to look only at the $n!$ assignments of fixed bundles, and among these an assignment with the largest sum of values is Pareto optimal.
+
+\begin{proof}
+Suppose that an allocation dominates the given one. Then there is also a Pareto optimal allocation $Y$ that does. All its bundles are nonempty.
+
+\step{The goods that count in $Y$.} If some agent had at most one good while another had three or more, a good outside the two best of the latter could be moved to the former, who would gain. So for $m<2n$ all bundles of $Y$ have one or two goods, and exactly $t$ have one. For $m\ge2n$ all bundles have at least two goods. In this case keep only the two best goods of each bundle. The kept goods are $g_1,\dots,g_{2n}$. Otherwise a good that is not kept would be better than a kept good of another agent, who would gain from receiving it.
+
+\step{Two ends of a slot.} For $1\le j\le n$ call $R_j=g_j$ the upper end and $L_j=g_{2n+1-j}$ the lower end of slot $j$. For $j\le t$ the lower end does not exist as a good, and we use an empty place for it. In $Y$ we add an empty place to each bundle with one good. If such a good is $g_j$ with $j\le t$, we add $L_j$; the remaining empty places are distributed arbitrarily. Now $Y$ is a division of the $2n$ ends into pairs. A large index means a worse upper end, but a better lower end. We call a pair
+\begin{itemize}
+\item \emph{old} if it is $\{R_j,L_j\}$ for some $j$;
+\item \emph{bad with interval $[k,j]$} if it is $\{R_j,L_k\}$ with $k<j$;
+\item \emph{bad with interval $[\min\{a,b\},n]$} if it is $\{L_a,L_b\}$ with $a\ne b$.
+\end{itemize}
+Every agent strictly prefers each slot whose number is in the interval of a bad pair to this pair. For $\{R_j,L_k\}$ and $k\le r\le j$, slot $r$ has an upper end and a lower end that are at least as good, and not both are equal, because two empty places $L_j,L_k$ with $k<j$ cannot occur here by our choice. For $\{L_a,L_b\}$ and $r\ge\min\{a,b\}$, the good $R_r$ is better than both ends, and $L_r$ is at least as good as the worse one.
+
+\step{Every slot is old or covered.} We claim that every number $r$ for which slot $r$ is not a pair of $Y$ lies in the interval of a bad pair. Suppose not. Consider $L_1,\dots,L_r$. None of them is paired with another lower end, since the interval of such a pair would contain $r$. So each $L_k$ with $k\le r$ is paired with some $R_j$. If $j\ge r$, then either $k<j$ and the interval $[k,j]$ contains $r$, or $k=j=r$ and slot $r$ is a pair of $Y$. Both are excluded. So $r$ lower ends are paired with different upper ends among $R_1,\dots,R_{r-1}$, which is impossible.
+
+\step{A trading cycle.} Let $S$ be the set of agents who have an old or a bad pair in $Y$. Draw an arrow from $i\in S$ to $j\in S$ if $i$ has an old pair in $Y$ and it is the slot that was given to $j$, or if $i$ has a bad pair and the number of the slot of $j$ is in its interval. Since $Y$ dominates the given assignment, an arrow $i\to j$ means that $i$ likes the slot of $j$ at least as much as her own slot, and strictly more if her pair in $Y$ is bad. By the last step every agent of $S$ has an incoming arrow. If there is an agent with a bad pair, start with her and go backwards along arrows until an agent is repeated. This gives a directed cycle from which a path leads to her. An agent with an old pair has at most one outgoing arrow. So a cycle that consists of such agents only has no arrow that leaves it, and the starting agent is not on it. Hence the cycle contains an agent with a bad pair. Exchanging the slots along it harms nobody and helps this agent, against the assumption on the assignment. If no agent has a bad pair, all pairs of $Y$ are old. Then $Y$ is an assignment of the slots that dominates the given one, again a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{c154:main}(a)]
+For $m\ge n$ take the assignment of the slots with the largest sum of values. Lemma~\ref{c154:gmms} and Proposition~\ref{c154:po} apply. For $m<n$ give the goods to different agents such that the sum of the values is largest. A dominating allocation needs at least $m$ agents with a good, so it again gives every good to a different agent. In a group of $k$ agents there are at most $k$ goods, and $k$ bundles that are all worth more to $i$ than her own good would be $k$ single goods, one of which is her own.
+\end{proof}
+
+\subsection{When EFX can be added}
+\begin{proof}[Proof of Theorem~\ref{c154:main}(b) and (c)]
+\step{The matching is necessary.} Let $A$ be complete, EFX, PMMS and PO. No bundle is empty: if an agent had no good, some other agent would have two or more goods because $m\ge n$, and EFX would fail. As in the last proof, for $m<2n$ there are exactly $t$ bundles with one good and the others have two; for $m\ge2n$ the two best goods of the bundles are together $g_1,\dots,g_{2n}$. We show that these bundles, reduced to their two best goods, are the slots.
+
+Let $m<2n$. An agent with one good accepts, by EFX, each single good of every pair. So the single goods are better than all goods in pairs, and they are $g_1,\dots,g_t$. Now take two bundles with two or more goods, with the two best goods $a,b$ and $a',b'$. If $a$ were better than $a'$ and $b$ better than $b'$, the owner of the second bundle would prefer both $\{a,b'\}$ and $\{a',b\}$ to her own bundle, against PMMS. So if we order the pairs by their better good, from best to worst, the worse goods are ordered from worst to best. The worst of the better goods is still better than its partner, and this partner is the best of the worse goods. So all better goods are ranked before all worse goods, and the pairs are the opposite ones in~(\ref{c154:slots}).
+
+Finally, let agent $i$ have a pair. If $g_{t+1}$ is in her pair, it is worth at most as much as the pair. If not, it is exposed when the other good of its bundle is deleted, and EFX gives $v_i(A_i)\ge w_i(g_{t+1})$. So $A$ gives a perfect matching of the slot graph.
+
+\step{The matching is sufficient.} Take a perfect matching. Among all assignments of the slots in which every agent has at least her value in the matching, choose one with the largest sum of values. It is Pareto optimal among the assignments of slots. Every agent with a pair still has at least the value of $g_{t+1}$, also if she had one of the better goods $g_1,\dots,g_t$ in the matching. Every agent with one good has a better good than all goods in pairs. So for $m\le2n$ the allocation is EFX. Let $m>2n$. Draw an arrow from $i$ to $j$ if $i$ prefers the slot of $j$ to her own. There is no directed cycle, because an exchange along it would be an improvement. So there is an agent $s$ to whom no arrow leads. She receives all goods $g_{2n+1},\dots,g_m$. These goods are worse than every good in a slot, so for the others the value of her bundle does not change, and everybody accepts the whole bundle. The other bundles have two goods and are accepted after a deletion. By Lemma~\ref{c154:gmms} and Proposition~\ref{c154:po} the allocation is GMMS and PO.
+
+\step{At most $n+1$ goods.} For $m=n$ all slots have one good. For $m=n+1$ and $n\ge2$ there is one pair, which consists of the two worst goods; $g_{t+1}$ belongs to it, so everybody is joined to it. For $n=1$ there is nothing to show. For $m<n$ all bundles in the proof of (a) have at most one good, and EFX holds.
+
+\step{Running time.} Both steps use a bipartite matching, a matching of maximum weight with lower bounds on the edges, and a search for a cycle in a graph with $n$ vertices.
+\end{proof}
+
+\begin{remark}[Values of pairs that are not sums]\label{c154:nonlinear}
+The proofs compare bundles only good by good. They hold for all strictly ranked pair-max valuations of Section~\ref{sec:terms} with the same strict ranking. They do not extend to ties. If two slots are worth the same to an agent, a bad pair need not be worse than a slot, and the trading cycle may bring no gain. We do not claim that the theorem fails with ties. The details are in \Lsupp{154.1}.
+\end{remark}
+
+\section{Two personal values: PMMS, GMMS and Pareto optimality}\label{sec:ch155}
+
+Each agent has only two different values for single goods, a high one and a low one. The two values and the set of high goods are personal. A bundle is worth the sum of its two best goods. We show that there is always an allocation that is PMMS, GMMS and Pareto optimal. The same is shown if there is, in addition, one good that is the favorite of all agents and may be worth more than the high value of each of them; for fewer than $2n$ goods this favorite has to be unique for every agent. EFX is a different matter: it holds only in the cases that are named below, and in general it is not compatible with Pareto optimality. The proofs take an allocation that maximizes a suitable sum and show that any violation could be used for an improvement.
+
+Part~IV, Chapter~50, constructs EFX allocations for two personal values under any common cap on the number of goods that count, without efficiency. Chapter~\hyperref[sec:ch150]{150} gives EFX and GMMS, without efficiency, for a common favorite and two personal values for the other goods. For additive valuations with two personalized values, \citet{DavidiukIgnatiev2026} prove that EFX and Pareto optimal allocations exist; the valuations here count only the best two goods, and the conclusion is PMMS, GMMS and Pareto optimality. See also Part~VI, Chapter~74. \citet[Section~6]{ByrkaEtAl2025} prove the existence of PMMS allocations for pair demand, without efficiency.
+
+\subsection{Statements}
+Let $w_i(g)>0$ be the value of good $g$ to agent $i$; $v_i(S)$ is the sum of the two largest weights in $S$, or the only one if $|S|=1$ (additive top-two valuations, called additive pair demand in Section~\ref{sec:terms}).
+
+\begin{theorem}[Two personal values]\label{c155:main}
+Let every agent $i$ have numbers $b_i\ge c_i>0$ with $w_i(g)\in\{b_i,c_i\}$ for all $g$. For all $n$ and $m$ there is a complete allocation that is PMMS, GMMS and PO. If $b_i\le2c_i$ for all $i$, it is also EFX.
+\end{theorem}
+
+\begin{theorem}[A common favorite and two personal values]\label{c155:top}
+Let $p$ be a good, and let every agent $i$ have numbers $h_i\ge b_i\ge c_i>0$ with $w_i(p)=h_i$ and $w_i(g)\in\{b_i,c_i\}$ for $g\ne p$.
+\begin{itemize}
+\item[(a)] If $m\ge2n$, there is a complete allocation that is PMMS, GMMS and PO. It maximizes a sum of the $v_i$ with positive weights, and for rational input it is found in polynomial time.
+\item[(b)] If $m\le2n-1$ and $h_i>b_i$ for all $i$, there is a complete allocation that is PMMS, GMMS and PO.
+\item[(c)] If $m\le n+1$ and $h_i>b_i$ for all $i$, there is a complete allocation that is EFX, PMMS, GMMS and PO.
+\end{itemize}
+\end{theorem}
+
+So for a favorite that is unique for every agent, PMMS, GMMS and PO are compatible for every number of goods. In Theorem~\ref{c155:main} and in parts (b) and (c) we prove existence only and give no efficient algorithm.
+
+\begin{remark}[Why EFX is not claimed]\label{c155:noefx}
+Let all agents have the same additive top-two valuation with two values $b>2c$, and let exactly $n-1$ of $m\ge n+2$ goods be high, $n\ge2$. In an EFX allocation every high good is the only good of its owner, since an agent without a high good has at most $2c<b$. So the last agent has at least three low goods, and giving one of them away is an improvement. Hence no allocation is EFX and PO. The argument is the same if one of these high goods is a common favorite and is worth a little more than $b$. So Theorem~\ref{c155:top}(c) does not extend to $m=n+2$.
+\end{remark}
+
+\subsection{Scores}
+We use the score of Section~\ref{t:groups}. For an observer $i$ whose two best goods have the weights $x\ge y$, a good of weight above $x$ has two \emph{points}, a good of weight in $(y,x]$ has one, and the others have none; if $i$ has one good only, every good of weight at most $x$ has one point. Her own bundle has at most one point. If every other bundle has at most two points, and this holds for every observer, the allocation is GMMS, and so PMMS, by Lemma~\ref{t:count}.
+
+\subsection{Proof of Theorem~\ref{c155:main}}
+If $m\le n$, give the goods to different agents such that the sum of the values is largest. Then EFX and GMMS are clear, and a dominating allocation would again give every good to a different agent. Let $m>n$.
+
+We call a good \emph{high for $i$} if $b_i>c_i$ and it has the value $b_i$, and otherwise \emph{low for $i$}. For an agent with $b_i>c_i$ define
+\[
+f_i(c_i)=0,\quad f_i(2c_i)=2,\quad f_i(b_i+c_i)=3,\quad f_i(2b_i)=4,\qquad
+f_i(b_i)=\begin{cases}3/2&\text{if }b_i<2c_i,\\ 2&\text{if }b_i=2c_i,\\ 5/2&\text{if }b_i>2c_i.\end{cases}
+\]
+For $b_i=c_i$ let $f_i(c_i)=2$ and $f_i(2c_i)=3$. In all cases $f_i$ is strictly increasing in the value. We say that a bundle is of type $L$, $H$, $LL$, $HL$ or $HH$ for its owner.
+
+\step{The choice.} If $m\le2n$, consider all complete allocations in which every bundle has one or two goods. If $m>2n$, consider all ways to give exactly two goods to every agent and leave the rest aside. Among these maximize $\sum_if_i(v_i(A_i))$, and among the maximizers minimize the sum of the squares of the numbers of goods that are high for their owners.
+
+\step{An agent with one low good.} Let $i$ have only one good, low for her, and suppose that a bundle of two goods of $j$ contains a good $a$ that is high for $i$. Give $a$ to $i$. She gains $3$. Agent $j$ loses at most $5/2$ from $HH$, $2$ from $LL$, $1$ if $b_j=c_j$, and $3-f_j(b_j)\le3/2$ from $HL$ if she keeps the high good. All this contradicts the choice. In the remaining case $j$ would keep only her low good and lose $3$. Then give her low good to $i$ instead. Agent $i$ gains at least $2$, and $j$, who keeps her high good, loses at most $3/2$. This is again a contradiction. So an agent with one good values every good of a pair at most as much as her own good.
+
+\step{An agent with two low goods.} Let $i$ be of type $LL$ with $b_i>c_i$, and suppose that both goods of a pair of $j$ are high for $i$. If one of them is low for $j$, exchange it with a good of $i$. Agent $i$ gains $1$ and $j$ loses nothing, a contradiction. Otherwise $j$ is of type $HH$. Exchange one of her goods with a good of $i$. Agent $i$ gains $1$ and $j$ loses at most $1$. So both are of type $HL$ now, the sum is unchanged, and the sum of squares has fallen from $0+4$ to $1+1$, a contradiction. So every pair contains at most one good that is high for $i$.
+
+\step{The remaining goods for $m>2n$.} A good that is left over is worth to each agent at most as much as her worse good, since an exchange would otherwise raise the sum. There is no cycle of agents each of whom prefers the pair of the next one, because moving the pairs along it would raise the sum. So some agent's pair is not preferred by anybody. She receives all goods that are left over. Nobody's own value changes, and everybody still accepts this large bundle as a whole. Indeed an agent of type $HL$ accepts a high and a low good, an agent of type $LL$ sees no high good in the pair, and the goods that are added are low for both.
+
+\step{Fairness.} We use Lemma~\ref{t:count}. The goods that were left over have no points. An agent with one good has one point herself and sees at most one point in each good of a pair, and at most two in a single good. For type $HH$ no good has a point. For type $HL$ a high good has one point, and a low good none. For type $LL$ only high goods have points, two each, and every pair has at most one of them. If $b_i=c_i$, there are no points for an agent with two goods. So the allocation is GMMS and PMMS.
+
+\step{Efficiency.} Let $Y$ dominate the allocation, and let $Y$ be Pareto optimal. All bundles of $Y$ are nonempty. If a bundle of one good and a bundle of three or more goods occurred together, moving a good would improve $Y$. So for $m\le2n$ all bundles of $Y$ have one or two goods, and for $m>2n$ all have at least two. In the latter case keep the two best goods of each. Then $Y$ belongs to the set from which we chose and has a larger sum, a contradiction.
+
+\step{EFX.} A bundle with three or more goods is accepted as a whole. An agent with one good accepts every good of a pair. An agent with two goods has at least $2c_i$, and this is at least $b_i$ if $b_i\le2c_i$. This proves the last statement.\qed
+
+\subsection{A common favorite and at least $2n$ goods}
+\begin{proof}[Proof of Theorem~\ref{c155:top}(a)]
+Multiply the values of agent $i$ by $1/(b_i-c_i)$ if $b_i>c_i$. Then a high good exceeds a low one by $1$. If $b_i=c_i$, all goods except $p$ are low for $i$. Let $r_i$ be the value of $p$ minus the low value, after the scaling. Consider all ways to give exactly two goods to every agent such that $p$ is given away, and leave the rest aside. The sum of the values is a constant plus $r_j$, for the owner $j$ of $p$, plus the number of goods other than $p$ that are high for their owners. Choose an owner $j$ of $p$ and an assignment for which this sum is largest. Among the assignments with this $j$ that have the largest sum let, first, the second good of $j$ be low for $j$ if this is possible, and, second, let the sum of the squares of the numbers of high goods of the other agents be as small as possible.
+
+\step{The second good of $j$.} It is low for every other agent $i$ who has a low good. Otherwise exchange the two goods. Agent $i$ gains $1$, and $j$ loses at most $1$. By the choice she loses exactly $1$, so her second good was high and is low now, against the first rule for ties.
+
+\step{An agent with two low goods.} Let $i\ne j$ have two low goods. Then no other agent $k\ne j$ has two goods that are both high for $i$. Otherwise exchange one of them with a good of $i$, and take one that is low for $k$ if there is one. Agent $i$ gains $1$. By the choice $k$ loses $1$, so both her goods were high for her, and the sum of squares falls from $0+4$ to $1+1$, against the second rule.
+
+\step{Fairness and efficiency.} A good that is left over is worth to each agent at most as much as her worse good, as before. Give the goods that are left over to arbitrary agents; no own value changes, and these goods have no points. For agent $j$ no good is better than $p$, so each other good has at most one point, and her own second good has none. For another agent, $p$ has at most two points. If she has two high goods, no good except $p$ has a point. If she has a high and a low good, high goods have at most one point, and the second good of $j$ is low and has none. If she has two low goods, high goods have two points, a bundle without $p$ has at most one of them, and the second good of $j$ has none. So every bundle has at most two points and the own bundle at most one, and Lemma~\ref{t:count} applies.
+
+For $m\ge2n$ every allocation in which an agent has fewer than two goods can be improved by moving a good that does not count for its owner. So the largest weighted sum over all complete allocations is reached with at least two goods for everybody, and it is the sum that we have chosen. An allocation that maximizes a sum with positive weights is PO.
+
+\step{Running time.} For each of the $n$ possible owners of $p$ we need an assignment of maximum weight of the other goods to $2n-1$ places, with two rules for ties. These are min-cost flow problems with convex costs, and the $n$ results are compared.
+\end{proof}
+
+\subsection{A common unique favorite and $n+1$ goods}
+\begin{proof}[Proof of Theorem~\ref{c155:top}(c)]
+For $m\le n$ proceed as in the proof of Theorem~\ref{c155:main}. Let $m=n+1$, $n\ge2$. Consider the allocations in which $p$ is the only good of its owner, one agent has two of the other goods, and all others have one. Extend each $f_i$ to an increasing function that is also defined at $h_i$, and choose an allocation with the largest sum of the $f_i$.
+
+The step for an agent with one low good in the proof of Theorem~\ref{c155:main} does not move $p$, so it applies: every agent with one good accepts both goods of the pair. There is only one pair, so the allocation is EFX. For the owner of the pair every other bundle is a single good with at most two points, and for the others each good of the pair has at most one point. So the allocation is GMMS and PMMS.
+
+Let $Y$ be a Pareto optimal allocation that dominates it. All its bundles are nonempty, and as before it has one pair and $n-1$ single goods. If $p$ is a single good in $Y$, then $Y$ belongs to our set and has a larger sum, a contradiction. Let $p$ be in the pair of $Y$. The old owner $P$ of $p$ must have this pair, because a single good other than $p$ is worth less than $h_P$ to her. Move the second good of the pair to another agent. Then $P$ has $h_P$ as at the beginning, the other agent gains strictly, and nobody else has less than in $Y$. This allocation belongs to our set and has a larger sum than the chosen one, a contradiction.
+\end{proof}
+
+\subsection{A common unique favorite and fewer than $2n$ goods}
+We give the proof of Theorem~\ref{c155:top}(b) with its counting steps; the exchanges are written out in \Lsupp{155.3}. Let $n<m<2n$ and $k=m-n$. As above, every Pareto optimal allocation in which all bundles are nonempty has $k$ pairs and $n-k\ge1$ single goods. Let $D$ be the set of agents with $b_i>c_i$ and $b_i\ge2c_i$. For them two low goods are worth at most one high good. Let $r$ be the largest number of agents of $D$ to whom one can give different goods that are high for them, one to each. So in no allocation do more than $r$ agents of $D$ have a high good other than $p$.
+
+We consider allocations in which $p$ is the only good of its owner $P$ and all bundles have one or two goods. If $r=|D|$, we require that every agent of $D$ other than $P$ has a high good. If $r<|D|$, we require that $P\in D$ and that exactly $r$ other agents of $D$ have a high good. Such allocations exist: start with a largest matching of agents of $D$ to high goods, let $P$ be an agent without a partner if $r<|D|$, and distribute the other goods. Choose one with the largest sum of the $f_i$, where $f_i$ is extended to $h_i$, and among these one with the smallest sum of squares as in the proof of Theorem~\ref{c155:main}.
+
+\step{Fairness.} The exchanges in the proof of Theorem~\ref{c155:main} can be used here as well. They do not move $p$. They never take the last high good from an agent of $D$: in the one case where this could happen, the agent gives her low good instead. And the number of agents of $D$ with a high good cannot rise above $r$. So the same bounds hold for all bundles without $p$. The single good $p$ has at most two points for everybody, and for $P$ all other goods have at most one point. By Lemma~\ref{t:count} the allocation is GMMS and PMMS. If $r=|D|$, every pair is worth more to its owner than each single good except $p$, and the allocation is also EFX.
+
+\step{Efficiency for $r=|D|$.} Let $Y$ be a Pareto optimal allocation that dominates the chosen one. An agent who had a pair cannot have a single good other than $p$ in $Y$, by the remark just made. If $p$ is in a pair of $Y$, then $P$ has a pair in $Y$, since $h_P$ is more than every other single good is worth to her. The number of pairs is $k$ in both allocations, so some agent who had a pair now has a single good, and this good is not $p$, a contradiction. So $p$ is a single good in $Y$. If it still belongs to $P$, the agents with pairs are the same as before. If it belongs to another agent $J$, then $P$ now has a pair, and by counting $J$ had one. In both cases every agent of $D$ without $p$ has a high good in $Y$: an agent of $D$ who keeps a single good, or a pair, cannot replace a high good by low ones without a loss, and $P$, if she belongs to $D$, needs a high good because $2c_P\le b_P<h_P$. So $Y$ belongs to our set and has a larger sum, a contradiction.
+
+\step{Efficiency for $r<|D|$.} Let $Y$ be as before. Let $S$ be the set of agents other than $P$ who had a single good and have a pair in $Y$, and let $T$ be the set of agents who had a pair and have a single good in $Y$. An agent of $T$ who has a single good other than $p$ in $Y$ had two low goods and belongs to $D$, and she now has a high good. So she is counted newly. An agent of $D$ who had a high good and has lost it, without receiving $p$, had a single good and now has a pair of two low goods with $b_i=2c_i$; so she belongs to $S$. If $P$ has lost $p$, she has a pair with a high good, since $2c_P\le b_P<h_P$. We count the agents of $D$ who have a high good other than $p$ in $Y$.
+\begin{itemize}
+\item If $p$ is still the single good of $P$, then $|T|=|S|$, and the number is at least $r+|T|-|S|=r$.
+\item If $p$ is the single good of $J\ne P$, then $|T|=|S|+1$. The number is at least $r+2-\alpha-\beta$, where $\alpha=1$ if $J$ had a pair, $\beta=1$ if $J$ belongs to $D$ and had a high good, and both are $0$ otherwise.
+\item If $p$ is in a pair, then $|T|=|S|+1$, and the number is at least $r+1$. If the owner $J$ of this pair is not $P$, she may have lost a high good without belonging to $S$, but then $P$ is counted newly.
+\end{itemize}
+The number cannot exceed $r$. So the third case is impossible, and in the second case $\alpha=\beta=1$, so the new owner $J$ of $p$ belongs to $D$. In the first two cases the number is exactly $r$, and $Y$ belongs to our set and has a larger sum, a contradiction.
+
+For $m\le n$ proceed as in the proof of Theorem~\ref{c155:main}. This proves Theorem~\ref{c155:top}(b).\qed
+
+If the favorite is not unique, its old owner may give it up for another single good, and the count of pairs in the last proof breaks down. We do not claim Theorem~\ref{c155:top}(b) in this case. Theorem~\ref{c155:main} and its proof are in \Lsupp{155.1}, and part~(a) is in \Lsupp{155.2}.
+
+\section{Completing a partial allocation without loss: compensation, lexicographic preferences, and blocks}\label{sec:ch156}
+
+A partial EFX allocation, the \emph{seed}, is given. It is to be completed such that the result is EFX and no agent has less than in the seed. We then say, as in Section~\ref{sec:terms}, that the seed is completed \emph{without loss}. The goods of the seed may change their owners; only the values are kept. In general this is not possible \citep{ChaudhuryEtAl2024}. The chapter has three parts. The first gives a condition on the differences between the valuations under which every seed can be completed without loss. The second shows that under strict lexicographic preferences every seed can be completed without loss in such a way that the result is also Pareto optimal. The third lets the agents compare bundles block by block, and it finds how large the blocks may be: the answer depends on whether Pareto optimality is demanded, whether the order of the blocks is common, and whether ties are allowed.
+
+None of the negative examples is an example without an EFX allocation. In each of them a complete EFX allocation exists, and it is given.
+
+\citet{PrakashIgarashiVaish2024} study completion when the goods already assigned cannot move; here only the utilities are kept and goods may move. Part~II, Chapter~8, Part~VII, Chapters~81 and~85, and Part~VIII, Chapter~148, treat completions without loss under other assumptions. The relation to Part~IV, Chapter~41, is explained in Section~\ref{c156:dc}. As in Part~VII, a \emph{cut} of a bundle is the bundle without one of its goods, $\rho_i(B)$ is the greatest value of a cut of $B$ to agent $i$, and an agent \emph{wants} a bundle that is worth more to her than her own, and \emph{accepts} it otherwise.
+
+\subsection{Compensation between disjoint bundles}\label{c156:dc}
+\begin{definition}\label{c156:def}
+Normalized monotone valuations satisfy \emph{compensation} if for every ordered pair of agents $i\ne j$ and all disjoint bundles $W,Z$
+\begin{equation}\label{c156:eqdc}
+v_j(W)>v_j(Z)\quad\Longrightarrow\quad v_i(W)>v_j(Z)\ \text{ or }\ v_i(Z)\ge v_j(Z).
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Completion under compensation]\label{c156:comp}
+Let the valuations be normalized, monotone and satisfy compensation. Then every seed has a completion without loss, for every number of agents and goods.
+\end{theorem}
+
+The condition is the disjoint-level separation of Definition~IV.41.1, written as an alternative and with the agents renamed. For strictly monotone valuations Theorem~IV.41.2 already shows that an EFX and PO allocation exists, and we do not repeat this as a result. What Theorem~\ref{c156:comp} adds is that an arbitrary seed is respected, also for valuations that are not strictly monotone. Pareto optimality of the completion is not claimed.
+
+The condition holds in particular if for every ordered pair $i\ne j$ any two bundles $S$ with $v_i(S)<v_j(S)$ have a good in common: of the disjoint bundles $W$ and $Z$ one then satisfies $v_i\ge v_j$, and (\ref{c156:eqdc}) follows. This includes agents who agree with a common valuation except for bundles that contain one personal good, which is worth less to them. Corollary~IV.41.3 gives an EFX and PO allocation for strictly monotone valuations under this condition, without a seed. Theorem~II.8.2 has the completion for valuations that deviate from a common one in this way; here no common valuation is needed.
+
+\begin{example}
+Two additive agents value four goods at $(2,3,20,30)$ and $(3,2,30,20)$. They disagree in opposite directions on the first two and on the last two goods, so the bundles on which one of them has the smaller value need not meet. Compensation holds: in the last two goods each difference is larger than the value of the first two goods together.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{c156:comp}]
+Among all partial EFX allocations in which nobody has less than in the seed choose one, $X$, with the largest sum of values, and among these one with the largest number of allocated goods. Suppose that a good $g$ is left over. Let $i$ be an agent with the smallest value $L=v_i(X_i)$. Consider the proper subsets of $X_i\cup\{g\}$. If no agent, $i$ included, wants any of them, then $i$ can receive $g$, against the choice of $X$. Otherwise let $W$ be an inclusion-minimal one among those that are wanted by somebody, and let $j$ want $W$. Every agent accepts all proper subsets of $W$.
+
+If $j=i$, give $W$ to $i$ in place of $X_i$. Let $j\ne i$. Then $W$ and $X_j$ are disjoint, and $v_j(W)>v_j(X_j)$. If $v_i(W)>v_j(X_j)$, then $v_i(W)>L$, and we again give $W$ to $i$. Otherwise $v_i(X_j)\ge v_j(X_j)\ge L$ by compensation. Give $X_j$ to $i$ and $W$ to $j$. In each case nobody loses and one agent gains strictly. The cuts of $W$ are accepted by everybody. The cuts of $X_j$ were accepted by the others before, and $j$ accepts them because her value has increased. So we have a partial EFX allocation with a larger sum, a contradiction.
+\end{proof}
+
+The next result concerns one particular choice, the \emph{leximin} allocations. These are the complete allocations whose vector of values, sorted from the smallest to the largest, is lexicographically largest. They are always PO.
+
+\begin{proposition}[Leximin and small differences]\label{c156:leximin}
+Let the valuations be strictly monotone. Suppose that for every ordered pair $i\ne j$ and all disjoint $S,T$ with $T\ne\varnothing$
+\[
+v_j(S)<v_i(S)\quad\Longrightarrow\quad v_j(T)>\rho_i(T).
+\]
+Then every leximin allocation is EFX and PO. For positive additive valuations the assumption holds if for every ordered pair $i\ne j$
+\begin{equation}\label{c156:gap}
+\sum_{g\in M}\max\{v_i(g)-v_j(g),0\}\ \le\ \min_{g\in M}v_i(g).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $A$ be leximin, $L=v_i(A_i)$, and $v_i(S)>L$ for $S=A_j\setminus\{g\}$. If $v_j(S)\ge v_i(S)$, move $g$ to $i$. Then both $i$ and $j$ have more than $L$. Otherwise let $T=A_i\cup\{g\}$. By assumption $v_j(T)>\rho_i(T)\ge v_i(A_i)=L$. Give $S$ to $i$ and $T$ to $j$. Again both have more than $L$. In both cases the sorted vector has become larger, a contradiction.
+
+For additive valuations let $v_j(S)<v_i(S)$. Then $S$ contains a positive part of the sum in~(\ref{c156:gap}), and the part that belongs to $T$ is smaller than $\min_gv_i(g)$. So $v_j(T)>v_i(T)-\min_{g\in T}v_i(g)=\rho_i(T)$.
+\end{proof}
+
+The bound in (\ref{c156:gap}) cannot be raised. Let two agents value three goods $x,y,z$ at $(2,2+\varepsilon,1)$ and $(1,2-\varepsilon,1)$ with $0<\varepsilon<\frac12$. The sum for the first agent is $1+2\varepsilon$, and her smallest value is $1$. The only leximin allocation gives $x$ to the first and $y,z$ to the second agent, with the values $2$ and $3-\varepsilon$. It is not EFX, since the first agent wants $y$. This concerns leximin for these fixed scales only. Another allocation or another scaling may do better.
+
+\subsection{Strict lexicographic preferences}\label{c156:lex}
+Agent $i$ has \emph{strict lexicographic} preferences if she ranks the single goods strictly, and of two different bundles prefers the one that contains the best good that lies in only one of them. Every agent has her own ranking. Positive additive weights, each larger than the sum of all smaller ones, are an example.
+
+\begin{theorem}[Strict lexicographic preferences]\label{c156:lexmain}
+Let all agents have strict lexicographic preferences, with arbitrary personal rankings. Then every seed has a completion without loss that is EFX and PO. It is found in polynomial time.
+\end{theorem}
+
+That an EFX and PO allocation exists for such preferences is a theorem of \citet{HosseiniEtAl2021}. For weak rankings and an empty start, EFX, MMS and Pareto optimal allocations exist by \citet[Theorem~1]{AzizEtAlPossible2023} and by \citet[Theorem~3]{HosseiniEtAlLex2024}. The addition here is the arbitrary seed.
+
+\begin{proof}
+\step{Completion.} Let a good be left over. If an agent prefers some single good that is left over to her own bundle, give her this good in place of her bundle. Her best good improves, and the bundle with one good has only the empty cut. Repeat this as long as possible. Then every agent has a good that she likes better than all goods left over. Draw an arrow from $i$ to $j$ if $i$ wants the bundle of $j$. If there is a directed cycle, move the bundles along it. Each agent of the cycle receives a better best good, since the bundles are disjoint, and EFX is kept. If there is no cycle, some agent $s$ has a bundle that nobody wants. Give her a good that is left over. Every other agent has a good that is better than all goods of the enlarged bundle, and she accepts it. Each release of a bundle and each exchange along a cycle improves the best good of some agent, which happens at most $nm$ times, and between two such steps at most $m$ goods are added.
+
+\step{Trading cycles.} Suppose that the complete EFX allocation $A$ is dominated by $Y$. Every agent $i$ whose bundle changes prefers $Y_i$, so the best good $g_i$ among those she receives is better for her than every good she gives away. The old owner of $g_i$ is another agent whose bundle changes. Going from owner to owner we find a cycle of agents, each of whom gives one good to the next one and receives a better good. So if $A$ is not PO, the following graph on the goods has a directed cycle: an arrow leads from $g$ to $h$ if the owner of $g$ is not the owner of $h$ and prefers $h$ to $g$. Conversely, moving goods along a directed cycle of this graph helps every agent who takes part, because each good that she gives away is replaced by a better one.
+
+\step{EFX is kept.} By EFX, the best good of each agent is better for her than every single good in a bundle of two or more goods of another agent. So no arrow leads from the good of an agent with one good to a good in a larger bundle. Hence on a cycle either all goods are single bundles or none is. In the first case all bundles that change have one good, and their cuts are empty. In the second case all numbers of goods stay the same. The best good of an agent $i$ does not become worse. Every good that is now in a larger bundle of another agent was in a larger bundle before. If it belonged to another agent, it is worse for $i$ than her old best good; if it belonged to $i$, it is not better than that good, and it differs from her present best good. So $i$ accepts these bundles completely.
+
+Count for every good the rank points that its owner gives to it, from $1$ to $m$. The total is at most $m^2$, and it increases with every exchange. So after at most $m^2$ exchanges the allocation is PO.
+\end{proof}
+
+\begin{example}[One agent with ties]\label{c156:tie}
+The theorem fails if a single agent has ties. Let the first agent rank $a,y,x,c,d,z,b$ and the second $b,z,x,y,c,d,a$, from best to worst. The third values $c,x,z$ at $5$ and $a,b,y,d$ at $1$, additively. The seed $\{a,x\}$, $\{b,z,y\}$, $\{c,d\}$ is complete and EFX. An allocation without loss gives $a$ to the first and $b,z$ to the second agent, one of $x,y$ to each of them, and $c,d$ to the third. So there are only two: the seed, and the one in which $x$ and $y$ are exchanged. The exchange helps the first two agents, so the seed is not PO. But afterwards the third agent, who has $6$, sees $\{x,z\}$ with the value $10$ when $b$ is deleted. So no completion without loss is EFX and PO. The allocation $\{a,y\}$, $\{b,z\}$, $\{c,x,d\}$ is EFX and PO.
+\end{example}
+
+\subsection{Comparing bundles block by block}\label{c156:blocks}
+The goods are divided into \emph{blocks}, the same for all agents. The \emph{width} is the largest number of goods in a block. Every agent ranks the blocks strictly, and within each block she ranks the subsets of the block; a proper subset is always worse than the set itself. She compares two bundles in the highest block in which they differ in her local ranking, and this block decides. We distinguish:
+\begin{itemize}
+\item the \emph{order of the blocks} is \emph{common} to all agents, or \emph{personal};
+\item the local rankings are \emph{strict}, so that two different subsets of a block never tie, or ties are allowed;
+\item the local rankings are arbitrary, or they are \emph{additive}, that is, given by positive weights of the goods of the block.
+\end{itemize}
+Positive additive valuations are of this kind if for every agent the values of two subsets of a block are equal or differ by more than the total value of all lower blocks.
+
+\begin{theorem}[How wide the blocks may be]\label{c156:width}
+Consider the following statements about all instances of a class: every seed has a completion without loss that is EFX, or one that is EFX and PO. The first column of numbers gives the largest width for which the statement holds. For the next width it fails.
+\begin{center}
+\begin{tabular}{llllcc}
+\toprule
+& Completion & Order of blocks & Local rankings & holds to & fails at\\
+\midrule
+(a) & EFX & personal & strict & 4 & 5\\
+(b) & EFX & personal & strict, additive & 6 & 7\\
+(c) & EFX and PO & common & strict & 4 & 5\\
+(d) & EFX and PO & personal & strict & 2 & 3\\
+(e) & EFX and PO & common & ties allowed & 2 & 3\\
+(f) & EFX and PO & personal & ties allowed & 1 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The numbers of agents and goods are arbitrary. The completions are found in polynomial time if the local rankings are given. All failures in {\upshape(b)} to {\upshape(f)} occur for positive additive valuations. In every example an EFX allocation that is not bound to the seed exists, and for {\upshape(c)} to {\upshape(f)} it can be chosen PO.
+\end{theorem}
+
+The table shows what each demand costs. Pareto optimality alone does no harm when the order of the blocks is common and there are no ties: compare (a) and (c). If the agents disagree about the order of the blocks, or if ties occur, the possible width falls to two, and to one if both happen.
+
+Related results for common tiers are due to \citet[Theorem~5]{MarkakisSantorinaios2023}, for tiers of at most three goods with cancelable valuations, and to \citet{LiArrivals2026}, for tiers of at most four goods with additive or monotone cancelable valuations; Li also extends a complete EFX allocation by four small goods without loss of utility. Here blocks are compared lexicographically, the seed may be any partial EFX allocation, and the order of the blocks may differ among agents. So the existence of a complete EFX allocation for a common order of blocks of at most four goods with additive values is not new. What is added is the arbitrary seed, the personal orders of the blocks, Pareto optimality, and the failure at the next width.
+
+The failure at width $7$ in (b) is the example of \citet[Theorem~21]{ChaudhuryEtAl2024}, slightly changed so that no ties occur. For two additive agents, completion without loss is due to \citet[Lemma~2]{BuEtAlWelfare2022}, and row (b) uses it. Other sufficient conditions for additive completion were posted by the AFTD project in January~2027, among them \citet{aftdrepeated}.
+
+\subsubsection*{Completion without loss: rows (a) and (b), positive part}
+\begin{proposition}[From one block to many]\label{c156:lift}
+Let $w\ge1$, and consider a class of strict local rankings. Suppose that for every set of at most $w$ goods and local rankings of this class every seed with nonempty bundles has a completion without loss. Then the same is true for all instances with blocks of width at most $w$ and local rankings of this class, with personal orders of the blocks and arbitrary seeds.
+\end{proposition}
+\begin{proof}
+The \emph{top block} of an agent is the highest block, in her order, of which she has a good. Let $g$ be a good that is left over, and $B$ its block. If some agent prefers $\{g\}$ to her bundle, she receives $g$ in place of it, and EFX is kept. Otherwise nobody has an empty bundle, and the top block of every agent is $B$ or a block that is higher in her order. Call the agents with top block $B$ \emph{critical}.
+
+\step{No critical agent.} As long as there is a directed cycle of agents who want each other's bundles, move the bundles along it. Afterwards nobody wants the bundle of some agent $s$, and she receives $g$. Two disjoint bundles are compared by another agent $i$ in her top block or a higher one, because she has a good there and the local ranking is strict. The block $B$ is lower in her order. So she still accepts the bundle of $s$ completely.
+
+\step{One critical agent.} She receives her goods of $B$ and all goods of $B$ that are left over, and gives up all her other goods. These are in lower blocks, so she gains. For every other agent $B$ is lower than her top block, and she accepts the new bundle completely.
+
+\step{Several critical agents.} Consider only their goods in $B$ and the goods of $B$ that are left over. The critical agents have nonempty sets of goods of $B$, and for these sets and the local rankings EFX holds: if $i$ and $j$ are critical, no good of $j$ outside $B$ can be higher than $B$ for $i$, since otherwise it would remain after a good of $B$ is deleted. So the cuts within $B$ are compared as before. By assumption there is a completion without loss within $B$. An agent whose set of goods of $B$ does not change keeps her whole bundle. An agent whose set changes keeps only the new set and gives up her lower goods. Since there are no ties, her local rank has improved strictly, and so she gains. Critical agents accept the cuts of unchanged bundles as before, and the cuts of new ones by EFX within $B$. The other agents accept all bundles that lie in $B$ completely.
+
+\step{The end.} Goods are given up only when some agent improves the rank of her top block or her local rank in it, and these ranks never fall. There are at most $2^wK$ such improvements for each agent, where $K$ is the number of blocks. So the procedure ends after polynomially many steps for fixed $w$.
+\end{proof}
+
+\begin{lemma}[At most four goods]\label{c156:four}
+Let at most four goods be given, and let the agents have strictly monotone valuations. Every seed in which no bundle is empty has a completion without loss.
+\end{lemma}
+\begin{proof}
+Let a good be left over. If an agent prefers a single good that is left over, she receives it in place of her bundle. Move bundles along cycles of agents who want each other's bundles. Each such step improves the value of some agent, so finally neither is possible. For one agent everything is clear. With three or more agents every bundle has one good, and one good $g$ is left over. Some agent's good is wanted by nobody, and she receives $g$; both cuts of her bundle are accepted. The same step works for two agents with one good each. The remaining case is that one agent $i$ has a pair, the other agent $j$ has one good $s$, and $g$ is left over. If $i$ does not want $s$, give $g$ to $j$. If she does, then $j$ does not want the pair. Give $g$ to $i$. If this is not EFX, take an inclusion-minimal proper subset $W$ of the three goods that one of the two agents wants. If $i$ wants it, she receives $W$. If $j$ wants it, she receives $W$, and $i$ receives $s$. Nobody loses, one agent gains, and the cuts of $W$ are accepted. So the procedure ends with a complete allocation.
+\end{proof}
+
+Proposition~\ref{c156:lift} and Lemma~\ref{c156:four} give the positive part of (a). For (b) we need the assumption of Proposition~\ref{c156:lift} for at most six goods and positive additive valuations. For one agent it is clear. For two agents, \citet[Lemma~2 and Appendix~A]{BuEtAlWelfare2022} complete every seed without loss, for any number of goods. For four or more agents it is Theorem~VII.85.2(a), since $6\le n+2$. For three agents and at most six goods it is proved in Record~D.91 of the supplement of supporting records to Part~VIII, Section~7. A direct proof for four or more agents is in \Lsupp{156.9}.
+
+\subsubsection*{Completion without loss: the examples for (a) and (b)}
+\begin{example}[Width five, not additive]\label{c156:five}
+Let $M=\{a,b,c,d,g\}$ be one block. Put $\kappa(S)$ for the sum of the numbers $1,2,4,8,16$ of the goods $a,b,c,d,g$ in $S$, and $v_i(S)=\beta_i(S)+|S|/100+\kappa(S)/10000$. Here
+\begin{itemize}
+\item $\beta_1(S)=11$ if $\{c,g\}\subseteq S$, otherwise $10$ if $\{a,b\}\subseteq S$, and otherwise $0$;
+\item $\beta_2(S)=11$ if $\{a,g\}\subseteq S$, otherwise $10$ if $\{c,d\}\subseteq S$, and otherwise $0$.
+\end{itemize}
+Both valuations are strictly monotone and have no ties. The seed $\{a,b\}$, $\{c,d\}$ leaves $g$ over. Without loss, the first agent needs $\{a,b\}$ or $\{c,g\}$, and the second $\{c,d\}$ or $\{a,g\}$. Only the first choices are disjoint. So $g$ is added to one of the two bundles. If the first agent has $\{a,b,g\}$, the second wants $\{a,g\}$. If the second has $\{c,d,g\}$, the first wants $\{c,g\}$. So the seed has no completion without loss. The allocation $\{c,g\}$, $\{a,b,d\}$ is EFX.
+\end{example}
+
+\begin{example}[Width seven, additive, after \citealp{ChaudhuryEtAl2024}]\label{c156:seven}
+Let three additive agents value seven goods of one block at
+\[
+(8,2,12,2,0,17,1),\qquad(5,0,9,4,10,0,3),\qquad(0,0,0,0,9,10,2),
+\]
+and add $2^{k-1}/10000$ to the value of the $k$th good for every agent. Then all values are positive, and no agent has a tie between two bundles. The seed $\{2,3,4\}$, $\{1,5\}$, $\{6\}$ leaves the good $7$ over. By \citet[Theorem~21]{ChaudhuryEtAl2024} it has no completion without loss for the values without the addition. All those values are integers, and the additions change a difference of values by at most $127/10000$. The seed stays EFX, and no comparison that failed before can hold now. The allocation $\{6\}$, $\{3,4,7\}$, $\{1,2,5\}$ is EFX.
+\end{example}
+
+\subsubsection*{Completion with Pareto optimality: rows (c), (d) and (f), positive part}
+For blocks with one good the order of the blocks is a strict ranking of the goods, and preferences are strictly lexicographic; so (f) holds for width one by Theorem~\ref{c156:lexmain}. A strict ranking of the subsets of a pair of goods is $\varnothing$, the worse good, the better good, the pair. So strict local rankings on blocks of width two again give strict lexicographic preferences, and (d) holds for width two.
+
+For (c) and (e) the common order of the blocks is used through the following fact.
+\begin{lemma}\label{c156:local}
+Let the order of the blocks be common. A complete allocation is PO if and only if in every block the goods of this block are allocated in a Pareto optimal way with respect to the local rankings.
+\end{lemma}
+\begin{proof}
+An improvement within one block improves the allocation. Conversely let $Y$ dominate $A$, and take the highest block in which the local rank of some agent's goods changes. Above it nothing changes for anybody, so in this block nobody has a lower rank, and somebody has a higher one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{c156:width}(c), width at most four; outline]
+By (a) the seed can be completed without loss. We then go through the blocks from the highest to the lowest and make each of them Pareto optimal, without moving a good of a higher block. The case distinctions are in \Lsupp{156.10}, in its last sections.
+
+\step{Only owners of goods of the block matter.} If goods of a block are reallocated so that nobody loses, no owner ends with nothing from this block. If an agent without goods of the block receives some, they can be given to the old owners instead. So it is enough to look at reallocations among the old owners.
+
+\step{All owners have the same top block.} If $i$ and $j$ have goods in block $B$ and the top block of $i$ were higher than that of $j$, then $j$ would want what remains of the bundle of $i$ when a good of $B$ is deleted. If the common top block $T$ is higher than $B$, all owners have at least two goods. Then, by EFX, no agent has a lower top block than $T$, and an agent with top block $T$ has a better set of goods of $T$ than each of these owners. So everybody accepts the bundles of the owners completely, whatever is changed in $B$, and $B$ can be reallocated freely.
+
+\step{The block is the top block of its owners.} At most four goods are shared, and EFX holds within the block. Going through the possible numbers of goods, $(1,1,\dots)$, $(2,1)$, $(2,1,1)$, $(2,2)$ and $(3,1)$, one finds that every reallocation without loss is an exchange of whole sets, or leads to two pairs. In the first case the agents exchange their whole bundles. In the second case EFX holds within the block after the change. Both owners improve strictly, keep only the new pairs, and give up their lower goods.
+
+\step{Goods that were given up.} They are in lower blocks. Among the agents there is no cycle of wanted bundles, since it would contradict the Pareto optimality of a block that has been treated. So some agent's bundle is wanted by nobody, and she can take one of these goods: all others still accept her bundle, because the comparison is decided in a higher block. Repeat this. At the end every block is Pareto optimal, and so is the allocation by Lemma~\ref{c156:local}.
+\end{proof}
+
+\subsubsection*{Ties and a common order: row (e), positive part}
+Here ties may occur between the two goods of a pair. The proof follows the same plan. In the completion a new case arises if two agents each have one good of their highest pair and both are indifferent between the two goods. Then all other agents have a good of a higher block and accept both bundles completely. The lower goods of the two agents form an EFX allocation in the lower blocks. The procedure is applied to these goods and to those that are left over. In the second part the only possible improvement in a block of two goods is an exchange of the two goods between two owners. An owner who gains strictly gives up all her goods of lower blocks. These go to the other owner if she is indifferent, and to either of them if both gain. The proof is in \Lsupp{156.6}, Sections~1 to~3.
+
+\subsubsection*{Completion with Pareto optimality: the examples for (c) to (f)}
+In the following examples the seed is complete and EFX, and there are exactly two allocations without loss: the seed and one other allocation. The other one dominates the seed and is not EFX. So no completion without loss is EFX and PO. We give the two allocations, the cut that is wanted, and an allocation that is EFX and PO. All valuations are positive and additive. The proofs that there are no further allocations without loss are short, and they are in the notes that are named. The statements about the four examples and Examples~\ref{c156:tie} to~\ref{c156:seven} can also be checked by a complete count, and we have done this with a program.
+
+\begin{example}[(c), width five]\label{c156:cfive}
+Two agents and one block of five goods $a,b,c,d,e$, with the values
+\[
+(5001,10002,1004,3008,3116)\quad\text{and}\quad(10501,10802,1004,5008,5116).
+\]
+All sums of values are different. The seed is $\{a,b\}$, $\{c,d,e\}$. The other allocation is $\{b,d,e\}$, $\{a,c\}$. There the second agent has $11505$ and wants $\{b,d\}$, which is worth $15810$. The allocation $\{b,d\}$, $\{a,c,e\}$ is EFX and PO. See \Lsupp{156.10}.
+\end{example}
+
+\begin{example}[(d), width three]\label{c156:dthree}
+Three agents and six goods; the blocks are $\{c,x,z\}$, $\{a\}$, $\{b\}$ and $\{y\}$. The first agent has the weights $32,16,8,4,2,1$ for $a,y,x,c,z,b$ in this order, and the second the same weights for $b,z,x,c,y,a$. The third values $c,x,z$ at $64,48,32$ and $y,a,b$ at $8,4,2$. So she prefers $c$ to $x$ and to $z$, but $\{x,z\}$ to $c$. The seed is $\{a,x\}$, $\{b,z,y\}$, $\{c\}$. In the other allocation $x$ and $y$ are exchanged, and the third agent wants $\{x,z\}$. The allocation $\{a,y\}$, $\{b,z\}$, $\{c,x\}$ is EFX and PO. See \Lsupp{156.10}; an example with seven goods is in \Lsupp{156.8}.
+\end{example}
+
+\begin{example}[(e), width three]\label{c156:ethree}
+Three agents and the blocks $\{a,b,c\}$ above $\{x,y,z\}$. The values of $a,b,c,x,y,z$ are
+\begin{gather*}
+(100000,10000,1000,50,20,25),\qquad(10000,100000,1000,50,30,35),\\
+(1000,10000,10000,10,20,40).
+\end{gather*}
+The only ties come from $b$ and $c$ for the third agent. The seed is $\{a,y,z\}$, $\{b,x\}$, $\{c\}$. The other allocation is $\{a,x\}$, $\{b,y,z\}$, $\{c\}$, where the third agent, who has $10000$, wants $\{b,y\}$. The allocation $\{a,x\}$, $\{b,z\}$, $\{c,y\}$ is EFX and PO. See \Lsupp{156.3}.
+\end{example}
+
+\begin{example}[(f), width two]\label{c156:ftwo}
+Three agents and seven goods; the only block with two goods is $\{b,c\}$. The values of $a,b,c,x,y,z,d$ are
+\[
+(64,8,4,16,32,2,1),\qquad(1,64,32,8,4,16,2),\qquad(2,64,64,32,4,8,16).
+\]
+The seed is $\{a,x\}$, $\{b,z,y\}$, $\{c,d\}$. In the other allocation $x$ and $y$ are exchanged, and the third agent, who has $80$, wants $\{b,x\}$, which is worth $96$. The allocation $\{a,y\}$, $\{b,z\}$, $\{c,d,x\}$ is EFX and PO. See \Lsupp{156.5}.
+\end{example}
+
+With ties and a single block of four goods the completion with Pareto optimality can fail even if both agents rank the single goods in the same strict order; \Lsupp{156.4} gives this example.
+
+\subsection{Recognizing the blocks}
+\begin{proposition}\label{c156:recognize}
+Let $w$ be fixed, and let positive rational additive valuations be given, without the blocks. It is decided in polynomial time whether the goods can be divided into blocks of width at most $w$ such that the valuations compare bundles block by block, in each of the following senses: with a common or with personal orders of the blocks, and with strict local rankings or with ties allowed. Such blocks are found if they exist.
+\end{proposition}
+\begin{proof}
+Sort the goods by their value to the first agent. Every single good of a block is worth more to her than all lower blocks together. So each block is an interval in this order, and a boundary between two blocks does not separate goods of equal value. For every interval of at most $w$ goods test for every agent: for a common order, whether the values of any two subsets of the interval are equal (this is excluded if the rankings have to be strict) or differ by more than the total value of all later goods; for personal orders, whether the interval is also an interval in the order of this agent, and the same condition with the goods that come later in her order. These tests do not depend on the other blocks. So blocks as required correspond to a path from $0$ to $m$ in the graph on $0,1,\dots,m$ that has an arrow from $s$ to $t$ if the goods $s+1,\dots,t$ pass the test.
+\end{proof}
+
+The proposition recognizes the class of valuations. It does not decide whether a given seed has a completion in other cases.
+
+\section{Partial results on five additive agents}\label{sec:ch157}
+
+Whether five agents with additive valuations always have a complete EFX allocation is open. This chapter does not answer the question, and it does not answer it for eleven goods either. It states two partial results. The first concerns eleven goods with a common favorite, two agents for whom this good is worth more than any pair of the others, and a third agent with a dominating second-best good. An EFX allocation exists if a certain allocation of the other ten goods exists that gives the second-best good alone to the third agent. The second result concerns two identical agents among five. It excludes some positions of the best goods in a supposed example without an EFX allocation. It rests on a reduction by other authors that is not refereed.
+
+On 2~January 2027 we know of no public proof or counterexample for five agents with arbitrary additive valuations. Ten goods are covered by \citet{BratbyFive2026}. Reductions for five agents of whom two are identical were posted by the AFTD project on 1 and 2~January 2027 \citep[among them][]{aftdrepeated}; they do not prove existence, and neither does this chapter.
+
+The long proofs by cases are in the notes. Here we give the exact statements, the plan of the proofs, and what is missing. Part~VIII, Chapter~135, treats five additive agents and at most eleven goods under stronger assumptions on the common favorite. Part~IV, Chapter~42, treats five pair-demand agents. For four additive agents the preprint of \citet{BuEtAl2026} announces a proof for every number of goods. The preprint is not refereed, and this text does not verify its proof.
+
+In this chapter all valuations are additive and positive, and no agent has two different bundles of the same value.
+
+\subsection{Eleven goods, a common favorite, and a good $q$}\label{c157:setting}
+There are five agents and eleven goods. The setting is as follows.
+\begin{itemize}
+\item A good $p$ is the favorite of all agents. We call the other ten goods the \emph{small goods}.
+\item Two of the agents, $i$ and $k$, value $p$ at least as much as every pair of small goods.
+\item A third agent $b$ has $q$ as her best small good, and she values $q$ at least as much as every pair of small goods without $q$.
+\item The other two agents are arbitrary, apart from their favorite $p$. We call $b$ and these two agents the \emph{helpers}.
+\end{itemize}
+
+\begin{definition}[Witness]\label{c157:witness}
+A \emph{witness} is a complete EFX allocation of the ten small goods to four agents, namely the three helpers and one of $i$ and $k$, in which this one agent values her bundle more than $p$. The number of goods in this bundle is the \emph{size} of the witness.
+\end{definition}
+
+If $p$ is given to the agent who was left out of a witness, she may still want a proper part of a bundle, and then the allocation is not EFX. A witness is therefore not yet what we look for. In any witness the size is at least $3$, because $p$ is worth at least as much as two small goods.
+
+\begin{theorem}[Partial result]\label{c157:main}
+Consider the setting of this section, and suppose that
+\begin{itemize}
+\item[(i)] there is a witness, and the smallest size of a witness, over both choices of the agent who is left out, is $4$;
+\item[(ii)] among the witnesses of size $4$ there is one in which agent $b$ has exactly the good $q$.
+\end{itemize}
+Then there is a complete EFX allocation of all eleven goods to the five agents.
+\end{theorem}
+
+Both assumptions concern the instance, and nothing is shown about how often they hold. In particular we do not claim that (ii) follows from (i). So the theorem is not an existence theorem for the whole setting.
+
+\begin{proof}[Plan of the proof]
+Suppose that there is no complete EFX allocation of the eleven goods. In a witness as in (ii), $b$ has $q$, the agent $i$ or $k$ has four goods, and the other two helpers share the remaining five small goods. So they have three and two goods, or four goods and one. We say that the witness has the \emph{shape} $(3,2,1)$ or $(4,1,1)$, where the numbers are those of the helpers.
+
+\step{Two bundles of three goods.} The agent who was left out and receives $p$ must want a proper part of some bundle. By the minimality of the size this leads to the case in which $i$ and $k$ each have a proper part with three goods of the same four-good bundle that they value more than $p$. Otherwise the two agents can be given disjoint bundles of this kind, and an EFX allocation of all goods results; here one uses Note~135.38 of the supplement to Part~VIII and \Lsupp{157.9}.
+
+\step{From $(4,1,1)$ to $(3,2,1)$.} If there is a witness of shape $(4,1,1)$ as in (ii), there is also an EFX allocation of all goods or a witness of shape $(3,2,1)$ as in (ii). This is proved in Notes~157.13 and~157.19 of the supplement to Part~IX; a second proof is in \Lsupp{157.22}.
+
+\step{The choice.} Among the witnesses of size $4$ and shape $(3,2,1)$ in which $b$ has $q$, take one for which the sum of the values of the other two helpers is largest. For the goods of its helpers and one good that the agent with four goods can spare, take a partial EFX allocation in which no helper loses, and which cannot be improved in a fixed lexicographic order of the helpers. One good $g$ is left over. By \Lsupp{157.20} the agent with four goods keeps three of them, a helper has a pair $\{a,x\}$, where $a$ is the good that was spared, one helper has a single good, and one has three goods, which the owner of the pair and the owner of the single good accept or can take in exchange.
+
+\step{The cases.} The single good is $q$, and $b$ has it. Agent $i$ or $k$ must want a set $P$ of three goods among the three goods of the last helper and $g$. The cases depend on how $P$ meets the old bundle of three goods and the old pair. In each case one finds disjoint bundles of three goods for $i$ and $k$, a witness of smaller size, or a witness of the same kind with a larger sum for the helpers. All three are impossible. If $P$ does not cross the old bundles, or both old bundles in the same way with exchanged owners, this is in Notes~157.12 and~157.24 of the supplement to Part~IX. If $P$ crosses one old bundle, it is in \Lsupp{157.18}, and for the remaining heavy good in \Lsupp{157.36}. The complete list of the cases is in \Lsupp{157.15}, and \Lsupp{157.21} says how they fit together.
+\end{proof}
+
+\begin{remark}[Other sizes and the other positions of $q$]\label{c157:rest}
+If the smallest size of a witness is not $4$, some further cases are treated in the notes: size~$3$ and the sizes above five in \Lsupp{157.15}, and size~$5$ in Notes~157.3 and~157.25 of the supplement to Part~IX. We do not combine these cases into a theorem. What is missing in the setting above is the case in which every smallest witness of size $4$ gives $q$ to one of the other two helpers. Here the single steps in Notes~157.5 to~157.7, 157.10, 157.11, 157.16, 157.17 and~157.26 of the supplement to Part~IX cover some subcases, and each of them has assumptions that are stated there. The shape $(3,2,1)$ is not complete.
+
+Notes~157.1, 157.2, 157.4 and~157.37 of the supplement to Part~IX contain examples in which particular steps of the proof cannot be carried out. They are examples about the method. In each of them a complete EFX allocation of all goods is given.
+\end{remark}
+
+\subsection{Two identical agents among five}\label{c157:twins}
+Now let two of five agents have the same valuation $w$, and let there be at most eleven goods. The other three agents are the helpers. We do not assume a common favorite. \citet{aftdrepeated} give a reduction for a supposed example without a complete EFX allocation. We use it in the following form. An allocation of a set of goods to two helpers, next to three reserved bundles $A,B,T$, is a \emph{seating} if each of the two helpers accepts every cut of the bundle of the other one and of $A$, $B$ and $T$. It is a \emph{strong} seating if each of the two values her own bundle more than each of $A$, $B$ and $T$.
+
+\begin{definition}[Reserves]\label{c157:reserves}
+Disjoint nonempty bundles $A,B,T$ are \emph{reserves} if they have the following properties. Let $t=w(T)$.
+\begin{itemize}
+\item[(a)] $w(A)>t$ and $w(B)>t$, and every cut of $A$ and of $B$ is worth at most $t$ for $w$.
+\item[(b)] No three disjoint nonempty bundles that are worth more than $t$ each for $w$ leave goods that can be divided completely between two helpers so that they form a seating next to these three bundles.
+\item[(c)] For every choice of two helpers, the goods outside $A\cup B\cup T$ can be divided between them in a strong seating.
+\item[(d)] In each such seating the third helper values some cut of one of the two bundles more than each of $A$, $B$ and $T$.
+\end{itemize}
+\end{definition}
+
+The reduction says that an instance with two identical agents and without a complete EFX allocation has such reserves. Its proof is that of the authors. Their page says that the formal statement of the reduction is verified in the Lean proof system. The page is not refereed, and we have not verified the reduction.
+
+\begin{theorem}[Partial result, conditional on the reduction]\label{c157:twinthm}
+Let five positive additive agents be given, two of them with the same valuation, and at most eleven goods. Suppose that there is no complete EFX allocation, and let $A,B,T$ be reserves as in Definition~\ref{c157:reserves}, chosen as in \Lsupp{157.28}.
+\begin{itemize}
+\item[(a)] The best goods of the three helpers do not all lie in $A\cup B\cup T$.
+\item[(b)] If $T$ has exactly one good, at most one helper has her best good in $A\cup B\cup T$.
+\end{itemize}
+\end{theorem}
+
+So in such an instance at least one helper has her best good among the goods that are divided between the helpers. This narrows down a supposed example, but it does not exclude it.
+
+\begin{proof}[Plan of the proof]
+By (c), a helper in a seating values her bundle more than every reserve. If her best good lies in a reserve, she has therefore at least two goods. By (d), the third helper has a cut with at least two goods if her own best good is reserved, and so one of the two bundles has at least three goods. Hence at least five goods lie outside the reserves in case (a), and at most six goods are reserved. The numbers of goods in $A,B,T$ are then $(2,2,2)$, $(3,2,1)$ or $(2,2,1)$, up to the order of $A$ and $B$.
+
+In each case one helper receives her reserved best good alone, another helper receives the cut that she wants, and the third keeps her bundle. The best good that was taken out of a reserve leaves a good there, which is joined with $T$ or a part of $T$ to a new bundle of value more than $t$. This gives a partial EFX allocation in which the two identical agents have two reserves of value more than $t$, and every helper has at least the value of her best good. At most seven goods are left for the helpers, and the allocation can be completed without a loss for the helpers. If an identical agent then wanted a cut of a bundle of a helper, three disjoint bundles would contradict (b). So the completion is EFX, a contradiction. The cases in which the trial is not EFX, and case (b) of the theorem, are in \Lsupp{157.29}. For three pairs the proof uses the choice of the reserves in \Lsupp{157.28} and the results of \Lsupp{157.34}.
+\end{proof}
+
+What is missing is the case in which a helper has her best good outside the reserves. Notes~157.27 and 157.30 to~157.35 of the supplement to Part~IX treat single steps for this case, each under the assumptions that are stated there. In particular, we have no proof if one helper whose best good is reserved and unique is left over, and the other two are seated. We do not state an existence theorem for five agents with two identical ones.
+
+\section{Open questions}\label{sec:open}
+
+The following questions are, to our knowledge, open.
+\begin{itemize}
+\item Do complete EFX allocations always exist for five or more agents with additive valuations and any number of goods? The question is open also for five agents and eleven goods. For four additive agents the preprint of \citet{BuEtAl2026} announces a proof. The preprint is not refereed, and this text does not verify its proof.
+\item Is there for every number of agents with additive pair demand, and without a condition on the weights, a complete allocation that is EFX and GMMS? Is there one that is GMMS and Pareto optimal? Chapters~\hyperref[sec:ch150]{150}, \hyperref[sec:ch151]{151}, \hyperref[sec:ch154]{154} and~\hyperref[sec:ch155]{155} assume a common ranking, a common favorite, two personal values, or marker goods.
+\item Let all agents have additive pair demand, the same favorite good and three personal values for the other goods. Is there always a complete EFX and GMMS allocation? Chapter~\hyperref[sec:ch150]{150} needs a condition on the three values.
+\item Does Theorem~\ref{c154:main} hold for a common ranking with ties?
+\item Does Theorem~\ref{c155:top}(b) hold if the common favorite is not unique for some agents?
+\item Let the valuations satisfy compensation as in Section~\ref{c156:dc}. Does every partial EFX allocation have a completion without loss that is EFX and Pareto optimal?
+\item In the setting of Section~\ref{c157:setting}, is there a complete EFX allocation if every smallest witness gives the good $q$ to another helper? Is there one for five agents, two of them identical, and eleven goods?
+\end{itemize}
+
+\section{Limits}\label{sec:limits}
+
+\textbf{What is proved:} The chapters prove the following and no more. Conditional statements are listed separately below.
+\begin{itemize}
+\item \emph{Chapter~\hyperref[sec:ch150]{150}:} For agents who value their best good or pair, with a common favorite and two personal classes of other goods, a complete allocation exists that is EFX and GMMS, for every number of agents and goods. More classes are covered only under the conditions stated there. Nothing is said about Pareto optimality.
+\item \emph{Chapter~\hyperref[sec:ch151]{151}:} For agents who value their best good or pair: EFX and GMMS for common sets of $n-1$ best goods, if all agents except at most one satisfy a condition on the pairs of other goods, or under a matching condition; also for other marker goods under the conditions of Theorem~\ref{c151:cert}, and for four agents with two common best goods under a condition on one of them. For positive additive pair demand, EFX, PMMS, GMMS and Pareto optimality together if the agents can be matched to different favorite goods and every other good is worth strictly less to each agent than her favorite. We do not claim that the matchings always exist.
+\item \emph{Chapter~\hyperref[sec:ch152]{152}:} For additive pair demand, the exact factors for GMMS that follow from approximate PMMS, alone or with approximate EFX, in a locally efficient allocation. For agents who count three or more goods, and for pairs that are not additive, examples show that exact PMMS and Pareto optimality do not imply GMMS. The chapter concerns given allocations and proves no existence.
+\item \emph{Chapter~\hyperref[sec:ch153]{153}:} How much of GMMS can be kept if a complete allocation with EFX and GMMS is replaced by a Pareto optimal one that harms nobody, for positive additive pair demand: all of it for two agents, one half for three, and no positive factor for four or more. For three agents the factor holds for a suitable improvement, not for every one. The examples concern improvements of a given allocation. They do not say that fairness and efficiency exclude each other.
+\item \emph{Chapter~\hyperref[sec:ch154]{154}:} For additive top-two valuations (additive pair demand) and a common strict ranking, PMMS, GMMS and Pareto optimality together, and an exact test for adding EFX. Ties in the ranking and personal rankings are not covered, and nothing is said about additive valuations.
+\item \emph{Chapter~\hyperref[sec:ch155]{155}:} For additive top-two valuations, PMMS, GMMS and Pareto optimality for two personal values, also with a common favorite. For fewer than $2n$ goods the favorite has to be unique for every agent. EFX is included only in the named cases. Except for Theorem~\ref{c155:top}(a) the results are about existence, not about running time.
+\item \emph{Chapter~\hyperref[sec:ch156]{156}:} Completion of every partial EFX allocation without loss under the compensation condition, without Pareto optimality; for strict lexicographic preferences, with Pareto optimality; and for blocks up to the widths in Theorem~\ref{c156:width}. The blocks are the same for all agents. The examples are partial or complete EFX allocations that cannot be completed or improved as demanded. They are not examples without an EFX allocation.
+\item \emph{Chapter~\hyperref[sec:ch157]{157}:} Partial results on five additive agents. Theorem~\ref{c157:main} assumes that a witness of a special form exists. Theorem~\ref{c157:twinthm} excludes some positions of the best goods in a supposed example.
+\end{itemize}
+
+\textbf{What is not proved:} Part~IX does not prove that complete EFX allocations exist for five additive agents, for five additive agents and eleven goods, or for five agents of whom two are identical. It does not prove that EFX and GMMS, or GMMS and Pareto optimality, are compatible for all agents with pair demand.
+
+\textbf{What is conditional:}
+\begin{itemize}
+\item Theorem~\ref{c157:twinthm} rests on the reduction of \citet{aftdrepeated}. The page is not refereed, and we have not verified the reduction.
+\item Theorem~\ref{c157:main} holds only if a witness as in its assumptions exists.
+\item The single steps in the notes to Chapter~\hyperref[sec:ch157]{157} hold under the assumptions that are stated in each note.
+\end{itemize}
+
+\textbf{Results of other authors:} Where a proof uses a result of other authors, the chapter names it. In Chapter~\hyperref[sec:ch156]{156} this concerns the completion for two additive agents by \citet{BuEtAlWelfare2022} and the example of \citet{ChaudhuryEtAl2024} for three agents and seven goods.
+
+\textbf{Separate readings:} Except for Chapters 150 and 151, whose printed proofs were compared with the notes they shorten, the proofs of Part IX did not have the separate readings that the proofs of Parts I and III had.
+
+\textbf{Programs:} The proofs of Part~IX do not depend on a program. The programs in the folder \prog{code/part9} of the repository check examples and small cases. What they check is said in the file \prog{code/part9/README.md}. A check of finitely many cases does not replace a proof.
+
+\textbf{Subsidiary proofs:} Some long proofs by cases are printed in the Supplement to Part~IX. The chapters give the number of the note. In Chapters~\hyperref[sec:ch150]{150}, \hyperref[sec:ch151]{151} and~\hyperref[sec:ch153]{153} this concerns Theorem~\ref{c150:hier}, Theorem~\ref{c151:four}, a part of Theorem~\ref{c151:po}, and the larger numbers of goods in Theorem~\ref{c153:main}. In Chapters~\hyperref[sec:ch154]{154} to~\hyperref[sec:ch157]{157} this concerns in particular rows (c) and (e) of Theorem~\ref{c156:width}, and Theorems~\ref{c157:main} and~\ref{c157:twinthm}. One case of row (b) is in Record~D.91 of the supplement of supporting records to Part~VIII.
+
+\section{How this work was carried out}\label{sec:how}
+{\sloppy The modeling work in this paper was carried out by the author with the use of \AIsystems, along with his own AI modeling tool,
+Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under
+the author's direction and step-by-step guidance. The author chose the problem, directed the work at each
+stage, decided which results to pursue and set the standards of verification. Under that direction the
+statements, their proofs, the programs and the text were obtained with these systems.
+There is no formal proof verification. The author is responsible for the content
+and for any errors. The results have not yet been peer reviewed.\par}
+
+{\sloppy\begin{thebibliography}{99}\small
+
+\bibitem[AFTD Project(2027)]{aftdrepeated} AFTD Project (2027). Three reserve bundles in any counterexample to {EFX} with five agents and a repeated valuation. 1 January 2027. \url{https://rainwangphy.github.io/aftd-platform/blog/2027-01-01-op-7-12/}.
+
+\bibitem[Amanatidis, Birmpas and Markakis(2018)]{AmanatidisEtAl2018} Amanatidis, G., Birmpas, G. and Markakis, V. (2018). Comparing approximate relaxations of envy-freeness. In \emph{Proceedings of the 27th International Joint Conference on Artificial Intelligence} (IJCAI 2018). \href{https://arxiv.org/abs/1806.03114}{\mbox{arXiv:1806.03114}}.
+
+\bibitem[Aziz, Li, Xing and Zhou(2023)]{AzizEtAlPossible2023} Aziz, H., Li, B., Xing, S. and Zhou, Y. (2023). Possible fairness for allocating indivisible resources. \emph{Proceedings of the 22nd International Conference on Autonomous Agents and Multiagent Systems} (AAMAS 2023), 197--205.
+
+\bibitem[Barman et~al.(2018)]{BarmanEtAlGMMS2018} Barman, S., Biswas, A., Krishnamurthy, S. K. and Narahari, Y. (2018). Groupwise maximin fair allocation of indivisible goods. \emph{Proceedings of the AAAI Conference on Artificial Intelligence} 32(1). \href{https://doi.org/10.1609/aaai.v32i1.11463}{doi:10.1609/aaai.v32i1.11463}.
+
+\bibitem[Bratby(2026)]{BratbyFive2026} Bratby, J. (2026). {EFX} with five more goods than agents. \href{https://doi.org/10.13140/RG.2.2.15886.80965}{doi:10.13140/RG.2.2.15886.80965}. \url{https://github.com/jb11206/EFX_five-more-goods-than-agents}.
+
+\bibitem[Bu, He, Jin and Tao(2026)]{BuEtAl2026} Bu, X., He, W., Jin, J. and Tao, B. (2026). {EFX} allocations exist for four agents with additive goods. Preprint, 28 December 2026. \href{https://arxiv.org/abs/2612.45371v1}{\mbox{arXiv:2612.45371v1}}.
+
+\bibitem[Bu et~al.(2022)]{BuEtAlWelfare2022} Bu, X., Li, Z., Liu, S., Song, J. and Tao, B. (2022). Approximability landscape of welfare maximization within fair allocations. Preprint. \href{https://arxiv.org/abs/2205.14296}{\mbox{arXiv:2205.14296}}.
+
+\bibitem[Byrka, Malinka and Ponitka(2025)]{ByrkaEtAl2025} Byrka, J., Malinka, F. and Ponitka, T. (2025). Probing {EFX} via {PMMS}: (Non-)existence results in discrete fair division. Preprint. \href{https://arxiv.org/abs/2507.14957v2}{\mbox{arXiv:2507.14957v2}}.
+
+\bibitem[Caragiannis et~al.(2019)]{CaragiannisEtAl2019} Caragiannis, I., Kurokawa, D., Moulin, H., Procaccia, A. D., Shah, N. and Wang, J. (2019). The unreasonable fairness of maximum {Nash} welfare. \emph{ACM Transactions on Economics and Computation} 7(3), 1--32. \href{https://doi.org/10.1145/3355902}{doi:10.1145/3355902}.
+
+\bibitem[Chaudhury, Garg and Mehlhorn(2024)]{ChaudhuryEtAl2024} Chaudhury, B. R., Garg, J. and Mehlhorn, K. (2024). {EFX} exists for three agents. \emph{Journal of the ACM} 71(1), 1--27. \href{https://doi.org/10.1145/3616009}{doi:10.1145/3616009}. Preprint: \href{https://arxiv.org/abs/2002.05119v3}{\mbox{arXiv:2002.05119v3}}. The numbers of statements are those of the preprint.
+
+\bibitem[Davidiuk and Ignatiev(2026)]{DavidiukIgnatiev2026} Davidiuk, V. and Ignatiev, A. (2026). {EFX} and {Pareto} optimality for personalized bivalued goods. Preprint, 30 December 2026. \href{https://arxiv.org/abs/2612.48002}{\mbox{arXiv:2612.48002}}. Paper and {Lean} proof in a GitHub repository since 29 December 2026: \url{https://github.com/VladimirDav/efx-po-personalized}.
+
+\bibitem[Feldman and Nissan(2026)]{FeldmanNissan2026} Feldman, M. and Nissan, Y. (2026). Pairwise maximin share and its epistemic relaxation: Improved approximations and impossibilities. Preprint. \href{https://arxiv.org/abs/2612.06515}{\mbox{arXiv:2612.06515}}.
+
+\bibitem[Hosseini, Mammadov and W\k{a}s(2024)]{HosseiniEtAlLex2024} Hosseini, H., Mammadov, A. and W\k{a}s, T. (2024). Almost envy-freeness under weakly lexicographic preferences. Preprint. \href{https://arxiv.org/abs/2404.19740v1}{\mbox{arXiv:2404.19740v1}}.
+
+\bibitem[Hosseini et~al.(2021)]{HosseiniEtAl2021} Hosseini, H., Sikdar, S., Vaish, R. and Xia, L. (2021). Fair and efficient allocations under lexicographic preferences. \emph{Proceedings of the AAAI Conference on Artificial Intelligence} 35(6), 5472--5480. \href{https://doi.org/10.1609/aaai.v35i6.16689}{doi:10.1609/aaai.v35i6.16689}. \href{https://arxiv.org/abs/2012.07680}{\mbox{arXiv:2012.07680}}.
+
+\bibitem[Li(2026)]{LiArrivals2026} Li, Y. (2026). Extending {EFX} allocations by four universally small goods. Preprint, 29 December 2026. \href{https://hexagonmath.org/2612.11073v1}{\mbox{hexagon:2612.11073v1}}.
+
+\bibitem[Mahabadi, Ramakrishnan and Tarnawski(2026)]{MahabadiEtAl2026} Mahabadi, S., Ramakrishnan, P. and Tarnawski, J. (2026). {Pareto} inefficiency of {EFX}. Preprint. \href{https://arxiv.org/abs/2610.29201}{\mbox{arXiv:2610.29201}}.
+
+\bibitem[Markakis and Santorinaios(2023)]{MarkakisSantorinaios2023} Markakis, E. and Santorinaios, C. (2023). Improved {EFX} approximation guarantees under ordinal-based assumptions. In \emph{Proceedings of the 22nd International Conference on Autonomous Agents and Multiagent Systems}, 591--599. \href{https://arxiv.org/abs/2308.04860}{\mbox{arXiv:2308.04860}}.
+
+\bibitem[Plaut and Roughgarden(2020)]{PlautRoughgarden2020} Plaut, B. and Roughgarden, T. (2020). Almost envy-freeness with general valuations. \emph{SIAM Journal on Discrete Mathematics} 34(2), 1039--1068. \href{https://doi.org/10.1137/19m124397x}{doi:10.1137/19m124397x}. \href{https://arxiv.org/abs/1707.04769}{\mbox{arXiv:1707.04769}}.
+
+\bibitem[Prakash HV, Igarashi and Vaish(2024)]{PrakashIgarashiVaish2024} Prakash HV, V., Igarashi, A. and Vaish, R. (2024). Fair and efficient completion of indivisible goods. Preprint. \href{https://arxiv.org/abs/2406.09468}{\mbox{arXiv:2406.09468}}.
+
+\bibitem[Qin(2026)]{Qin2026Tight} Qin, Q. (2026). Tight maximin share guarantees of {EFX} and {PMMS}. Preprint. \href{https://arxiv.org/abs/2608.30267}{\mbox{arXiv:2608.30267}}.
+\end{thebibliography}}
+\end{document}

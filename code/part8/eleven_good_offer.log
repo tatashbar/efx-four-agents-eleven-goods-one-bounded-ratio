@@ -1,0 +1,7 @@
+{
+  floor: 20,
+  partial: 1,
+  complete: 0,
+  maxg: 0,
+  witnesses: [ { b: [Array], s: [Array] } ]
+}

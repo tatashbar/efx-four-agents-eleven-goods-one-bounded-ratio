@@ -1,0 +1,45 @@
+Python 3.11.0 exact fractions; fixed examples
+nonlinear_binary_smoke 3 6 checked 69 witness (3, 24, 36) fair (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1))
+nonlinear_binary_smoke 3 7 checked 105 witness (11, 36, 80) fair (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1))
+nonlinear_binary_smoke 4 7 checked 1468 witness (1, 6, 40, 80) fair (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1))
+opposite_Hall 3 4 qualified_assignments 6 joint_exists True PMMS_GMMS_PO (1, 12, 2) (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1))
+opposite_Hall 3 5 qualified_assignments 0 joint_exists False PMMS_GMMS_PO (1, 18, 12) (Fraction(5, 11), Fraction(1, 1), Fraction(1, 1))
+opposite_Hall 3 6 qualified_assignments 0 joint_exists False PMMS_GMMS_PO (33, 18, 12) (Fraction(3, 4), Fraction(1, 1), Fraction(1, 1))
+opposite_Hall 3 7 qualified_assignments 6 joint_exists True PMMS_GMMS_PO (82, 33, 12) (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1))
+favorite_marker 3 5 (1, 10, 20) (Fraction(10, 1), Fraction(14, 1), Fraction(17, 1)) fair (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) PO
+favorite_marker 3 7 (73, 18, 36) (Fraction(15, 1), Fraction(14, 1), Fraction(14, 1)) fair (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) PO
+sharp_alpha_beta 3 1 None EFX_PMMS_GMMS (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) unique_W
+sharp_alpha_beta 3 1 1 EFX_PMMS_GMMS (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) unique_W
+sharp_alpha_beta 3 1 3/4 EFX_PMMS_GMMS (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) unique_W
+sharp_alpha_beta 3 1 1/2 EFX_PMMS_GMMS (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) unique_W
+sharp_alpha_beta 3 4/5 None EFX_PMMS_GMMS (Fraction(1, 1), Fraction(4, 5), Fraction(2, 3)) unique_W
+sharp_alpha_beta 3 4/5 1 EFX_PMMS_GMMS (Fraction(1, 1), Fraction(4, 5), Fraction(2, 3)) unique_W
+sharp_alpha_beta 3 4/5 3/4 EFX_PMMS_GMMS (Fraction(1, 1), Fraction(4, 5), Fraction(2, 3)) unique_W
+sharp_alpha_beta 3 4/5 1/2 EFX_PMMS_GMMS (Fraction(1, 1), Fraction(4, 5), Fraction(2, 3)) unique_W
+sharp_alpha_beta 3 2/3 None EFX_PMMS_GMMS (Fraction(2, 3), Fraction(2, 3), Fraction(1, 2)) unique_W
+sharp_alpha_beta 3 2/3 1 EFX_PMMS_GMMS (Fraction(1, 1), Fraction(4, 5), Fraction(2, 3)) unique_W
+sharp_alpha_beta 3 2/3 3/4 EFX_PMMS_GMMS (Fraction(3, 4), Fraction(12, 17), Fraction(6, 11)) unique_W
+sharp_alpha_beta 3 2/3 1/2 EFX_PMMS_GMMS (Fraction(2, 3), Fraction(2, 3), Fraction(1, 2)) unique_W
+sharp_alpha_beta 3 1/2 None EFX_PMMS_GMMS (Fraction(2, 5), Fraction(1, 2), Fraction(1, 3)) unique_W
+sharp_alpha_beta 3 1/2 1 EFX_PMMS_GMMS (Fraction(1, 1), Fraction(4, 5), Fraction(2, 3)) unique_W
+sharp_alpha_beta 3 1/2 3/4 EFX_PMMS_GMMS (Fraction(3, 4), Fraction(12, 17), Fraction(6, 11)) unique_W
+sharp_alpha_beta 3 1/2 1/2 EFX_PMMS_GMMS (Fraction(1, 2), Fraction(4, 7), Fraction(2, 5)) unique_W
+sharp_alpha_beta 3 1/4 None EFX_PMMS_GMMS (Fraction(2, 13), Fraction(1, 4), Fraction(1, 7)) unique_W
+sharp_alpha_beta 3 1/4 1 EFX_PMMS_GMMS (Fraction(1, 1), Fraction(4, 5), Fraction(2, 3)) unique_W
+sharp_alpha_beta 3 1/4 3/4 EFX_PMMS_GMMS (Fraction(3, 4), Fraction(12, 17), Fraction(6, 11)) unique_W
+sharp_alpha_beta 3 1/4 1/2 EFX_PMMS_GMMS (Fraction(1, 2), Fraction(4, 7), Fraction(2, 5)) unique_W
+sharp_alpha_beta 2 3/4 1 EFX_PMMS_GMMS (Fraction(1, 1), Fraction(3, 4), Fraction(3, 4)) unique_W
+sharp_alpha_beta 2 1/4 1/2 EFX_PMMS_GMMS (Fraction(1, 2), Fraction(2, 5), Fraction(2, 5)) unique_W
+nonloss_n3_m4 (2, 1, Fraction(1, 2)) seed (1, 6, 8) ordinary_joint_PO (8, 2, 5)
+nonloss_n3_padded (10, 2, Fraction(201, 398))
+nonloss_n4 5 (5, 1, Fraction(1, 100)) ordinary_joint_PO (9, 16, 2, 4)
+nonloss_n4 7 (35, 4, Fraction(67, 6667)) ordinary_joint_PO (9, 48, 66, 4)
+nonlinear_nonloss 4 (2, 1, Fraction(1, 100)) ordinary_joint_PO (8, 2, 5)
+nonlinear_nonloss 6 (18, 5, Fraction(1, 100)) ordinary_joint_PO (40, 18, 5)
+pure_binary_transform 3 5 (9, 18, 4) fair (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) PO
+pure_binary_transform 3 7 (25, 34, 68) fair (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) PO
+dense_common_binary 3 7 (74, 20, 33) fair (Fraction(8, 9), Fraction(1, 1), Fraction(1, 1)) PO
+sparse_common_binary 4 5 D 4 matching 1 (1, 2, 12, 16) fair (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) PO
+sparse_common_binary 4 6 D 4 matching 3 (1, 12, 2, 48) fair (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) PO
+sparse_common_binary 3 5 D 3 matching 3 (1, 20, 10) fair (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) PO
+PASS

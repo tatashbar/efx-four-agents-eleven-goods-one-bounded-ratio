@@ -2,7 +2,7 @@
 
 This folder holds the programs that belong to Part VII of the paper (`paper/efx_part7_chore_hardness_truthful_mechanisms_secretive_agents.tex`) and their saved outputs. They check examples with exact integers or fractions. They are not proofs, and no theorem of Part VII rests on them. The programs use no network and no solver, and none writes a file. The Python programs need only the standard library of Python 3.
 
-| Program | Chapter | What it checks | Saved output | Run for this version |
+| Program | Chapter | What it checks | Saved output | Run for Version 1.8 |
 | --- | --- | --- | --- | --- |
 | `hidden_choice_two_types.js` | 80 | Three piles and six chores of two types. None of the 729 labeled partitions is fair for every hidden choice. | `hidden_choice_two_types.log` | no |
 | `seed_completion_pareto_example.py` | 81 | Two agents and five goods. Six of the 32 allocations keep the values of the seed and one of them is EFX; another allocation is a Pareto improvement of it. | `seed_completion_pareto_example.log` | yes |
@@ -22,7 +22,7 @@ sh verify_all.sh
 
 `sh verify_all.sh --js` also runs the programs in JavaScript, which need Node. On Windows run each Python program with `python` in place of `python3`.
 
-The programs marked "yes" were run for this version with Python 3.11, and the numbers are the same as before. The outputs of the programs in JavaScript are those of an earlier run.
+The programs marked "yes" were run for Version 1.8 with Python 3.11, and the numbers are the same as before. The outputs of the programs in JavaScript are those of an earlier run.
 
 The programs for the reduction with a fixed number of agents (Part VI, Chapter 73) are in `code/part6`. There is no program for Chapter 79 here. A separate text, "The Computational Limits of EFX for Goods and Chores: No FPTAS Unless P = NP" (https://github.com/tatashbar/computational-limits-of-efx-goods-and-chores), gives its theorem with its corollary, and further complexity results for goods and for identical valuations.
 

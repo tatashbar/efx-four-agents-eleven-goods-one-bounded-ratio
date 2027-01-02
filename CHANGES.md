@@ -2,6 +2,102 @@
 
 The numbers in the entry of each version are those of that version.
 
+## Version 1.9, 2 January 2027
+
+Added:
+
+- Part VIII, `paper/efx_part8_goods_chores_existence_frontiers_limits.pdf`, "Fair Division with Indivisible Goods and Chores: Existence, Sharp Frontiers, and Strategic and Computational Limits". Its chapters are numbered 100 to 149:
+  - Chapter 100: EFX at the largest egalitarian welfare: hardness with twice as many goods as agents. Status: proved.
+  - Chapter 101: One designated envy-free agent in an EFX allocation of chores. Status: proved.
+  - Chapter 102: Two weighted rays of chores: the golden ratio with fractional Pareto optimality. Status: proved.
+  - Chapter 103: Goods and chores with two value directions: EFX with fractional Pareto optimality. Status: proved.
+  - Chapter 104: Two values with public ratios: rules that no coalition can manipulate. Status: proved.
+  - Chapter 105: Nearly identical values: EFX with fractional Pareto optimality is hard to decide. Status: proved.
+  - Chapter 106: Goods with two inherent values that each agent may want or not. Status: proved.
+  - Chapter 107: How many goods stay unallocated when every agent has at most two. Status: proved.
+  - Chapter 108: Personal values for the favorite goods, common values for the others. Status: proved.
+  - Chapter 109: Two different additive agents among many, and completion with one loser. Status: proved; the theorem on three agents in which one may lose is conditional on two statements of a preprint (arXiv:2612.45371).
+  - Chapter 110: Pair demand: distinct favorites after one good is deleted. Status: proved.
+  - Chapter 111: No loss and at most one unallocated good: how many goods are allowed. Status: proved.
+  - Chapter 112: Pair demand for any number of agents: EFX up to the factor 1/sqrt 2. Status: proved.
+  - Chapter 113: EFX and pairwise maximin shares together when all agents order the goods alike. Status: proved.
+  - Chapter 114: A lower bound for one chosen agent among four, and two cases of five agents (conditional). Status: conditional on a proof adapted from a preprint (arXiv:2612.45371), except Proposition VIII.114.3; the cases of five agents also rest on records that cite texts not in the record.
+  - Chapter 115: Three agents: EFX with pairwise maximin shares. Status: proved.
+  - Chapter 116: What it costs to give every agent the value of her favorite good. Status: proved.
+  - Chapter 117: Keeping favorite goods in small bundles. Status: proved.
+  - Chapter 118: A few very valuable goods: EFX under a coverage condition. Status: proved with n-3 dominant goods; with n-4 conditional on statements of a preprint (arXiv:2612.45371), among them existence for four additive agents.
+  - Chapter 119: From envy conditions to pairwise maximin shares when agents value their k best goods. Status: proved.
+  - Chapter 120: Two agents with the same demand number: EFX together with the pairwise maximin share. Status: proved.
+  - Chapter 121: Two agents with personal demand numbers: completion without loss. Status: proved.
+  - Chapter 122: Three additive agents and a chooser: completing every offer up to ten goods. Status: proved, given structural results of Li (arXiv:2612.36871), a preprint.
+  - Chapter 123: EFX when n-3 goods dominate all small sets of the other goods. Status: proved.
+  - Chapter 124: Four pair-demand agents with a common favorite good. Status: proved.
+  - Chapter 125: Four pair-demand agents with at least three different favorite goods. Status: proved.
+  - Chapter 126: Pair demand with two shared top goods: EFX together with the pairwise maximin share. Status: proved.
+  - Chapter 127: Two agents with valuations of limited size, and dominant goods for many agents. Status: proved.
+  - Chapter 128: Pairwise maximin shares for mixed valuations: the threshold n+3. Status: proved.
+  - Chapter 129: A partition fixed before a hidden agent chooses: EFX with pairwise maximin shares. Status: proved; the theorem on an unknown additive agent is conditional on a preprint (arXiv:2612.14349).
+  - Chapter 130: Balanced allocations: the EFX factor when every pair has a minimum value. Status: proved.
+  - Chapter 131: One arbitrary demand-two agent among pair-demand agents: maximin shares for groups. Status: proved.
+  - Chapter 132: Two pair-demand agents and one monotone agent: the threshold of eight goods. Status: proved with a verified computation: one case of the proof for seven goods rests on a complete enumeration of 1728 rank orders, and the example with eight goods was checked on all 6561 allocations.
+  - Chapter 133: One matroid-rank agent among pair-demand agents: pairwise maximin shares. Status: proved.
+  - Chapter 134: Matroid ranks: EFX, groupwise maximin shares and the largest total value. Status: proved.
+  - Chapter 135: Five additive agents and at most eleven goods: structured cases. Status: nearly all theorems conditional on a preprint (arXiv:2612.45371), as their headings say; Theorem VIII.135.4 on three different favorites does not use it, but rests on Chapter 122 and its preprint (arXiv:2612.36871).
+  - Chapter 136: Checking groupwise maximin shares for matroid ranks. Status: proved.
+  - Chapter 137: Partition matroids: no truthful lottery is fair and efficient in every outcome. Status: proved with a verified computation: an exact certificate with rational numbers.
+  - Chapter 138: What envy-freeness implies for groupwise maximin shares under capped demand. Status: proved.
+  - Chapter 139: Checking groupwise maximin shares when two or three goods count. Status: proved.
+  - Chapter 140: EFX together with groupwise maximin shares under a common order. Status: proved.
+  - Chapter 141: Two agents with pair demand: truthful lotteries and maximin shares. Status: proved.
+  - Chapter 142: Three agents: EFX together with groupwise maximin shares. Status: proved.
+  - Chapter 143: Several hidden agents: EFX together with maximin shares. Status: proved.
+  - Chapter 144: A common ranking of the best goods only. Status: proved.
+  - Chapter 145: Strategyproof rules for a public ranking of the goods. Status: proved.
+  - Chapter 146: Completing an allocation with fixed cores: exact margins. Status: proved.
+  - Chapter 147: Completion with fixed cores just below the margin. Status: proved.
+  - Chapter 148: Exceptional bundles that always meet: completion without loss. Status: proved.
+  - Chapter 149: Joint false reports of two agents. Status: proved.
+- The supplement of proof notes to Part VIII, `paper/supplement_part8_proof_notes.pdf`, and the supplement of supporting records, `paper/supplement_part8_supporting_records.pdf`.
+- Part IX, `paper/efx_part9_capped_demand_existence_efficiency_seed_preservation.pdf`, "Fair Division with Capped Demand: Existence, Efficiency, and Sharp Seed-Preservation Frontiers". Its chapters are numbered 150 to 157:
+  - Chapter 150: A common favorite and two personal classes: EFX with groupwise maximin shares. Status: proved.
+  - Chapter 151: Matching agents to marker goods. Status: proved.
+  - Chapter 152: Pareto optimality and the step from pairs to groups. Status: proved.
+  - Chapter 153: Pareto improvements that keep every agent's value. Status: proved.
+  - Chapter 154: A common strict ranking of the goods: fairness, Pareto optimality, and a matching test for EFX. Status: proved.
+  - Chapter 155: Two personal values: PMMS, GMMS and Pareto optimality. Status: proved.
+  - Chapter 156: Completing a partial allocation without loss: compensation, lexicographic preferences, and blocks. Status: proved.
+  - Chapter 157: Partial results on five additive agents. Status: partial results, proved under the assumptions stated there; Theorem IX.157.5, on two identical agents, is conditional on a reduction by other authors that is not refereed.
+- The supplement to Part IX, `paper/supplement_part9_proof_notes.pdf`, with the proof notes of Part IX.
+- The folders `code/part8/` and `code/part9/` with the programs and saved outputs of Parts VIII and IX.
+
+The results of Chapter 100 are published in a separate text, "The Computational Limits of EFX for Goods and Chores: No FPTAS Unless P = NP" (https://github.com/tatashbar/computational-limits-of-efx-goods-and-chores).
+
+Relations to earlier parts:
+
+- Chapter 130 extends Theorem II.12.2, Chapter 146 Theorem II.3.1, and Chapter 148 Theorem II.8.1. Chapter 156 adds completion without loss to Theorem IV.41.2.
+- Chapter 109 adds to Chapter 7 of Part III, Chapter 105 to Theorem III.4.3, and Chapter 104 to Chapter 83 of Part VII.
+- Chapter 114 treats the question of Theorem VII.86.3 without its assumption; its own proof is conditional.
+
+Credits added:
+
+- Part II, Chapter 3: Vishwa Prakash HV, Igarashi and Vaish (arXiv:2406.09468) for the hardness of completion with bundles left in place.
+- Part II, Chapter 12: Amanatidis, Birmpas, Filos-Ratsikas, Hollender and Voudouris (arXiv:2001.09838) for the case R = 2 of Theorem II.12.2.
+
+Corrected:
+
+- Supplement to Part VII, 7 places: a comma was missing in a list of numbers, for example "1.02" in place of "1, .02" and "2.5" in place of "2, .5". Six of them are in the values of one example, which is printed twice. The notes themselves had the right numbers. In the supplements to Parts II, IV, V and VI no such place was found.
+
+Pointers to Parts VIII and IX, one sentence each:
+
+- Part II: Chapter 3 names Theorems VIII.146.1 and VIII.147.1, Chapter 8 names Theorem VIII.148.1, and Chapter 12 names Corollary VIII.130.4.
+- Part III: Chapter 1 names Chapters 129 and 143, Chapter 4 names Theorem VIII.105.1, and Chapter 7 names Theorem VIII.109.5, which is conditional.
+- Part IV: Chapter 41 names Theorems VIII.148.1 and IX.156.2.
+- Part VI: Chapter 75 names Theorem VIII.101.1.
+- Part VII: Chapter 83 names Theorem VIII.104.1, and Chapter 86 names Theorem VIII.114.2, which is conditional.
+- Parts III to VII: the open questions on five additive agents and on six or more pair-demand agents name Chapters 110, 135, 144 and 150, which treat special cases. Both questions stay open.
+
+No statement or proof of Parts I to VII changed otherwise.
+
 ## Version 1.8, 31 December 2026
 
 Added:

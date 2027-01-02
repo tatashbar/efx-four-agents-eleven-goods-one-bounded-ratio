@@ -1,0 +1,6 @@
+{"n":3,"k":2,"m":6,"allocations":729,"allH":7,"allHEFX":4,"allHJoint":0,"bestPMMS":[40,58],"upper":[40,58],"unexpected":0,"ordinaryWitnessJoint":true}
+{"n":3,"k":3,"m":8,"allocations":6561,"allH":51,"allHEFX":6,"allHJoint":0,"bestPMMS":[60,98],"upper":[60,98],"unexpected":0,"ordinaryWitnessJoint":true}
+{"n":3,"k":4,"m":10,"allocations":59049,"allH":379,"allHEFX":8,"allHJoint":0,"bestPMMS":[80,138],"upper":[80,138],"unexpected":0,"ordinaryWitnessJoint":true}
+{"n":3,"k":5,"m":12,"allocations":531441,"allH":2851,"allHEFX":10,"allHJoint":0,"bestPMMS":[100,178],"upper":[100,178],"unexpected":0,"ordinaryWitnessJoint":true}
+{"n":4,"k":2,"m":8,"allocations":65536,"allH":10,"allHEFX":4,"allHJoint":0,"bestPMMS":[40,58],"upper":[40,58],"unexpected":0,"ordinaryWitnessJoint":true}
+{"n":4,"k":3,"m":10,"allocations":1048576,"allH":106,"allHEFX":6,"allHJoint":0,"bestPMMS":[60,98],"upper":[60,98],"unexpected":0,"ordinaryWitnessJoint":true}

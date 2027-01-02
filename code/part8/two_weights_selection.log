@@ -1,0 +1,7 @@
+goods 0 profiles 1 allocations 1
+goods 1 profiles 15 allocations 34
+goods 2 profiles 120 allocations 619
+goods 3 profiles 680 allocations 8053
+goods 4 profiles 3060 allocations 83914
+goods 5 profiles 11628 allocations 743629
+all profiles passed: 11628 743629 seconds 21.57800000021234

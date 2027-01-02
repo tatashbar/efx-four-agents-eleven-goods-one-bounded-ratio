@@ -1,0 +1,4 @@
+[['a1', 'a2', 'b'], ['h'], ['x', 'y', 'z']] unallocated ['g']
+EFX with all comparisons with S: 1 complete: 0
+five agents, complete EFX: True
+four agents, complete EFX: True

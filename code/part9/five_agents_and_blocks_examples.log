@@ -1,0 +1,800 @@
+{
+  "hierarchy_PO_nonloss": {
+    "strict_common_width5_common_singleton_order_variant": {
+      "assignments": 32,
+      "floor_preserving": [
+        {
+          "EFX": true,
+          "PO": false,
+          "labels": [
+            "ab",
+            "cde"
+          ],
+          "utility": [
+            8323,
+            6748
+          ]
+        },
+        {
+          "EFX": false,
+          "PO": true,
+          "labels": [
+            "acd",
+            "be"
+          ],
+          "utility": [
+            9165,
+            7314
+          ]
+        },
+        {
+          "EFX": false,
+          "PO": true,
+          "labels": [
+            "bcd",
+            "ae"
+          ],
+          "utility": [
+            9806,
+            7249
+          ]
+        }
+      ],
+      "ordinary_EFX_PO": [
+        "ade",
+        "bc"
+      ],
+      "ordinary_check": {
+        "bad": [],
+        "checks": 5,
+        "min_margin": {
+          "0": 2647,
+          "1": 4349
+        },
+        "own": [
+          7129,
+          11654
+        ]
+      },
+      "seed": [
+        "ab",
+        "cde"
+      ],
+      "seed_EFX": {
+        "bad": [],
+        "checks": 5,
+        "min_margin": {
+          "0": 2999,
+          "1": 218
+        },
+        "own": [
+          8323,
+          6748
+        ]
+      }
+    },
+    "strict_common_width5_original_matrix": {
+      "assignments": 32,
+      "floor_preserving": [
+        {
+          "EFX": true,
+          "PO": false,
+          "labels": [
+            "ab",
+            "cde"
+          ],
+          "utility": [
+            8323,
+            6748
+          ]
+        },
+        {
+          "EFX": false,
+          "PO": true,
+          "labels": [
+            "acd",
+            "be"
+          ],
+          "utility": [
+            9165,
+            7314
+          ]
+        },
+        {
+          "EFX": false,
+          "PO": true,
+          "labels": [
+            "bcd",
+            "ae"
+          ],
+          "utility": [
+            9806,
+            7249
+          ]
+        }
+      ],
+      "ordinary_EFX_PO": [
+        "ade",
+        "bc"
+      ],
+      "ordinary_check": {
+        "bad": [],
+        "checks": 5,
+        "min_margin": {
+          "0": 2711,
+          "1": 4349
+        },
+        "own": [
+          7193,
+          11654
+        ]
+      },
+      "seed": [
+        "ab",
+        "cde"
+      ],
+      "seed_EFX": {
+        "bad": [],
+        "checks": 5,
+        "min_margin": {
+          "0": 2999,
+          "1": 218
+        },
+        "own": [
+          8323,
+          6748
+        ]
+      }
+    },
+    "weak_arbitrary_priority_width2": {
+      "assignments": 2187,
+      "floor_preserving": [
+        {
+          "EFX": true,
+          "PO": false,
+          "labels": [
+            "ax",
+            "byz",
+            "cd"
+          ],
+          "utility": [
+            80,
+            84,
+            80
+          ]
+        },
+        {
+          "EFX": false,
+          "PO": true,
+          "labels": [
+            "ay",
+            "bxz",
+            "cd"
+          ],
+          "utility": [
+            96,
+            88,
+            80
+          ]
+        }
+      ],
+      "ordinary_EFX_PO": [
+        "ay",
+        "bz",
+        "cdx"
+      ],
+      "ordinary_check": {
+        "bad": [],
+        "checks": 14,
+        "min_margin": {
+          "0": 76,
+          "1": 40,
+          "2": 48
+        },
+        "own": [
+          96,
+          80,
+          112
+        ]
+      },
+      "seed": [
+        "ax",
+        "bzy",
+        "cd"
+      ],
+      "seed_EFX": {
+        "bad": [],
+        "checks": 14,
+        "min_margin": {
+          "0": 40,
+          "1": 52,
+          "2": 8
+        },
+        "own": [
+          80,
+          84,
+          80
+        ]
+      }
+    },
+    "weak_common_width3_multiblock": {
+      "assignments": 729,
+      "floor_preserving": [
+        {
+          "EFX": false,
+          "PO": true,
+          "labels": [
+            "ax",
+            "byz",
+            "c"
+          ],
+          "utility": [
+            100050,
+            100065,
+            10000
+          ]
+        },
+        {
+          "EFX": true,
+          "PO": false,
+          "labels": [
+            "ayz",
+            "bx",
+            "c"
+          ],
+          "utility": [
+            100045,
+            100050,
+            10000
+          ]
+        }
+      ],
+      "ordinary_EFX_PO": [
+        "ax",
+        "bz",
+        "cy"
+      ],
+      "ordinary_check": {
+        "bad": [],
+        "checks": 12,
+        "min_margin": {
+          "0": 90050,
+          "1": 90035,
+          "2": 20
+        },
+        "own": [
+          100050,
+          100035,
+          10020
+        ]
+      },
+      "seed": [
+        "ayz",
+        "bx",
+        "c"
+      ],
+      "seed_EFX": {
+        "bad": [],
+        "checks": 12,
+        "min_margin": {
+          "0": 90045,
+          "1": 90015,
+          "2": 0
+        },
+        "own": [
+          100045,
+          100050,
+          10000
+        ]
+      }
+    },
+    "weak_local_width4_cross_cardinality_tie": {
+      "assignments": 16,
+      "floor_preserving": [
+        {
+          "EFX": true,
+          "PO": false,
+          "labels": [
+            "ab",
+            "cd"
+          ],
+          "utility": [
+            20,
+            21
+          ]
+        },
+        {
+          "EFX": false,
+          "PO": true,
+          "labels": [
+            "c",
+            "abd"
+          ],
+          "utility": [
+            20,
+            23
+          ]
+        }
+      ],
+      "ordinary_EFX_PO": [
+        "ac",
+        "bd"
+      ],
+      "ordinary_check": {
+        "bad": [],
+        "checks": 4,
+        "min_margin": {
+          "0": 16,
+          "1": 5
+        },
+        "own": [
+          31,
+          16
+        ]
+      },
+      "seed": [
+        "ab",
+        "cd"
+      ],
+      "seed_EFX": {
+        "bad": [],
+        "checks": 4,
+        "min_margin": {
+          "0": 0,
+          "1": 14
+        },
+        "own": [
+          20,
+          21
+        ]
+      }
+    },
+    "weak_local_width4_same_cardinality_ties": {
+      "assignments": 81,
+      "floor_preserving": [
+        {
+          "EFX": true,
+          "PO": false,
+          "labels": [
+            "ab",
+            "c",
+            "d"
+          ],
+          "utility": [
+            11,
+            10,
+            10
+          ]
+        },
+        {
+          "EFX": false,
+          "PO": true,
+          "labels": [
+            "ad",
+            "c",
+            "b"
+          ],
+          "utility": [
+            13,
+            10,
+            10
+          ]
+        },
+        {
+          "EFX": false,
+          "PO": false,
+          "labels": [
+            "cd",
+            "a",
+            "b"
+          ],
+          "utility": [
+            12,
+            10,
+            10
+          ]
+        }
+      ],
+      "ordinary_EFX_PO": [
+        "ac",
+        "d",
+        "b"
+      ],
+      "ordinary_check": {
+        "bad": [],
+        "checks": 8,
+        "min_margin": {
+          "0": 9,
+          "1": 2,
+          "2": 7
+        },
+        "own": [
+          9,
+          12,
+          10
+        ]
+      },
+      "seed": [
+        "ab",
+        "c",
+        "d"
+      ],
+      "seed_EFX": {
+        "bad": [],
+        "checks": 8,
+        "min_margin": {
+          "0": 11,
+          "1": 0,
+          "2": 0
+        },
+        "own": [
+          11,
+          10,
+          10
+        ]
+      }
+    }
+  },
+  "max_residual_pair": {
+    "complement_funds": [
+      39,
+      40
+    ],
+    "current": {
+      "bad": [],
+      "checks": 31,
+      "min_margin": {
+        "0": 46,
+        "2": 16,
+        "3": 12,
+        "4": 196
+      },
+      "own": [
+        210,
+        null,
+        68,
+        48,
+        200
+      ]
+    },
+    "maximum_pair": [
+      206,
+      [
+        "ux"
+      ]
+    ],
+    "old": {
+      "bad": [],
+      "checks": 30,
+      "min_margin": {
+        "0": 60,
+        "2": 4,
+        "3": 4,
+        "4": 194
+      },
+      "own": [
+        212,
+        null,
+        52,
+        42,
+        200
+      ]
+    },
+    "ordinary_full": {
+      "bad": [],
+      "checks": 44,
+      "min_margin": {
+        "0": 24,
+        "1": 28,
+        "2": 8,
+        "3": 12,
+        "4": 196
+      },
+      "own": [
+        234,
+        172,
+        64,
+        60,
+        202
+      ]
+    },
+    "selector": {
+      "argmax": [
+        [
+          [
+            "hbd",
+            null,
+            "ax",
+            "uvw",
+            "q"
+          ],
+          "z"
+        ]
+      ],
+      "enumerated": 8192,
+      "feasible": 17,
+      "lex_max": [
+        68,
+        48
+      ]
+    },
+    "sole_i_veto": {
+      "bad": [
+        [
+          0,
+          2,
+          "z",
+          -24
+        ]
+      ],
+      "checks": 44,
+      "min_margin": {
+        "0": -24,
+        "1": 44,
+        "2": 19,
+        "3": 2,
+        "4": 194
+      },
+      "own": [
+        210,
+        208,
+        59,
+        54,
+        200
+      ]
+    }
+  },
+  "other_original_q": {
+    "B_Wz_vs_cut": [
+      114,
+      150
+    ],
+    "alternate_original_bare_plus_h": {
+      "bad": [],
+      "checks": 44,
+      "min_margin": {
+        "0": 50,
+        "1": 50,
+        "2": 42,
+        "3": 23,
+        "4": 10
+      },
+      "own": [
+        200,
+        220,
+        152,
+        70,
+        64
+      ]
+    },
+    "append_sole_i_veto": {
+      "bad": [
+        [
+          0,
+          4,
+          "z",
+          -8
+        ]
+      ],
+      "checks": 30,
+      "min_margin": {
+        "0": -8,
+        "2": 10,
+        "3": 62,
+        "4": 17
+      },
+      "own": [
+        202,
+        null,
+        200,
+        80,
+        67
+      ]
+    },
+    "current": {
+      "bad": [],
+      "checks": 31,
+      "min_margin": {
+        "0": 72,
+        "2": 90,
+        "3": 67,
+        "4": 16
+      },
+      "own": [
+        202,
+        null,
+        200,
+        80,
+        66
+      ]
+    },
+    "k_max_triple_vs_cut": [
+      160,
+      170
+    ],
+    "maximum_pair": [
+      190,
+      [
+        "ag"
+      ]
+    ],
+    "old": {
+      "bad": [],
+      "checks": 30,
+      "min_margin": {
+        "0": 124,
+        "2": 38,
+        "3": 17,
+        "4": 6
+      },
+      "own": [
+        204,
+        null,
+        150,
+        70,
+        64
+      ]
+    },
+    "ordinary_full_and_smaller_pure4": {
+      "bad": [],
+      "checks": 44,
+      "min_margin": {
+        "0": 58,
+        "1": 90,
+        "2": 88,
+        "3": 1,
+        "4": 12
+      },
+      "own": [
+        200,
+        220,
+        200,
+        48,
+        66
+      ]
+    },
+    "selector": {
+      "argmax": [
+        [
+          [
+            "hbd",
+            null,
+            "q",
+            "ax",
+            "rsz"
+          ],
+          "g"
+        ]
+      ],
+      "enumerated": 1458,
+      "feasible": 1,
+      "lex_max": [
+        80,
+        66
+      ]
+    }
+  },
+  "python": "3.11.0",
+  "scope": "examples only; nothing is claimed about examples without an EFX allocation",
+  "six_pool_split_lock": {
+    "current": {
+      "bad": [],
+      "checks": 31,
+      "min_margin": {
+        "0": 46,
+        "2": 16,
+        "3": 12,
+        "4": 196
+      },
+      "own": [
+        210,
+        null,
+        68,
+        48,
+        200
+      ]
+    },
+    "maximum_pair": [
+      220,
+      [
+        "au"
+      ]
+    ],
+    "old": {
+      "bad": [],
+      "checks": 30,
+      "min_margin": {
+        "0": 60,
+        "2": 4,
+        "3": 4,
+        "4": 194
+      },
+      "own": [
+        212,
+        null,
+        52,
+        42,
+        200
+      ]
+    },
+    "ordinary_full_and_smaller_pure4": {
+      "bad": [],
+      "checks": 44,
+      "min_margin": {
+        "0": 16,
+        "1": 180,
+        "2": 48,
+        "3": 24,
+        "4": 4
+      },
+      "own": [
+        200,
+        280,
+        84,
+        60,
+        8
+      ]
+    },
+    "selector": {
+      "argmax": [
+        [
+          [
+            "hbd",
+            null,
+            "ax",
+            "uvw",
+            "q"
+          ],
+          "z"
+        ]
+      ],
+      "enumerated": 8192,
+      "feasible": 17,
+      "lex_max": [
+        68,
+        48
+      ]
+    },
+    "six_pool": [
+      {
+        "endpoint": 2,
+        "funded": [],
+        "mu_endpoint": 56,
+        "mu_k": 180,
+        "oriented_nonempty_splits": 62
+      },
+      {
+        "endpoint": 3,
+        "funded": [],
+        "mu_endpoint": 48,
+        "mu_k": 180,
+        "oriented_nonempty_splits": 62
+      }
+    ],
+    "sole_i_veto": {
+      "bad": [
+        [
+          0,
+          2,
+          "z",
+          -24
+        ]
+      ],
+      "checks": 44,
+      "min_margin": {
+        "0": -24,
+        "1": 40,
+        "2": 19,
+        "3": 2,
+        "4": 194
+      },
+      "own": [
+        210,
+        222,
+        59,
+        54,
+        200
+      ]
+    }
+  }
+}

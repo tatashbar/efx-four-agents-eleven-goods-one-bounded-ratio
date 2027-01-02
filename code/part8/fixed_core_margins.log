@@ -1,0 +1,4 @@
+Chapter 146, limits reached in three examples [(4, '5/4', '1'), (2, '3/2', '1/2'), (1, '15/4', '11/4')]
+Chapter 147 YES integer ('19683', '0', '0') positive optimum ('59049', '1/16', '1/4')
+Chapter 147 NO integer ('19683', '3/2', '2') positive optimum ('59049', '25/16', '7/4')
+PASS 3.11.0 (main, Oct 24 2022, 18:26:48) [MSC v.1933 64 bit (AMD64)]

@@ -1,0 +1,6 @@
+{"EFX": 316, "H": 63384, "N": 4, "bestmask": [9, 6, 112, 128], "both": 4, "cap": null, "case": "YES", "egalitarian_EFX_optimum": 63384, "floors": 8, "m": 8, "scope": "both-requirements-met-separately", "total": 65536}
+{"EFX": 18, "H": 2404, "N": 3, "bestmask": [9, 6, 16], "both": 2, "cap": null, "case": "YES", "egalitarian_EFX_optimum": 2404, "floors": 2, "m": 5, "scope": "smallest-number-of-goods", "total": 243}
+{"EFX": 18, "H": 2404, "N": 3, "bestmask": [9, 6, 16], "both": 2, "cap": 2, "case": "YES", "egalitarian_EFX_optimum": 2404, "floors": 2, "m": 5, "scope": "smallest-number-of-goods", "total": 243}
+{"EFX": 288, "H": 63384, "N": 4, "bestmask": [9, 18, 100, 128], "both": 0, "cap": null, "case": "NO", "egalitarian_EFX_optimum": 63377, "floors": 8, "m": 8, "scope": "both-requirements-met-separately", "total": 65536}
+{"EFX": 18, "H": 2404, "N": 3, "bestmask": [9, 16, 6], "both": 0, "cap": null, "case": "NO", "egalitarian_EFX_optimum": 2399, "floors": 0, "m": 5, "scope": "smallest-number-of-goods", "total": 243}
+{"EFX": 18, "H": 2404, "N": 3, "bestmask": [9, 16, 6], "both": 0, "cap": 2, "case": "NO", "egalitarian_EFX_optimum": 2399, "floors": 0, "m": 5, "scope": "smallest-number-of-goods", "total": 243}

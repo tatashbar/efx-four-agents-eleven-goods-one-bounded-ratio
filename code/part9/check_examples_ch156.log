@@ -1,0 +1,9 @@
+lex one tied seedEFX True | floors kept by: ['ax/bzy/cd EFX dominated', 'ay/bzx/cd not PO'] 2 EFX among them: 1 EFX and PO: 0 | witness EFX True PO True
+width5 seedEFX True | floors kept by: ['ab/cde EFX dominated', 'bde/ac not PO'] 2 EFX among them: 1 EFX and PO: 0 | witness EFX True PO True
+width3 personal seedEFX True | floors kept by: ['ax/byz/c EFX dominated', 'ay/bxz/c not PO'] 2 EFX among them: 1 EFX and PO: 0 | witness EFX True PO True
+weak width3 common seedEFX True | floors kept by: ['ax/byz/c not PO', 'ayz/bx/c EFX dominated'] 2 EFX among them: 1 EFX and PO: 0 | witness EFX True PO True
+weak width2 personal seedEFX True | floors kept by: ['ax/byz/cd EFX dominated', 'ay/bxz/cd not PO'] 2 EFX among them: 1 EFX and PO: 0 | witness EFX True PO True
+raw width5 seedEFX True | floors kept by: ['abg/cd not PO', 'ab/cdg not PO'] 2 EFX among them: 0 EFX and PO: 0 | witness EFX True PO True
+raw width7 seedEFX True | floors kept by: ['123/457/6 not PO', '13/2457/6 not PO', '13/457/26 not PO', '2347/15/6 not dominated', '234/157/6 not PO', '234/15/67 not PO', '26/134/57 not PO', '6/1234/57 not PO'] 9 EFX among them: 0 EFX and PO: 0 | witness EFX True PO False
+CGM complete EFX 19 [frozenset({5}), frozenset({2, 3, 6}), frozenset({0, 1, 4})]
+leximin [([2, Fraction(299, 100)], (0, 1, 1)), ([2, Fraction(201, 100)], (1, 0, 1))] False

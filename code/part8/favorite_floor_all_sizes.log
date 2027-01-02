@@ -1,0 +1,3 @@
+{"n":3,"m":5,"allocations":243,"allH":1,"allHEFX":1,"efx":13,"joint":5,"highCountJoint":[0,1,4,0]}
+{"n":4,"m":7,"allocations":16384,"allH":2,"allHEFX":2,"efx":198,"joint":20,"highCountJoint":[0,2,18,0,0]}
+{"n":5,"m":9,"allocations":1953125,"allH":6,"allHEFX":6,"efx":5472,"joint":102,"highCountJoint":[0,6,96,0,0,0]}

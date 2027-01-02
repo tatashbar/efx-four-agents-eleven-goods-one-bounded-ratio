@@ -1,0 +1,25 @@
+PASS (1, 1) 2 good maps 16 EFX 4 EFX+fPO 2
+PASS (1, 1) 2 chore maps 16 EFX 4 EFX+fPO 2
+PASS (1, 1) 2 mixed maps 64 EFX 8 EFX+fPO 4
+PASS (1, 2) 2 good maps 16 EFX 2 EFX+fPO 0
+PASS (1, 2) 2 chore maps 16 EFX 2 EFX+fPO 0
+PASS (1, 2) 2 mixed maps 64 EFX 4 EFX+fPO 0
+PASS (2, 2, 1, 1) 2 good maps 64 EFX 10 EFX+fPO 4
+PASS (2, 2, 1, 1) 2 chore maps 64 EFX 10 EFX+fPO 4
+PASS (2, 2, 1, 1) 2 mixed maps 256 EFX 20 EFX+fPO 8
+PASS (1, 1, 3) 2 good maps 32 EFX 2 EFX+fPO 0
+PASS (1, 1, 3) 2 chore maps 32 EFX 2 EFX+fPO 0
+PASS (1, 1, 3) 2 mixed maps 128 EFX 4 EFX+fPO 0
+PASS (1, 1, 1) 3 good maps 729 EFX 36 EFX+fPO 6
+PASS (1, 1, 1) 3 chore maps 729 EFX 36 EFX+fPO 6
+PASS (1, 1, 1) 3 mixed maps 6561 EFX 108 EFX+fPO 18
+PASS (1, 1, 2) 3 good maps 729 EFX 12 EFX+fPO 0
+PASS (1, 1, 2) 3 chore maps 729 EFX 24 EFX+fPO 0
+PASS (1, 1, 2) 3 mixed maps 6561 EFX 36 EFX+fPO 0
+PASS (2, 3, 5) 3 good maps 729 EFX 6 EFX+fPO 0
+PASS (2, 3, 5) 3 chore maps 729 EFX 6 EFX+fPO 0
+PASS (2, 3, 5) 3 mixed maps 6561 EFX 18 EFX+fPO 0
+PASS (1, 1, 1, 3) 3 good maps 2187 EFX 18 EFX+fPO 0
+PASS (1, 1, 1, 3) 3 chore maps 2187 EFX 18 EFX+fPO 0
+PASS (1, 1, 1, 3) 3 mixed maps 19683 EFX 54 EFX+fPO 0
+all passed: 24 MAPS 48882 PYTHON 3.11.0 ELAPSED 6.75

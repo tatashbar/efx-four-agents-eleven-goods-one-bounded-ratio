@@ -1,0 +1,8 @@
+weak_lex_7 allocations 2187 floors 2 EFX+floors 1 EFX+PO+floors 0 ordinary witness (17, 6, 104) PASS
+strict_arbitrary_width3 allocations 2187 floors 2 EFX+floors 1 EFX+PO+floors 0 ordinary witness (17, 6, 104) PASS
+weak_common_width3 allocations 729 floors 2 EFX+floors 1 EFX+PO+floors 0 ordinary witness (9, 34, 20) PASS
+weak_arbitrary_width2 allocations 2187 floors 2 EFX+floors 1 EFX+PO+floors 0 ordinary witness (17, 34, 76) PASS
+strict_common_width5 allocations 32 floors 2 EFX+floors 1 EFX+PO+floors 0 ordinary witness (10, 21) PASS
+raw_monotone_width5 allocations 32 floors 2 EFX+floors 0 EFX+PO+floors 0 ordinary witness (20, 11) PASS
+additive_width7 allocations 2187 floors 9 EFX+floors 0 EFX+PO+floors 0 ordinary witness (7, 24, 96) PASS
+Python 3.11.0

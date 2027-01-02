@@ -1,0 +1,23 @@
+eight goods: [['ab', 'cd', 'xyz', 'g']]
+seven goods, eps 0.01 [['ab', 'h', 'xyz', 'g']]
+ tops ['h', 'h', 'v'] ordinary EFX True
+seven goods, eps 0.1 [['ab', 'h', 'xyz', 'g']]
+ tops ['h', 'h', 'v'] ordinary EFX True
+eleven goods ordinary EFX True cuts of S [1000, 1000, 1200]
+caps 2 3 [True, True, True] complete without loss: 0 complete exists: 1
+caps 2 4 [True, True, True] complete without loss: 0 complete exists: 1
+caps 2 5 [True, True, True] complete without loss: 0 complete exists: 1
+caps 3 3 [True, True, True] complete without loss: 0 complete exists: 1
+caps 3 4 [True, True, True] complete without loss: 0 complete exists: 1
+caps 3 5 [True, True, True] complete without loss: 0 complete exists: 1
+caps 4 3 [True, True, True] complete without loss: 0 complete exists: 1
+caps 4 4 [True, True, True] complete without loss: 0 complete exists: 1
+caps 4 5 [True, True, True] complete without loss: 0 complete exists: 1
+caps 5 3 [True, True, True] complete without loss: 0 complete exists: 1
+caps 5 4 [True, True, True] complete without loss: 0 complete exists: 1
+caps 5 5 [True, True, True] complete without loss: 0 complete exists: 1
+least number of triples: 11 split property: True
+tail 1/2 win 5 (Fraction(5, 1), Fraction(5, 1), Fraction(1, 5), Fraction(1, 5))
+tail 3/4 win 3/2 (Fraction(3, 2), Fraction(3, 2), Fraction(2, 3), Fraction(2, 3))
+tail 9/10 win 9/5 (Fraction(9, 5), Fraction(9, 5), Fraction(5, 9), Fraction(5, 9))
+XOS (Fraction(2, 1), Fraction(2, 1), Fraction(3, 4), Fraction(3, 4))
